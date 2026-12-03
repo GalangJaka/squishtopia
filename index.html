@@ -10,13 +10,17 @@
   <meta property="og:type" content="website">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧸</text></svg>">
 
-  <!-- Google Tag Manager / Analytics -->
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5K8VVGB9"></script>
+  <!-- Google Tag Manager -->
   <script>
     window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
+    function gtag(){ dataLayer.push(arguments); }
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-5K8VVGB9');
   </script>
+  <!-- End Google Tag Manager -->
 
   <!-- Vercel Web Analytics -->
   <script defer src="/_vercel/insights/script.js"></script>
@@ -698,6 +702,40 @@
     }
     .close-btn:hover { background: var(--pink); color: #fff; }
 
+    /* Payment Info Box & QRIS Preview */
+    .payment-info-box {
+      background: #fdf7fb;
+      border: 1.5px dashed #f0bfd4;
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .qris-preview-img {
+      width: 100%;
+      max-width: 220px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin: 8px auto;
+      display: block;
+      cursor: zoom-in;
+    }
+    .copy-btn {
+      margin-top: 8px;
+      background: var(--purple-soft);
+      color: var(--purple);
+      font-weight: 800;
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .copy-btn:hover { background: #e2dbff; }
+
     /* Slide Cart Drawer */
     .drawer-overlay {
       position: fixed;
@@ -824,6 +862,10 @@
   </style>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5K8VVGB9"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
 
   <!-- Top Ticker Bar -->
   <div class="top-ticker">
@@ -858,7 +900,7 @@
         <p>Solusi pereda stres nomor satu! Super slow-rising, aroma wangi manis, dan tekstur empuk yang bikin kamu ga bisa berhenti mencet.</p>
         <div class="hero-cta">
           <a href="#katalog" class="btn-main">Katalog Produk 👇</a>
-          <a href="https://wa.me/6287780327452?text=Halo%20Admin%20Squishtopia!%20%F0%9F%A7%B8%20Mau%20tanya-tanya%20produk%20squishy%20dong..." target="_blank" class="btn-sec">💬 Tanya Admin</a>
+          <a href="https://wa.me/6287780327452?text=Halo%20Admin%20Squishtopia!%20%F0%9F%A7%B8%20Mau%20tanya-tanya%20produk%20squishy%20dong..." target="_blank" rel="noopener noreferrer" class="btn-sec" onclick="trackWaContact('hero_cta')">💬 Tanya Admin</a>
         </div>
       </div>
       <div class="hero-interactive">
@@ -985,13 +1027,24 @@
             <textarea id="coAlamat" required rows="2" placeholder="Nama jalan, nomor rumah, kecamatan, kota..." style="width:100%; padding:10px 14px; border:1.5px solid var(--border); border-radius:12px;"></textarea>
           </div>
           <div>
+            <label style="font-size:13px; font-weight:800; display:block; margin-bottom:4px;">Pilihan Pengiriman / Kurir</label>
+            <select id="coCourier" onchange="recalcCheckoutSummary()" style="width:100%; padding:10px 14px; border:1.5px solid var(--border); border-radius:12px; font-weight:700;">
+              <option value="J&T Express (Reguler 2-3 hari)|12000">🚚 J&amp;T Express (Reguler 2-3 hari) - Rp 12.000</option>
+              <option value="JNE Reguler (2-3 hari)|12000">📦 JNE Reguler (2-3 hari) - Rp 12.000</option>
+              <option value="SiCepat REG (1-2 hari)|14000">⚡ SiCepat REG (1-2 hari) - Rp 14.000</option>
+              <option value="Instant / Same Day (GoSend / Grab)|0|konfirmasi">🛵 Instant / Same Day (GoSend / Grab)</option>
+              <option value="COD / Ambil Langsung (Area Kampus)|0|gratis">🏫 COD / Ambil Langsung (Area Kampus) - Gratis</option>
+            </select>
+          </div>
+          <div>
             <label style="font-size:13px; font-weight:800; display:block; margin-bottom:4px;">Metode Pembayaran</label>
-            <select id="coPayment" style="width:100%; padding:10px 14px; border:1.5px solid var(--border); border-radius:12px; font-weight:700;">
+            <select id="coPayment" onchange="updatePaymentInfo()" style="width:100%; padding:10px 14px; border:1.5px solid var(--border); border-radius:12px; font-weight:700;">
               <option value="QRIS (Semua E-Wallet & Bank)">📲 QRIS (GoPay, OVO, DANA, BCA)</option>
               <option value="Transfer Bank BCA (5211878305 a.n Squishtopia)">🏦 Transfer Bank BCA</option>
               <option value="DANA (087780327452 a.n Squishtopia)">💳 DANA</option>
               <option value="COD (Bayar di Tempat)">💵 COD (Bayar Saat Barang Sampai)</option>
             </select>
+            <div id="paymentInfoBox" class="payment-info-box"></div>
           </div>
         </div>
 
@@ -1001,7 +1054,7 @@
             <span id="coSubtotal">Rp 0</span>
           </div>
           <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700; margin-bottom:4px;">
-            <span>Ongkos Kirim (Flat):</span>
+            <span>Ongkos Kirim:</span>
             <span id="coOngkir">Rp 12.000</span>
           </div>
           <div style="display:flex; justify-content:space-between; font-size:16px; font-weight:900; color:var(--pink-dark); border-top:1px dashed #f2ccd8; padding-top:6px; margin-top:6px;">
@@ -1025,6 +1078,7 @@
      class="wa-float" 
      target="_blank" 
      rel="noopener noreferrer" 
+     onclick="trackWaContact('floating_wa')"
      title="Chat WhatsApp Squishtopia">
     <svg viewBox="0 0 32 32" class="wa-icon">
       <path fill="#ffffff" d="M16 2a13.9 13.9 0 0 0-12 21L2 30l7.3-1.9A14 14 0 1 0 16 2zm0 25.5a11.5 11.5 0 0 1-5.9-1.6l-.4-.3-4.4 1.1 1.2-4.2-.3-.4a11.5 11.5 0 1 1 9.8 5.4zm6.3-8.6c-.3-.2-2-1-2.3-1.1s-.8-.4-1.1-.4-.6 0-.9.4c-.3.4-1.2 1.4-1.4 1.7-.3.3-.6.3-.9.2a11.8 11.8 0 0 1-3.5-2.2 13 13 0 0 1-2.4-3c-.2-.3 0-.5.2-.7l.5-.6c.2-.2.3-.4.4-.6 0-.2 0-.4-.1-.6l-1-2.4c-.3-.6-.6-.5-.9-.5h-.7c-.3 0-.7.1-1 .4a4.4 4.4 0 0 0-1.4 3.3c0 2 1.4 3.9 1.6 4.1.2.3 2.8 4.3 6.9 6 1 .4 1.7.7 2.3.9 1 .3 1.9.3 2.6.2.8-.1 2.4-1 2.8-1.9.3-1 .3-1.8.2-2-.1-.2-.4-.3-.7-.5z"/>
@@ -1100,7 +1154,89 @@
       }
     ];
 
-    let cart = [];
+    const CART_STORAGE_KEY = 'squishtopia_cart';
+    const UTM_STORAGE_KEY = 'squishtopia_utm';
+
+    function loadCart() {
+      try {
+        const raw = localStorage.getItem(CART_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCart() {
+      try {
+        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+      } catch (e) {
+        console.warn('Gagal menyimpan keranjang:', e);
+      }
+    }
+
+    function saveUtmFromUrl() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const source = params.get('utm_source');
+        const medium = params.get('utm_medium');
+        const campaign = params.get('utm_campaign');
+        if (source || medium || campaign) {
+          sessionStorage.setItem(UTM_STORAGE_KEY, JSON.stringify({
+            source: source || '',
+            medium: medium || '',
+            campaign: campaign || ''
+          }));
+        }
+      } catch (e) {}
+    }
+
+    function getUtmParams() {
+      try {
+        const raw = sessionStorage.getItem(UTM_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function trackEvent(eventName, params = {}, ecommerce = null) {
+      window.dataLayer = window.dataLayer || [];
+      if (ecommerce) {
+        window.dataLayer.push({ ecommerce: null });
+        window.dataLayer.push({ event: eventName, ...params, ecommerce });
+      } else {
+        window.dataLayer.push({ event: eventName, ...params });
+      }
+    }
+
+    function toGaItem(item, qty = 1) {
+      return {
+        item_id: item.id,
+        item_name: item.name,
+        item_category: item.category,
+        price: item.price,
+        quantity: qty
+      };
+    }
+
+    function trackWaContact(placement, itemId = '', itemName = '', itemPrice = 0) {
+      const utm = getUtmParams();
+      const params = {
+        placement,
+        utm_source: utm.source || 'direct',
+        utm_medium: utm.medium || 'none',
+        utm_campaign: utm.campaign || 'none'
+      };
+      if (itemId) {
+        params.item_id = itemId;
+        params.item_name = itemName;
+        params.value = itemPrice;
+      }
+      trackEvent('contact_whatsapp', params);
+    }
+
+    let cart = loadCart();
     let currentCategory = 'Semua';
     let searchQuery = '';
     let squishClicks = 0;
@@ -1205,8 +1341,8 @@
             <div class="item-desc">${item.desc}</div>
             <div class="item-bottom">
               <span class="item-price">${formatRupiah(item.price)}</span>
-              <button class="quick-add-btn" onclick="event.stopPropagation(); addToCart('${item.id}', 1)">
-                + Keranjang
+              <button class="quick-add-btn" ${item.stock <= 0 ? 'disabled style="background:#dcd6e4;color:#7a728a;cursor:not-allowed;"' : ''} onclick="event.stopPropagation(); addToCart('${item.id}', 1)">
+                ${item.stock <= 0 ? 'Stok Habis' : '+ Keranjang'}
               </button>
             </div>
           </div>
@@ -1269,7 +1405,7 @@
       grid.innerHTML = filtered.map(item => `
         <div class="grid-card">
           <div class="grid-img-wrap" onclick="openProductModal('${item.id}')">
-            <span class="stock-badge ${item.stock <= 15 ? 'low' : ''}">Stok: ${item.stock}</span>
+            <span class="stock-badge ${item.stock <= 15 ? 'low' : ''}">${item.stock <= 0 ? 'Stok Habis' : 'Stok: ' + item.stock}</span>
             <img src="${item.image}" alt="${item.name}" loading="lazy" onerror="this.src='hero.jpg'">
           </div>
           <div class="grid-card-body">
@@ -1277,8 +1413,8 @@
             <h3 onclick="openProductModal('${item.id}')">${item.name}</h3>
             <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:10px;">
               <span class="item-price">${formatRupiah(item.price)}</span>
-              <button class="quick-add-btn" onclick="addToCart('${item.id}', 1)">
-                🛒 Tambah
+              <button class="quick-add-btn" ${item.stock <= 0 ? 'disabled style="background:#dcd6e4;color:#7a728a;cursor:not-allowed;"' : ''} onclick="addToCart('${item.id}', 1)">
+                ${item.stock <= 0 ? 'Habis' : '🛒 Tambah'}
               </button>
             </div>
           </div>
@@ -1290,6 +1426,7 @@
       currentCategory = cat;
       document.querySelectorAll('.cat-pill').forEach(btn => btn.classList.remove('active'));
       if (el) el.classList.add('active');
+      trackEvent('filter_category', { category_name: cat });
       renderCatalog();
     }
 
@@ -1310,6 +1447,10 @@
       const emojis = ['🧸', '🍑', '🍓', '✨', '💖', '🧈', '🍼'];
       toy.textContent = emojis[squishClicks % emojis.length];
 
+      if (squishClicks === 1 || squishClicks % 5 === 0) {
+        trackEvent('squish_interact', { total_clicks: squishClicks });
+      }
+
       showToast(`Pencetan ke-${squishClicks}! Satisfying banget kan? 🥰`);
       setTimeout(() => {
         toy.classList.remove('squished');
@@ -1323,6 +1464,14 @@
       const item = products.find(p => p.id === id);
       if (!item) return;
 
+      trackEvent('view_item', {}, {
+        currency: 'IDR',
+        value: item.price,
+        items: [toGaItem(item, 1)]
+      });
+
+      const isOutOfStock = item.stock <= 0;
+      const safeName = item.name.replace(/'/g, "\\'");
       const content = document.getElementById('modalProductContent');
       content.innerHTML = `
         <div style="display:flex; flex-direction:column; gap:16px;">
@@ -1337,15 +1486,19 @@
           </div>
           <div style="background:#fdf5f9; padding:12px 16px; border-radius:14px; display:flex; justify-content:space-between; align-items:center;">
             <span style="font-size:13px; font-weight:700;">Status Ketersediaan:</span>
-            <span style="font-size:13px; font-weight:800; color:#10b981;">✅ Tersedia (${item.stock} pcs)</span>
+            <span style="font-size:13px; font-weight:800; color:${isOutOfStock ? '#ef4444' : '#10b981'};">
+              ${isOutOfStock ? '❌ Stok Habis' : `✅ Tersedia (${item.stock} pcs)`}
+            </span>
           </div>
           <div style="display:flex; gap:12px; margin-top:8px;">
-            <button class="btn-main" style="flex:1; justify-content:center;" onclick="addToCart('${item.id}', 1); closeProductModal();">
-              🛒 Masukkan Keranjang
+            <button class="btn-main" style="flex:1; justify-content:center; ${isOutOfStock ? 'background:#dcd6e4;color:#7a728a;box-shadow:none;cursor:not-allowed;' : ''}" ${isOutOfStock ? 'disabled' : ''} onclick="addToCart('${item.id}', 1); closeProductModal();">
+              ${isOutOfStock ? 'Stok Habis' : '🛒 Masukkan Keranjang'}
             </button>
             <a href="https://wa.me/6287780327452?text=Halo%20Admin%20Squishtopia!%20Saya%20tertarik%20dengan%20${encodeURIComponent(item.name)}%20(${formatRupiah(item.price)}),%20apakah%20masih%20tersedia?" 
                target="_blank" 
+               rel="noopener noreferrer"
                class="btn-sec" 
+               onclick="trackWaContact('product_modal', '${item.id}', '${safeName}', ${item.price})"
                style="justify-content:center;">
               📲 Beli via WA
             </a>
@@ -1367,25 +1520,33 @@
       const item = products.find(p => p.id === id);
       if (!item) return;
 
+      if (item.stock <= 0) {
+        showToast(`Maaf, stok ${item.name} sedang habis 😢`);
+        return;
+      }
+
       const existing = cart.find(c => c.id === id);
+      const nextQty = (existing ? existing.qty : 0) + qty;
+      if (nextQty > item.stock) {
+        showToast(`Maksimal stok tersedia: ${item.stock} pcs`);
+        return;
+      }
+
       if (existing) {
-        existing.qty += qty;
+        existing.qty = nextQty;
       } else {
         cart.push({ id, qty });
       }
 
+      saveCart();
       updateCartBadge();
       showToast(`🛒 ${item.name} berhasil ditambahkan!`);
-      
-      // GA Event
-      if (typeof gtag === 'function') {
-        gtag('event', 'add_to_cart', {
-          item_id: item.id,
-          item_name: item.name,
-          price: item.price,
-          quantity: qty
-        });
-      }
+
+      trackEvent('add_to_cart', {}, {
+        currency: 'IDR',
+        value: item.price * qty,
+        items: [toGaItem(item, qty)]
+      });
     }
 
     function updateCartBadge() {
@@ -1447,18 +1608,118 @@
     function changeCartQty(id, delta) {
       const item = cart.find(c => c.id === id);
       if (!item) return;
-      item.qty += delta;
+      const product = products.find(p => p.id === id);
+      const nextQty = item.qty + delta;
+
+      if (delta > 0 && product && nextQty > product.stock) {
+        showToast(`Maksimal stok tersedia: ${product.stock} pcs`);
+        return;
+      }
+
+      item.qty = nextQty;
       if (item.qty <= 0) {
         cart = cart.filter(c => c.id !== id);
       }
+      saveCart();
       updateCartBadge();
       renderCartDrawer();
     }
 
     function removeCartItem(id) {
       cart = cart.filter(c => c.id !== id);
+      saveCart();
       updateCartBadge();
       renderCartDrawer();
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(`✅ ${label} disalin: ${text}`);
+        }).catch(() => {
+          showToast(`${label}: ${text}`);
+        });
+      } else {
+        showToast(`${label}: ${text}`);
+      }
+    }
+
+    function updatePaymentInfo() {
+      const box = document.getElementById('paymentInfoBox');
+      const paymentEl = document.getElementById('coPayment');
+      if (!box || !paymentEl) return;
+
+      const payment = paymentEl.value;
+      if (payment.includes('QRIS')) {
+        box.innerHTML = `
+          <div style="font-weight:800; color:var(--pink-dark); margin-bottom:4px;">📲 Scan QRIS Resmi Squishtopia</div>
+          <img src="qris.jpg" alt="QRIS Resmi Squishtopia" class="qris-preview-img" onclick="window.open('qris.jpg','_blank')">
+          <a href="qris.jpg" target="_blank" rel="noopener noreferrer" style="font-size:12px; font-weight:800; color:var(--purple); text-decoration:underline;">🔍 Perbesar / Simpan QRIS</a>
+          <p style="font-size:12px; color:var(--ink-muted); margin-top:6px;">Scan QRIS di atas, lalu kirim bukti transfer saat chat WhatsApp terbuka.</p>
+        `;
+      } else if (payment.includes('BCA')) {
+        box.innerHTML = `
+          <div style="font-weight:800; color:var(--purple);">🏦 Transfer Bank BCA</div>
+          <div style="font-size:15px; font-weight:900; margin:4px 0;">5211878305 <span style="font-weight:700; font-size:13px;">a.n Squishtopia</span></div>
+          <button type="button" class="copy-btn" onclick="copyText('5211878305', 'No. rekening BCA')">📋 Salin No. Rekening</button>
+          <p style="font-size:12px; color:var(--ink-muted); margin-top:6px;">Kirim bukti transfer di WhatsApp setelah checkout.</p>
+        `;
+      } else if (payment.includes('DANA')) {
+        box.innerHTML = `
+          <div style="font-weight:800; color:var(--purple);">💳 Transfer DANA</div>
+          <div style="font-size:15px; font-weight:900; margin:4px 0;">087780327452 <span style="font-weight:700; font-size:13px;">a.n Squishtopia</span></div>
+          <button type="button" class="copy-btn" onclick="copyText('087780327452', 'No. DANA')">📋 Salin No. DANA</button>
+          <p style="font-size:12px; color:var(--ink-muted); margin-top:6px;">Kirim bukti transfer di WhatsApp setelah checkout.</p>
+        `;
+      } else {
+        box.innerHTML = `
+          <div style="font-weight:800; color:#059669;">💵 Bayar di Tempat (COD)</div>
+          <p style="font-size:12px; color:var(--ink-muted); margin-top:4px;">Bayar tunai saat pesanan diterima (kurir / COD area kampus).</p>
+        `;
+      }
+    }
+
+    function getCheckoutTotals() {
+      const subtotal = cart.reduce((sum, c) => {
+        const p = products.find(x => x.id === c.id);
+        return sum + (p ? p.price * c.qty : 0);
+      }, 0);
+
+      const courierEl = document.getElementById('coCourier');
+      const [courierLabel, rawFee, feeMode] = (courierEl ? courierEl.value : 'J&T Express (Reguler 2-3 hari)|12000').split('|');
+      const baseFee = Number(rawFee) || 0;
+
+      let ongkir = 0;
+      let ongkirLabel = '';
+      if (feeMode === 'konfirmasi') {
+        ongkir = 0;
+        ongkirLabel = 'Dikonfirmasi di WA';
+      } else if (feeMode === 'gratis') {
+        ongkir = 0;
+        ongkirLabel = 'GRATIS';
+      } else if (subtotal >= 150000) {
+        ongkir = 0;
+        ongkirLabel = 'GRATIS (Promo)';
+      } else {
+        ongkir = baseFee;
+        ongkirLabel = formatRupiah(ongkir);
+      }
+
+      return {
+        subtotal,
+        ongkir,
+        ongkirLabel,
+        total: subtotal + ongkir,
+        courierLabel
+      };
+    }
+
+    function recalcCheckoutSummary() {
+      const totals = getCheckoutTotals();
+      document.getElementById('coSubtotal').textContent = formatRupiah(totals.subtotal);
+      document.getElementById('coOngkir').textContent = totals.ongkirLabel;
+      document.getElementById('coGrandTotal').textContent = formatRupiah(totals.total);
+      return totals;
     }
 
     /* Checkout Modal */
@@ -1469,17 +1730,21 @@
       }
       closeCart();
 
-      const subtotal = cart.reduce((sum, c) => {
+      const totals = recalcCheckoutSummary();
+      updatePaymentInfo();
+
+      const gaItems = cart.map(c => {
         const p = products.find(x => x.id === c.id);
-        return sum + (p ? p.price * c.qty : 0);
-      }, 0);
+        return p ? toGaItem(p, c.qty) : null;
+      }).filter(Boolean);
 
-      const ongkir = subtotal >= 150000 ? 0 : 12000;
-      const total = subtotal + ongkir;
-
-      document.getElementById('coSubtotal').textContent = formatRupiah(subtotal);
-      document.getElementById('coOngkir').textContent = ongkir === 0 ? 'GRATIS (Promo)' : formatRupiah(ongkir);
-      document.getElementById('coGrandTotal').textContent = formatRupiah(total);
+      trackEvent('begin_checkout', {
+        shipping_tier: totals.courierLabel
+      }, {
+        currency: 'IDR',
+        value: totals.total,
+        items: gaItems
+      });
 
       document.getElementById('checkoutModal').classList.add('active');
     }
@@ -1490,25 +1755,33 @@
 
     function handleCheckoutSubmit(e) {
       e.preventDefault();
+      if (cart.length === 0) {
+        showToast('Keranjang belanja kosong!');
+        return;
+      }
+
       const nama = document.getElementById('coNama').value.trim();
       const hp = document.getElementById('coHp').value.trim();
       const alamat = document.getElementById('coAlamat').value.trim();
       const payment = document.getElementById('coPayment').value;
+      const totals = getCheckoutTotals();
+      const utm = getUtmParams();
 
-      let subtotal = 0;
       let orderItemsText = "";
+      const gaItems = [];
       cart.forEach((c, idx) => {
         const p = products.find(x => x.id === c.id);
         if (p) {
           const itemTotal = p.price * c.qty;
-          subtotal += itemTotal;
           orderItemsText += `${idx + 1}. ${p.name} (${c.qty} pcs) = ${formatRupiah(itemTotal)}\n`;
+          gaItems.push(toGaItem(p, c.qty));
         }
       });
 
-      const ongkir = subtotal >= 150000 ? 0 : 12000;
-      const total = subtotal + ongkir;
       const noOrder = "SQ-" + Math.floor(100000 + Math.random() * 900000);
+      const utmLine = utm.source
+        ? `- *Sumber:* ${utm.source}${utm.campaign ? ' (' + utm.campaign + ')' : ''}\n`
+        : '';
 
       const pesanWA = 
 `Halo Admin Squishtopia! 🧸✨
@@ -1517,21 +1790,39 @@ Saya mau order squishy dengan rincian berikut:
 🛒 *NO. ORDER: ${noOrder}*
 ------------------------------
 ${orderItemsText}------------------------------
-*Subtotal:* ${formatRupiah(subtotal)}
-*Ongkir:* ${ongkir === 0 ? 'GRATIS' : formatRupiah(ongkir)}
-*Total Pembayaran:* ${formatRupiah(total)}
+*Subtotal:* ${formatRupiah(totals.subtotal)}
+*Ongkir:* ${totals.ongkirLabel}
+*Total Pembayaran:* ${formatRupiah(totals.total)}
 
 📦 *DATA PENGIRIMAN:*
 - *Nama:* ${nama}
 - *No. WA:* ${hp}
 - *Alamat:* ${alamat}
+- *Kurir:* ${totals.courierLabel}
 - *Metode Bayar:* ${payment}
-
+${utmLine}
 Mohon konfirmasi pesanan dan instruksi pembayarannya ya min. Terima kasih! 🙏`;
 
-      // Clear Cart
+      trackEvent('whatsapp_checkout', {
+        transaction_id: noOrder,
+        payment_type: payment,
+        shipping_tier: totals.courierLabel,
+        utm_source: utm.source || 'direct',
+        utm_medium: utm.medium || 'none',
+        utm_campaign: utm.campaign || 'none'
+      }, {
+        transaction_id: noOrder,
+        currency: 'IDR',
+        value: totals.total,
+        shipping: totals.ongkir,
+        items: gaItems
+      });
+
+      // Clear Cart & Reset Form
       cart = [];
+      saveCart();
       updateCartBadge();
+      document.getElementById('checkoutForm').reset();
       closeCheckoutModal();
 
       // Open WhatsApp
@@ -1547,6 +1838,9 @@ Mohon konfirmasi pesanan dan instruksi pembayarannya ya min. Terima kasih! 🙏`
     }
 
     // Initialize App
+    saveUtmFromUrl();
+    updateCartBadge();
+    updatePaymentInfo();
     renderShowcase();
     renderCatalog();
     syncWithGoogleSheets();
