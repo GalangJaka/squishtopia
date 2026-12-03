@@ -736,6 +736,99 @@
     }
     .copy-btn:hover { background: #e2dbff; }
 
+    /* Auth / Member UI */
+    .auth-btn {
+      background: var(--pink-soft);
+      color: var(--pink-dark);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 13.5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: 1.5px solid #ffd8e6;
+      transition: all 0.25s ease;
+      max-width: 170px;
+    }
+    .auth-btn span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .auth-btn:hover {
+      background: var(--pink);
+      color: #fff;
+      border-color: var(--pink);
+      transform: translateY(-2px);
+    }
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #f8f2fa;
+      padding: 5px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+    .auth-tab {
+      background: transparent;
+      color: var(--ink-muted);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 13.5px;
+      transition: all 0.2s;
+    }
+    .auth-tab.active {
+      background: #fff;
+      color: var(--pink-dark);
+      box-shadow: 0 3px 10px rgba(40, 20, 60, 0.08);
+    }
+    .auth-error {
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: none;
+    }
+    .auth-hint {
+      font-size: 12px;
+      color: var(--ink-muted);
+      background: #faf7fc;
+      border-radius: 10px;
+      padding: 9px 12px;
+      margin-top: 12px;
+      line-height: 1.45;
+    }
+    .member-banner {
+      background: #f5f2ff;
+      border: 1.5px solid #dfd6ff;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--purple);
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .order-history-card {
+      background: #fffafd;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+
     /* Slide Cart Drawer */
     .drawer-overlay {
       position: fixed;
@@ -858,6 +951,8 @@
       .grid-card-body h3 { font-size: 14px; }
       .wa-float span { display: none; }
       .wa-float { padding: 12px; border-radius: 50%; }
+      .header-actions { gap: 8px; }
+      .auth-btn, .cart-btn { padding: 8px 12px; font-size: 12.5px; }
     }
   </style>
 </head>
@@ -884,6 +979,9 @@
         <span>Squishtopia</span>
       </div>
       <div class="header-actions">
+        <button class="auth-btn" id="authHeaderBtn" onclick="handleAuthHeaderClick()">
+          <span>👤 Masuk / Daftar</span>
+        </button>
         <button class="cart-btn" onclick="openCart()">
           <span>🛒 Keranjang</span>
           <span class="cart-badge" id="cartCount">0</span>
@@ -969,6 +1067,14 @@
     </div>
   </section>
 
+  <!-- Footer -->
+  <footer style="max-width:1200px; margin:20px auto 90px; padding:24px 20px; border-top:1.5px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; color:var(--ink-muted); font-size:13px;">
+    <div>© 2026 <b style="color:var(--ink);">Squishtopia</b> · Toko Mainan Squishy Lucu &amp; Gemes</div>
+    <div style="display:flex; align-items:center; gap:14px;">
+      <a href="dashboard.html" style="font-weight:800; color:var(--purple); background:var(--purple-soft); padding:6px 12px; border-radius:999px;">🔒 Dashboard Analytics</a>
+    </div>
+  </footer>
+
   <!-- ========================================================
        MODAL: DETAIL PRODUK
        ======================================================== -->
@@ -1010,7 +1116,8 @@
   <div class="modal-overlay" id="checkoutModal" onclick="closeCheckoutModal(event)">
     <div class="modal-box" onclick="event.stopPropagation()">
       <button class="close-btn" onclick="closeCheckoutModal()">✕</button>
-      <h3 style="margin-bottom:16px; color:#2b1f3d;">🛍️ Rincian Pesanan & Pembayaran</h3>
+      <h3 style="margin-bottom:12px; color:#2b1f3d;">🛍️ Rincian Pesanan & Pembayaran</h3>
+      <div id="coMemberBanner" class="member-banner"></div>
 
       <form id="checkoutForm" onsubmit="handleCheckoutSubmit(event)">
         <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:18px;">
@@ -1067,6 +1174,101 @@
           📲 Kirim Pesanan via WhatsApp
         </button>
       </form>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODAL: MASUK / DAFTAR PENGUNJUNG
+       ======================================================== -->
+  <div class="modal-overlay" id="authModal" onclick="closeAuthModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <button class="close-btn" onclick="closeAuthModal()">✕</button>
+      <h3 style="margin-bottom:6px; color:#2b1f3d;">🧸 Akun Member Squishtopia</h3>
+      <p style="font-size:13px; color:var(--ink-muted); margin-bottom:14px;">Masuk atau daftar agar data pengiriman otomatis terisi &amp; riwayat pesanan tersimpan.</p>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tabLoginBtn" onclick="switchAuthTab('login')">Masuk</button>
+        <button type="button" class="auth-tab" id="tabRegisterBtn" onclick="switchAuthTab('register')">Daftar Akun</button>
+      </div>
+
+      <div id="authErrorBox" class="auth-error"></div>
+
+      <form id="loginForm" onsubmit="handleLoginSubmit(event)">
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div>
+            <label style="font-size:13px; font-weight:800; display:block; margin-bottom:4px;">Email</label>
+            <input type="email" id="loginEmail" required placeholder="nama@email.com" style="width:100%; padding:10px 14px; border:1.5px solid var(--border); border-radius:12px;">
+          </div>
+          <div>
+            <label style="font-size:13px; font-weight:800; display:block; margin-bottom:4px;">Password</label>
+            <input type="password" id="loginPassword" required minlength="6" placeholder="Minimal 6 karakter" style="width:100%; padding:10px 14px; border:1.5px solid var(--border); border-radius:12px;">
+          </div>
+          <button type="submit" class="btn-main" id="loginSubmitBtn" style="width:100%; justify-content:center;">🔓 Masuk Sekarang</button>
+        </div>
+      </form>
+
+      <form id="registerForm" onsubmit="handleRegisterSubmit(event)" style="display:none;">
+        <div style="display:flex; flex-direction:column; gap:11px;">
+          <div>
+            <label style="font-size:13px; font-weight:800; display:block; margin-bottom:4px;">Nama Lengkap</label>
+            <input type="text" id="regName" required placeholder="Contoh: Sarah Azka" style="width:100%; padding:10px 14px; border:1.5px solid var(--border); border-radius:12px;">
+          </div>
+          <div>
+            <label style="font-size:13px; font-weight:800; display:block; margin-bottom:4px;">Email</label>
+            <input type="email" id="regEmail" required placeholder="nama@email.com" style="width:100%; padding:10px 14px; border:1.5px solid var(--border); border-radius:12px;">
+          </div>
+          <div>
+            <label style="font-size:13px; font-weight:800; display:block; margin-bottom:4px;">Nomor WhatsApp</label>
+            <input type="tel" id="regPhone" required placeholder="Contoh: 081234567890" style="width:100%; padding:10px 14px; border:1.5px solid var(--border); border-radius:12px;">
+          </div>
+          <div>
+            <label style="font-size:13px; font-weight:800; display:block; margin-bottom:4px;">Alamat Pengiriman (Opsional)</label>
+            <textarea id="regAddress" rows="2" placeholder="Bisa diisi sekarang atau saat checkout" style="width:100%; padding:10px 14px; border:1.5px solid var(--border); border-radius:12px;"></textarea>
+          </div>
+          <div>
+            <label style="font-size:13px; font-weight:800; display:block; margin-bottom:4px;">Buat Password</label>
+            <input type="password" id="regPassword" required minlength="6" placeholder="Minimal 6 karakter" style="width:100%; padding:10px 14px; border:1.5px solid var(--border); border-radius:12px;">
+          </div>
+          <button type="submit" class="btn-main" id="registerSubmitBtn" style="width:100%; justify-content:center;">✨ Daftar &amp; Masuk</button>
+        </div>
+      </form>
+
+      <div class="auth-hint" id="authBackendHint"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODAL: AKUN MEMBER & RIWAYAT PESANAN
+       ======================================================== -->
+  <div class="modal-overlay" id="accountModal" onclick="closeAccountModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <button class="close-btn" onclick="closeAccountModal()">✕</button>
+      <h3 style="margin-bottom:4px; color:#2b1f3d;">👤 Profil Member</h3>
+      <p id="accEmailText" style="font-size:13px; color:var(--ink-muted); margin-bottom:14px;"></p>
+
+      <form id="profileForm" onsubmit="handleProfileUpdate(event)" style="display:flex; flex-direction:column; gap:10px; margin-bottom:18px;">
+        <div>
+          <label style="font-size:12.5px; font-weight:800; display:block; margin-bottom:4px;">Nama Lengkap</label>
+          <input type="text" id="accName" required style="width:100%; padding:9px 12px; border:1.5px solid var(--border); border-radius:12px;">
+        </div>
+        <div>
+          <label style="font-size:12.5px; font-weight:800; display:block; margin-bottom:4px;">Nomor WhatsApp</label>
+          <input type="tel" id="accPhone" required style="width:100%; padding:9px 12px; border:1.5px solid var(--border); border-radius:12px;">
+        </div>
+        <div>
+          <label style="font-size:12.5px; font-weight:800; display:block; margin-bottom:4px;">Alamat Tersimpan</label>
+          <textarea id="accAddress" rows="2" style="width:100%; padding:9px 12px; border:1.5px solid var(--border); border-radius:12px;"></textarea>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:4px;">
+          <button type="submit" class="btn-main" id="saveProfileBtn" style="flex:1; justify-content:center;">💾 Simpan Profil</button>
+          <button type="button" class="btn-sec" onclick="handleLogoutUser()">🚪 Keluar Akun</button>
+        </div>
+      </form>
+
+      <div style="border-top:1.5px dashed var(--border); padding-top:14px;">
+        <h4 style="font-size:15px; margin-bottom:10px; color:var(--ink);">🧾 Riwayat Pesanan Saya</h4>
+        <div id="orderHistoryList"></div>
+      </div>
     </div>
   </div>
 
@@ -1154,26 +1356,48 @@
       }
     ];
 
+    // URL Web App hasil deploy `apps-script-auth.js` untuk simpan akun & order di Google Sheets:
+    const AUTH_API_URL = 'https://script.google.com/macros/s/AKfycbxumtOY7pGothME4GgrbCVfbEnP2lAov5Xxnt4FbOeSQW6lTQAT2D48WkW1YI26N35G/exec';
+
     const CART_STORAGE_KEY = 'squishtopia_cart';
     const UTM_STORAGE_KEY = 'squishtopia_utm';
+    const USER_STORAGE_KEY = 'squishtopia_user';
+    const ORDERS_STORAGE_KEY = 'squishtopia_orders';
+    const LOCAL_USERS_KEY = 'squishtopia_local_users';
+
+    function escHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function loadJsonStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function saveJsonStorage(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch (e) {}
+    }
 
     function loadCart() {
-      try {
-        const raw = localStorage.getItem(CART_STORAGE_KEY);
-        const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed : [];
-      } catch (e) {
-        return [];
-      }
+      const parsed = loadJsonStorage(CART_STORAGE_KEY, []);
+      return Array.isArray(parsed) ? parsed : [];
     }
 
     function saveCart() {
-      try {
-        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
-      } catch (e) {
-        console.warn('Gagal menyimpan keranjang:', e);
-      }
+      saveJsonStorage(CART_STORAGE_KEY, cart);
     }
+
+    let currentUser = loadJsonStorage(USER_STORAGE_KEY, null);
+    let userOrders = loadJsonStorage(ORDERS_STORAGE_KEY, []);
+    if (!Array.isArray(userOrders)) userOrders = [];
 
     function saveUtmFromUrl() {
       try {
@@ -1207,6 +1431,13 @@
         window.dataLayer.push({ event: eventName, ...params, ecommerce });
       } else {
         window.dataLayer.push({ event: eventName, ...params });
+      }
+
+      if (typeof gtag === 'function') {
+        const gaPayload = ecommerce
+          ? { ...params, ...ecommerce, send_to: 'G-70556EDPKV' }
+          : { ...params, send_to: 'G-70556EDPKV' };
+        gtag('event', eventName, gaPayload);
       }
     }
 
@@ -1722,6 +1953,362 @@
       return totals;
     }
 
+    /* ========================================================
+       AUTH & MEMBER GOOGLE SHEETS SYNC (OPSI A)
+       ======================================================== */
+    async function hashPassword(email, password) {
+      const input = String(email || '').trim().toLowerCase() + '::' + String(password || '');
+      if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+        try {
+          const data = new TextEncoder().encode(input);
+          const digest = await window.crypto.subtle.digest('SHA-256', data);
+          return Array.from(new Uint8Array(digest))
+            .map(b => b.toString(16).padStart(2, '0'))
+            .join('');
+        } catch (e) {}
+      }
+      // Fallback hash jika WebCrypto tidak tersedia
+      let h1 = 0x811c9dc5;
+      let h2 = 0x01000193;
+      for (let i = 0; i < input.length; i++) {
+        const ch = input.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 16777619) >>> 0;
+        h2 = Math.imul(h2 ^ (ch + i), 2246822519) >>> 0;
+      }
+      return h1.toString(16).padStart(8, '0') + h2.toString(16).padStart(8, '0');
+    }
+
+    async function callAuthApi(payload) {
+      if (!AUTH_API_URL) {
+        return { fallback: true };
+      }
+      const res = await fetch(AUTH_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      return data;
+    }
+
+    function updateAuthUI() {
+      const btn = document.getElementById('authHeaderBtn');
+      if (!btn) return;
+      if (currentUser && currentUser.name) {
+        const firstName = currentUser.name.split(' ')[0];
+        btn.innerHTML = `<span>👤 ${escHtml(firstName)}</span>`;
+        btn.title = `Akun: ${currentUser.email}`;
+      } else {
+        btn.innerHTML = '<span>👤 Masuk / Daftar</span>';
+        btn.title = 'Masuk atau daftar akun member Squishtopia';
+      }
+      renderCheckoutMemberBanner();
+    }
+
+    function handleAuthHeaderClick() {
+      if (currentUser) {
+        openAccountModal();
+      } else {
+        openAuthModal('login');
+      }
+    }
+
+    function openAuthModal(tab = 'login') {
+      switchAuthTab(tab);
+      const hint = document.getElementById('authBackendHint');
+      if (hint) {
+        hint.innerHTML = AUTH_API_URL
+          ? '🟢 Akun member tersinkronisasi langsung dengan database Google Sheets Squishtopia.'
+          : '💡 Data akun tersimpan di perangkat ini. (Pasang URL Web App di <code>AUTH_API_URL</code> untuk sinkronisasi ke Google Sheets.)';
+      }
+      document.getElementById('authModal').classList.add('active');
+    }
+
+    function closeAuthModal(e) {
+      if (e && e.target !== document.getElementById('authModal')) return;
+      document.getElementById('authModal').classList.remove('active');
+    }
+
+    function switchAuthTab(tab) {
+      const loginForm = document.getElementById('loginForm');
+      const regForm = document.getElementById('registerForm');
+      const tabLogin = document.getElementById('tabLoginBtn');
+      const tabReg = document.getElementById('tabRegisterBtn');
+      const errBox = document.getElementById('authErrorBox');
+      if (errBox) errBox.style.display = 'none';
+
+      if (tab === 'register') {
+        loginForm.style.display = 'none';
+        regForm.style.display = 'block';
+        tabLogin.classList.remove('active');
+        tabReg.classList.add('active');
+      } else {
+        loginForm.style.display = 'block';
+        regForm.style.display = 'none';
+        tabLogin.classList.add('active');
+        tabReg.classList.remove('active');
+      }
+    }
+
+    function showAuthError(msg) {
+      const box = document.getElementById('authErrorBox');
+      if (!box) return;
+      box.textContent = msg;
+      box.style.display = 'block';
+    }
+
+    async function handleRegisterSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('regName').value.trim();
+      const email = document.getElementById('regEmail').value.trim().toLowerCase();
+      const phone = document.getElementById('regPhone').value.trim();
+      const address = document.getElementById('regAddress').value.trim();
+      const password = document.getElementById('regPassword').value;
+      const btn = document.getElementById('registerSubmitBtn');
+      const utm = getUtmParams();
+
+      document.getElementById('authErrorBox').style.display = 'none';
+      btn.disabled = true;
+      btn.textContent = '⏳ Memproses...';
+
+      try {
+        const passwordHash = await hashPassword(email, password);
+        let userObj = null;
+        let usedSheets = false;
+
+        if (AUTH_API_URL) {
+          const res = await callAuthApi({
+            action: 'register',
+            name,
+            email,
+            phone,
+            address,
+            password_hash: passwordHash,
+            utm_source: utm.source || 'direct'
+          });
+          if (!res.ok) {
+            showAuthError(res.error || 'Pendaftaran gagal.');
+            return;
+          }
+          userObj = { ...res.user, password_hash: passwordHash };
+          usedSheets = true;
+        } else {
+          const localUsers = loadJsonStorage(LOCAL_USERS_KEY, {});
+          if (localUsers[email]) {
+            showAuthError('Email sudah terdaftar di browser ini. Silakan masuk.');
+            return;
+          }
+          userObj = {
+            user_id: 'USR-' + Math.floor(100000 + Math.random() * 900000),
+            created_at: new Date().toISOString(),
+            name,
+            email,
+            phone,
+            address,
+            password_hash: passwordHash
+          };
+          localUsers[email] = userObj;
+          saveJsonStorage(LOCAL_USERS_KEY, localUsers);
+        }
+
+        currentUser = userObj;
+        saveJsonStorage(USER_STORAGE_KEY, currentUser);
+        updateAuthUI();
+        document.getElementById('registerForm').reset();
+        closeAuthModal();
+
+        trackEvent('sign_up', {
+          method: usedSheets ? 'google_sheets' : 'local_fallback',
+          utm_source: utm.source || 'direct'
+        });
+
+        showToast(`🎉 Selamat datang, ${currentUser.name}!`);
+      } catch (err) {
+        showAuthError('Gagal terhubung ke server akun. Coba lagi sebentar.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '✨ Daftar & Masuk';
+      }
+    }
+
+    async function handleLoginSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const password = document.getElementById('loginPassword').value;
+      const btn = document.getElementById('loginSubmitBtn');
+
+      document.getElementById('authErrorBox').style.display = 'none';
+      btn.disabled = true;
+      btn.textContent = '⏳ Memeriksa...';
+
+      try {
+        const passwordHash = await hashPassword(email, password);
+        let userObj = null;
+        let usedSheets = false;
+
+        if (AUTH_API_URL) {
+          const res = await callAuthApi({
+            action: 'login',
+            email,
+            password_hash: passwordHash
+          });
+          if (!res.ok) {
+            showAuthError(res.error || 'Email atau password salah.');
+            return;
+          }
+          userObj = { ...res.user, password_hash: passwordHash };
+          if (Array.isArray(res.orders)) {
+            userOrders = res.orders;
+            saveJsonStorage(ORDERS_STORAGE_KEY, userOrders);
+          }
+          usedSheets = true;
+        } else {
+          const localUsers = loadJsonStorage(LOCAL_USERS_KEY, {});
+          const found = localUsers[email];
+          if (!found) {
+            showAuthError('Email belum terdaftar. Silakan klik tab Daftar Akun.');
+            return;
+          }
+          if (found.password_hash !== passwordHash) {
+            showAuthError('Password salah.');
+            return;
+          }
+          userObj = found;
+        }
+
+        currentUser = userObj;
+        saveJsonStorage(USER_STORAGE_KEY, currentUser);
+        updateAuthUI();
+        document.getElementById('loginForm').reset();
+        closeAuthModal();
+
+        trackEvent('login', {
+          method: usedSheets ? 'google_sheets' : 'local_fallback'
+        });
+
+        showToast(`👋 Halo lagi, ${currentUser.name}!`);
+      } catch (err) {
+        showAuthError('Gagal terhubung ke server akun. Coba lagi sebentar.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🔓 Masuk Sekarang';
+      }
+    }
+
+    function openAccountModal() {
+      if (!currentUser) {
+        openAuthModal('login');
+        return;
+      }
+      document.getElementById('accEmailText').textContent = `${currentUser.email} · ID: ${currentUser.user_id || '-'}`;
+      document.getElementById('accName').value = currentUser.name || '';
+      document.getElementById('accPhone').value = currentUser.phone || '';
+      document.getElementById('accAddress').value = currentUser.address || '';
+      renderOrderHistory();
+      document.getElementById('accountModal').classList.add('active');
+    }
+
+    function closeAccountModal(e) {
+      if (e && e.target !== document.getElementById('accountModal')) return;
+      document.getElementById('accountModal').classList.remove('active');
+    }
+
+    async function handleProfileUpdate(e) {
+      e.preventDefault();
+      if (!currentUser) return;
+      const name = document.getElementById('accName').value.trim();
+      const phone = document.getElementById('accPhone').value.trim();
+      const address = document.getElementById('accAddress').value.trim();
+      const btn = document.getElementById('saveProfileBtn');
+
+      btn.disabled = true;
+      btn.textContent = '⏳ Menyimpan...';
+
+      try {
+        if (AUTH_API_URL && currentUser.password_hash) {
+          const res = await callAuthApi({
+            action: 'update_profile',
+            email: currentUser.email,
+            password_hash: currentUser.password_hash,
+            name,
+            phone,
+            address
+          });
+          if (!res.ok) {
+            showToast(res.error || 'Gagal memperbarui profil.');
+            return;
+          }
+        } else {
+          const localUsers = loadJsonStorage(LOCAL_USERS_KEY, {});
+          if (localUsers[currentUser.email]) {
+            localUsers[currentUser.email] = { ...localUsers[currentUser.email], name, phone, address };
+            saveJsonStorage(LOCAL_USERS_KEY, localUsers);
+          }
+        }
+
+        currentUser = { ...currentUser, name, phone, address };
+        saveJsonStorage(USER_STORAGE_KEY, currentUser);
+        updateAuthUI();
+        showToast('✅ Profil member diperbarui!');
+      } catch (err) {
+        showToast('Gagal menyimpan profil ke server.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '💾 Simpan Profil';
+      }
+    }
+
+    function handleLogoutUser() {
+      currentUser = null;
+      try { localStorage.removeItem(USER_STORAGE_KEY); } catch (e) {}
+      updateAuthUI();
+      closeAccountModal();
+      showToast('Anda telah keluar dari akun member.');
+    }
+
+    function renderOrderHistory() {
+      const box = document.getElementById('orderHistoryList');
+      if (!box) return;
+      const myOrders = userOrders.filter(o =>
+        !currentUser || !o.email || o.email === currentUser.email || o.user_id === currentUser.user_id
+      );
+
+      if (myOrders.length === 0) {
+        box.innerHTML = '<div style="font-size:13px; color:var(--ink-muted); text-align:center; padding:14px;">Belum ada riwayat pesanan. Yuk belanja squishy pertamamu! 🧸</div>';
+        return;
+      }
+
+      box.innerHTML = myOrders.slice(0, 10).map(o => {
+        const dt = o.created_at ? new Date(o.created_at).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) : '-';
+        return `
+          <div class="order-history-card">
+            <div style="display:flex; justify-content:space-between; font-weight:800; margin-bottom:4px;">
+              <span style="color:var(--pink-dark);">${escHtml(o.order_no)}</span>
+              <span>${formatRupiah(o.total)}</span>
+            </div>
+            <div style="color:var(--ink); font-size:12.5px; margin-bottom:4px;">${escHtml(o.items_summary || '-')}</div>
+            <div style="color:var(--ink-muted); font-size:11.5px;">${dt} · ${escHtml(o.courier || '-')} · ${escHtml(o.payment || '-')}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderCheckoutMemberBanner() {
+      const banner = document.getElementById('coMemberBanner');
+      if (!banner) return;
+      if (currentUser) {
+        banner.innerHTML = `
+          <span>✨ Data diisi otomatis dari akun <b>${escHtml(currentUser.name)}</b></span>
+          <button type="button" onclick="closeCheckoutModal(); openAccountModal();" style="background:#fff; color:var(--purple); font-weight:800; font-size:12px; padding:4px 10px; border-radius:8px;">Edit Profil</button>
+        `;
+      } else {
+        banner.innerHTML = `
+          <span>Punya akun member? Masuk biar alamat terisi otomatis!</span>
+          <button type="button" onclick="closeCheckoutModal(); openAuthModal('login');" style="background:var(--purple); color:#fff; font-weight:800; font-size:12px; padding:5px 10px; border-radius:8px;">Masuk / Daftar</button>
+        `;
+      }
+    }
+
     /* Checkout Modal */
     function openCheckoutModal() {
       if (cart.length === 0) {
@@ -1729,6 +2316,13 @@
         return;
       }
       closeCart();
+
+      renderCheckoutMemberBanner();
+      if (currentUser) {
+        if (!document.getElementById('coNama').value.trim()) document.getElementById('coNama').value = currentUser.name || '';
+        if (!document.getElementById('coHp').value.trim()) document.getElementById('coHp').value = currentUser.phone || '';
+        if (!document.getElementById('coAlamat').value.trim()) document.getElementById('coAlamat').value = currentUser.address || '';
+      }
 
       const totals = recalcCheckoutSummary();
       updatePaymentInfo();
@@ -1749,7 +2343,8 @@
       document.getElementById('checkoutModal').classList.add('active');
     }
 
-    function closeCheckoutModal() {
+    function closeCheckoutModal(e) {
+      if (e && e.target !== document.getElementById('checkoutModal')) return;
       document.getElementById('checkoutModal').classList.remove('active');
     }
 
@@ -1768,12 +2363,14 @@
       const utm = getUtmParams();
 
       let orderItemsText = "";
+      const summaryParts = [];
       const gaItems = [];
       cart.forEach((c, idx) => {
         const p = products.find(x => x.id === c.id);
         if (p) {
           const itemTotal = p.price * c.qty;
           orderItemsText += `${idx + 1}. ${p.name} (${c.qty} pcs) = ${formatRupiah(itemTotal)}\n`;
+          summaryParts.push(`${p.name} x${c.qty}`);
           gaItems.push(toGaItem(p, c.qty));
         }
       });
@@ -1802,6 +2399,31 @@ ${orderItemsText}------------------------------
 - *Metode Bayar:* ${payment}
 ${utmLine}
 Mohon konfirmasi pesanan dan instruksi pembayarannya ya min. Terima kasih! 🙏`;
+
+      const orderRecord = {
+        order_no: noOrder,
+        created_at: new Date().toISOString(),
+        user_id: currentUser ? currentUser.user_id : 'GUEST',
+        email: currentUser ? currentUser.email : '',
+        name: nama,
+        phone: hp,
+        address: alamat,
+        courier: totals.courierLabel,
+        payment,
+        subtotal: totals.subtotal,
+        shipping: totals.ongkir,
+        total: totals.total,
+        items_summary: summaryParts.join(', '),
+        utm_source: utm.source || 'direct',
+        utm_campaign: utm.campaign || 'none'
+      };
+
+      userOrders.unshift(orderRecord);
+      saveJsonStorage(ORDERS_STORAGE_KEY, userOrders.slice(0, 30));
+
+      if (AUTH_API_URL) {
+        callAuthApi({ action: 'save_order', ...orderRecord }).catch(() => {});
+      }
 
       trackEvent('whatsapp_checkout', {
         transaction_id: noOrder,
@@ -1839,6 +2461,7 @@ Mohon konfirmasi pesanan dan instruksi pembayarannya ya min. Terima kasih! 🙏`
 
     // Initialize App
     saveUtmFromUrl();
+    updateAuthUI();
     updateCartBadge();
     updatePaymentInfo();
     renderShowcase();
