@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Dashboard Analytics — Squishtopia 🧸</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📊</text></svg>">
+
+  <!-- Google Fonts: Baloo 2 & Nunito (Serasi dengan Toko) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --pink: #ff6584;
+      --pink-dark: #e04b6c;
+      --pink-soft: #fff0f4;
+      --purple: #705df2;
+      --purple-soft: #f2efff;
+      --green: #10b981;
+      --green-soft: #ecfdf5;
+      --amber: #f59e0b;
+      --amber-soft: #fffbeb;
+      --bg: #fff8fb;
+      --card: #ffffff;
+      --ink: #201a33;
+      --muted: #6b6480;
+      --border: #f1e4ec;
+      --radius: 20px;
+      --shadow: 0 10px 30px rgba(40, 20, 60, 0.07);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .brand { font-family: 'Baloo 2', cursive; font-weight: 700; line-height: 1.25; }
+    a { text-decoration: none; color: inherit; }
+    button { font-family: inherit; border: none; cursor: pointer; outline: none; transition: all 0.2s; }
+    input, select {
+      font-family: inherit; width: 100%; padding: 11px 14px;
+      border: 1.5px solid var(--border); border-radius: 12px;
+      background: #fff; color: var(--ink); font-size: 14px; outline: none;
+    }
+    input:focus, select:focus {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px rgba(112, 93, 242, 0.14);
+    }
+
+    .btn-main {
+      background: linear-gradient(135deg, var(--pink), #ff859f);
+      color: #fff; font-weight: 800; padding: 11px 18px; border-radius: 12px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font-size: 14px; box-shadow: 0 6px 18px rgba(255, 101, 132, 0.28);
+    }
+    .btn-main:hover { transform: translateY(-1px); filter: brightness(1.03); }
+
+    .btn-purple {
+      background: var(--purple); color: #fff; font-weight: 800;
+      padding: 10px 16px; border-radius: 12px; font-size: 13.5px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-purple:hover { background: #5d49e0; }
+
+    .btn-sec {
+      background: var(--purple-soft); color: var(--purple); font-weight: 800;
+      padding: 10px 16px; border-radius: 12px; font-size: 13.5px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-sec:hover { background: #e3dcff; }
+
+    .btn-outline {
+      background: #fff; color: var(--ink); border: 1.5px solid var(--border);
+      font-weight: 800; padding: 9px 14px; border-radius: 12px; font-size: 13px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-outline:hover { border-color: var(--pink); color: var(--pink-dark); }
+
+    /* ================= LOGIN VIEW ================= */
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background: radial-gradient(circle at top left, #ffe4ee 0%, transparent 45%),
+                  radial-gradient(circle at bottom right, #ece6ff 0%, transparent 45%),
+                  var(--bg);
+    }
+    .login-card {
+      background: var(--card);
+      width: 100%;
+      max-width: 420px;
+      border-radius: 26px;
+      padding: 32px 28px;
+      box-shadow: var(--shadow);
+      border: 1.5px solid var(--border);
+    }
+    .login-head { text-align: center; margin-bottom: 24px; }
+    .login-icon {
+      width: 64px; height: 64px; border-radius: 20px;
+      background: linear-gradient(135deg, var(--pink-soft), var(--purple-soft));
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 32px; margin-bottom: 12px;
+    }
+    .login-head h1 { font-size: 26px; color: var(--ink); }
+    .login-head p { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 800; margin-bottom: 6px; color: var(--ink); }
+    .pw-wrap { position: relative; }
+    .pw-toggle {
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      background: var(--purple-soft); color: var(--purple); font-size: 12px;
+      font-weight: 800; padding: 4px 9px; border-radius: 8px;
+    }
+    .login-error {
+      background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca;
+      padding: 10px 12px; border-radius: 12px; font-size: 13px; font-weight: 700;
+      margin-bottom: 14px; display: none;
+    }
+    .login-footer {
+      margin-top: 20px; padding-top: 16px; border-top: 1px dashed var(--border);
+      display: flex; justify-content: space-between; align-items: center; font-size: 13px;
+    }
+
+    /* ================= DASHBOARD VIEW ================= */
+    .dash-wrap { display: none; padding-bottom: 60px; }
+    .dash-header {
+      background: rgba(255,255,255,0.92); backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border); position: sticky; top: 0; z-index: 50;
+    }
+    .dash-header-inner {
+      max-width: 1200px; margin: 0 auto; padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .brand { font-size: 22px; color: var(--pink-dark); display: flex; align-items: center; gap: 8px; }
+    .badge-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .pill-badge {
+      font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+      background: var(--purple-soft); color: var(--purple);
+    }
+    .pill-badge.green { background: var(--green-soft); color: #047857; }
+    .header-btns { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 24px 20px 0; }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px; margin-bottom: 24px;
+    }
+    .kpi-card {
+      background: var(--card); border-radius: var(--radius); padding: 18px 20px;
+      border: 1.5px solid var(--border); box-shadow: 0 4px 16px rgba(40,20,60,0.04);
+    }
+    .kpi-label { font-size: 12.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .kpi-val { font-family: 'Baloo 2', cursive; font-size: 30px; font-weight: 800; color: var(--ink); margin: 4px 0; }
+    .kpi-sub { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+
+    /* Panels */
+    .panel {
+      background: var(--card); border-radius: var(--radius); padding: 22px;
+      border: 1.5px solid var(--border); box-shadow: 0 6px 20px rgba(40,20,60,0.05);
+      margin-bottom: 24px;
+    }
+    .panel-head {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      flex-wrap: wrap; gap: 12px; margin-bottom: 16px;
+    }
+    .panel-head h2 { font-size: 21px; color: var(--ink); }
+    .panel-head p { font-size: 13.5px; color: var(--muted); }
+
+    .two-col { display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; }
+
+    /* Looker Embed Box */
+    .looker-frame-wrap {
+      border-radius: 16px; overflow: hidden; border: 1.5px solid var(--border);
+      background: #fafafa;
+    }
+    .looker-frame-wrap iframe {
+      width: 100%; min-height: 620px; border: 0; display: block;
+    }
+    .guide-box {
+      background: linear-gradient(135deg, #fff5f9, #f5f2ff);
+      border: 1.5px dashed #decff7; border-radius: 16px; padding: 20px;
+    }
+    .guide-steps { margin: 12px 0 16px 18px; font-size: 13.5px; color: #3d3454; display: flex; flex-direction: column; gap: 6px; }
+    .url-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+    .url-bar input { flex: 1; min-width: 220px; }
+
+    /* UTM Generator */
+    .utm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .utm-output {
+      background: #faf6ff; border: 1.5px solid #e4dbfb; border-radius: 12px;
+      padding: 12px 14px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 13px; color: var(--purple); word-break: break-all; margin-bottom: 12px;
+    }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid #f4eaf2; }
+    th { font-size: 12px; text-transform: uppercase; color: var(--muted); font-weight: 800; background: #fffafd; }
+    .stock-pill {
+      display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 800;
+    }
+    .stock-ok { background: var(--green-soft); color: #047857; }
+    .stock-low { background: var(--amber-soft); color: #b45309; }
+    .stock-out { background: #fef2f2; color: #b91c1c; }
+
+    .event-list { display: flex; flex-direction: column; gap: 10px; }
+    .event-item {
+      background: #fffafd; border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .event-code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 12.5px; font-weight: 700; color: var(--purple);
+      background: var(--purple-soft); padding: 3px 8px; border-radius: 8px;
+    }
+
+    #toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(30px);
+      background: #251d38; color: #fff; padding: 11px 22px; border-radius: 999px;
+      font-weight: 700; font-size: 13.5px; z-index: 999; opacity: 0; pointer-events: none;
+      transition: all 0.25s; box-shadow: 0 10px 26px rgba(0,0,0,0.2);
+    }
+    #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    @media (max-width: 900px) {
+      .two-col { grid-template-columns: 1fr; }
+      .looker-frame-wrap iframe { min-height: 480px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================
+       HALAMAN LOGIN
+       ======================================================== -->
+  <section id="loginView" class="login-wrap">
+    <div class="login-card">
+      <div class="login-head">
+        <div class="login-icon">📊</div>
+        <h1>Squishtopia Analytics</h1>
+        <p>Masuk untuk melihat dashboard Google Analytics, link UTM promosi, dan stok produk live.</p>
+      </div>
+
+      <div id="loginError" class="login-error">Username atau password salah.</div>
+
+      <form onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="loginUser">Username</label>
+          <input type="text" id="loginUser" required autocomplete="username" placeholder="Masukkan username">
+        </div>
+        <div class="form-group">
+          <label for="loginPass">Password</label>
+          <div class="pw-wrap">
+            <input type="password" id="loginPass" required autocomplete="current-password" placeholder="Masukkan password" style="padding-right: 72px;">
+            <button type="button" class="pw-toggle" onclick="togglePassword()">Lihat</button>
+          </div>
+        </div>
+        <button type="submit" class="btn-main" style="width:100%; margin-top:4px;">🔓 Masuk ke Dashboard</button>
+      </form>
+
+      <div class="login-footer">
+        <a href="index.html" style="font-weight:800; color:var(--purple);">← Kembali ke Toko</a>
+        <span style="color:var(--muted); font-size:12px;">GA4: G-70556EDPKV</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       HALAMAN DASHBOARD (SETELAH LOGIN)
+       ======================================================== -->
+  <section id="dashboardView" class="dash-wrap">
+    <header class="dash-header">
+      <div class="dash-header-inner">
+        <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+          <div class="brand">🧸 Squishtopia Analytics</div>
+          <div class="badge-row">
+            <span class="pill-badge green">GA4: G-70556EDPKV</span>
+            <span class="pill-badge">GTM: GTM-5K8VVGB9</span>
+          </div>
+        </div>
+        <div class="header-btns">
+          <a href="https://analytics.google.com/" target="_blank" rel="noopener noreferrer" class="btn-purple">📊 Buka Google Analytics</a>
+          <a href="index.html" class="btn-sec">🛍️ Lihat Toko</a>
+          <button type="button" class="btn-outline" onclick="handleLogout()">🚪 Keluar</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- KPI Inventori Live -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Total SKU Produk</div>
+          <div class="kpi-val" id="kpiSku">-</div>
+          <div class="kpi-sub">Sinkron Google Sheets</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Total Unit Stok</div>
+          <div class="kpi-val" id="kpiTotalStock">-</div>
+          <div class="kpi-sub">Siap terjual saat ini</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Stok Menipis / Habis</div>
+          <div class="kpi-val" id="kpiLowStock">-</div>
+          <div class="kpi-sub">SKU dengan stok ≤ 15 pcs</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Rata-rata Harga</div>
+          <div class="kpi-val" id="kpiAvgPrice">-</div>
+          <div class="kpi-sub">Harga jual katalog aktif</div>
+        </div>
+      </div>
+
+      <!-- Panel Dashboard Google Analytics / Looker Studio -->
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>📈 Dashboard Traffic & Konversi (GA4 → Looker Studio)</h2>
+            <p>Menampilkan laporan live dari properti GA4 <b>G-70556EDPKV</b> langsung di dalam halaman ini tanpa verifikasi login ulang.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn-outline" id="btnToggleLookerEdit" onclick="toggleLookerForm()" style="display:none;">✏️ Ganti URL Embed</button>
+            <a href="https://lookerstudio.google.com/" target="_blank" rel="noopener noreferrer" class="btn-sec">🔗 Buka Looker Studio</a>
+          </div>
+        </div>
+
+        <div id="lookerDisplayArea"></div>
+
+        <div id="lookerSetupArea" class="guide-box" style="display:none;">
+          <h3 style="font-size:17px; color:var(--purple);">Cara Menampilkan Grafik GA4 (G-70556EDPKV) di Sini:</h3>
+          <ol class="guide-steps">
+            <li>Buka <a href="https://lookerstudio.google.com/" target="_blank" rel="noopener noreferrer" style="color:var(--purple); text-decoration:underline; font-weight:800;">lookerstudio.google.com</a> → <b>Create → Report</b> → pilih konektor <b>Google Analytics</b> → pilih properti <b>Squishtopia (G-70556EDPKV)</b>.</li>
+            <li>Klik menu <b>Share → Manage access</b> menjadi <i>Anyone with the link can view</i>, lalu klik <b>File → Embed report → Enable embedding</b> dan salin <b>Embed URL</b>-nya.</li>
+            <li>Tempel URL tersebut di bawah ini untuk uji coba di browser ini (dan tempel juga ke <code>DEFAULT_LOOKER_URL</code> di file <code>dashboard.html</code> agar otomatis tampil di perangkat dosen).</li>
+          </ol>
+          <div class="url-bar">
+            <input type="url" id="lookerUrlInput" placeholder="https://lookerstudio.google.com/embed/reporting/...">
+            <button type="button" class="btn-purple" onclick="saveLookerUrl()">💾 Simpan &amp; Tampilkan</button>
+            <button type="button" class="btn-outline" onclick="clearLookerUrl()">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel Generator UTM -->
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>🔗 Generator Link UTM Promosi (Analisis per Kanal &amp; Periode)</h2>
+            <p>Gunakan link di bawah saat promosi di tiap media agar traffic &amp; checkout WhatsApp terpisah rapi per kanal di GA4.</p>
+          </div>
+        </div>
+
+        <div class="utm-grid">
+          <div>
+            <label style="font-size:12.5px; font-weight:800; display:block; margin-bottom:4px;">Sumber Kanal (utm_source)</label>
+            <select id="utmSource" onchange="updateUtmLink()">
+              <option value="instagram">Instagram</option>
+              <option value="tiktok">TikTok</option>
+              <option value="whatsapp">WhatsApp</option>
+              <option value="kampus">Poster / QR Kampus</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:12.5px; font-weight:800; display:block; margin-bottom:4px;">Medium (utm_medium)</label>
+            <select id="utmMedium" onchange="updateUtmLink()">
+              <option value="social">social</option>
+              <option value="video">video</option>
+              <option value="chat">chat</option>
+              <option value="offline">offline</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:12.5px; font-weight:800; display:block; margin-bottom:4px;">Periode / Kampanye (utm_campaign)</label>
+            <input type="text" id="utmCampaign" value="periode1" oninput="updateUtmLink()" placeholder="misal: periode1 atau promo_des">
+          </div>
+        </div>
+
+        <div class="utm-output" id="utmPreviewUrl">https://squishtopia-two.vercel.app/?utm_source=instagram&utm_medium=social&utm_campaign=periode1</div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn-main" onclick="copyUtmLink()">📋 Salin Link UTM</button>
+          <a id="utmTestLink" href="https://squishtopia-two.vercel.app/?utm_source=instagram&utm_medium=social&utm_campaign=periode1" target="_blank" rel="noopener noreferrer" class="btn-outline">🧪 Uji Buka Link</a>
+        </div>
+      </div>
+
+      <!-- Tabel Katalog & Event GA4 -->
+      <div class="two-col">
+        <div class="panel" style="margin-bottom:0;">
+          <div class="panel-head">
+            <div>
+              <h2>📦 Katalog &amp; Stok Live (Google Sheets)</h2>
+              <p id="sheetSyncStatus">Memuat data dari Google Sheets...</p>
+            </div>
+            <button type="button" class="btn-sec" onclick="loadInventoryFromSheets(true)">🔄 Refresh</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>SKU</th>
+                  <th>Nama Produk</th>
+                  <th>Kategori</th>
+                  <th>Harga</th>
+                  <th>Stok</th>
+                </tr>
+              </thead>
+              <tbody id="inventoryTableBody">
+                <tr><td colspan="5" style="text-align:center; color:var(--muted);">Memuat data...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-bottom:0;">
+          <div class="panel-head">
+            <div>
+              <h2>🎯 Event Funnel GA4 Terpasang</h2>
+              <p>Semua event ini dikirim ke <code>G-70556EDPKV</code> &amp; <code>GTM-5K8VVGB9</code>.</p>
+            </div>
+          </div>
+          <div class="event-list">
+            <div class="event-item">
+              <div><b>Lihat Detail Produk</b><div style="font-size:12px; color:var(--muted);">Saat modal produk dibuka</div></div>
+              <span class="event-code">view_item</span>
+            </div>
+            <div class="event-item">
+              <div><b>Tambah ke Keranjang</b><div style="font-size:12px; color:var(--muted);">Klik + Keranjang</div></div>
+              <span class="event-code">add_to_cart</span>
+            </div>
+            <div class="event-item">
+              <div><b>Mulai Checkout</b><div style="font-size:12px; color:var(--muted);">Buka modal rincian pembayaran</div></div>
+              <span class="event-code">begin_checkout</span>
+            </div>
+            <div class="event-item">
+              <div><b>Checkout via WhatsApp</b><div style="font-size:12px; color:var(--muted);">Submit pesanan + kurir + UTM</div></div>
+              <span class="event-code">whatsapp_checkout</span>
+            </div>
+            <div class="event-item">
+              <div><b>Klik Chat Admin WA</b><div style="font-size:12px; color:var(--muted);">Hero, floating button, modal</div></div>
+              <span class="event-code">contact_whatsapp</span>
+            </div>
+            <div class="event-item">
+              <div><b>Filter &amp; Simulator</b><div style="font-size:12px; color:var(--muted);">Interaksi kategori &amp; squishy</div></div>
+              <span class="event-code">filter_category</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <div id="toast">Berhasil disalin!</div>
+
+  <script>
+    /* ========================================================
+       KONFIGURASI DASHBOARD & KREDENSIAL LOGIN
+       ======================================================== */
+    const DASHBOARD_CONFIG = {
+      GA4_MEASUREMENT_ID: 'G-70556EDPKV',
+      GTM_ID: 'GTM-5K8VVGB9',
+      STORE_URL: 'https://squishtopia-two.vercel.app',
+      SHEET_CSV_URL: 'https://docs.google.com/spreadsheets/d/1M8Jd3FOhqGRWU-j25YO74ZZQIOtt1-TG_b4LxzF4L8k/export?format=csv',
+      // Tempel URL Embed Looker Studio di sini agar otomatis tampil untuk semua pengguna/dosen:
+      DEFAULT_LOOKER_URL: '',
+      VALID_USERS: ['squishtopia', 'admin'],
+      PASSWORD: 'Squishtopia2026'
+    };
+
+    const AUTH_KEY = 'squishtopia_admin_auth';
+    const LOOKER_KEY = 'squishtopia_looker_embed_url';
+
+    function esc(str) {
+      return String(str).replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function formatRupiah(num) {
+      return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    /* ========================================================
+       AUTENTIKASI LOGIN
+       ======================================================== */
+    function togglePassword() {
+      const input = document.getElementById('loginPass');
+      const btn = document.querySelector('.pw-toggle');
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = 'Sembunyi';
+      } else {
+        input.type = 'password';
+        btn.textContent = 'Lihat';
+      }
+    }
+
+    function isAuthenticated() {
+      try {
+        return sessionStorage.getItem(AUTH_KEY) === '1';
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById('loginUser').value.trim().toLowerCase();
+      const pass = document.getElementById('loginPass').value;
+      const errBox = document.getElementById('loginError');
+
+      if (DASHBOARD_CONFIG.VALID_USERS.includes(user) && pass === DASHBOARD_CONFIG.PASSWORD) {
+        errBox.style.display = 'none';
+        try { sessionStorage.setItem(AUTH_KEY, '1'); } catch (err) {}
+        enterDashboard();
+      } else {
+        errBox.style.display = 'block';
+      }
+    }
+
+    function handleLogout() {
+      try { sessionStorage.removeItem(AUTH_KEY); } catch (err) {}
+      document.getElementById('dashboardView').style.display = 'none';
+      document.getElementById('loginView').style.display = 'flex';
+      document.getElementById('loginPass').value = '';
+    }
+
+    function enterDashboard() {
+      document.getElementById('loginView').style.display = 'none';
+      document.getElementById('dashboardView').style.display = 'block';
+      renderLookerEmbed();
+      updateUtmLink();
+      loadInventoryFromSheets(false);
+    }
+
+    /* ========================================================
+       LOOKER STUDIO EMBED
+       ======================================================== */
+    function getSavedLookerUrl() {
+      try {
+        return localStorage.getItem(LOOKER_KEY) || DASHBOARD_CONFIG.DEFAULT_LOOKER_URL || '';
+      } catch (e) {
+        return DASHBOARD_CONFIG.DEFAULT_LOOKER_URL || '';
+      }
+    }
+
+    function renderLookerEmbed() {
+      const url = getSavedLookerUrl().trim();
+      const displayArea = document.getElementById('lookerDisplayArea');
+      const setupArea = document.getElementById('lookerSetupArea');
+      const toggleBtn = document.getElementById('btnToggleLookerEdit');
+
+      if (url && /^https:\/\/lookerstudio\.google\.com\//i.test(url)) {
+        displayArea.innerHTML = `
+          <div class="looker-frame-wrap">
+            <iframe src="${esc(url)}" allowfullscreen sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
+          </div>
+          <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:12.5px; color:var(--muted);">
+            <span>Sumber data: Google Analytics 4 (${DASHBOARD_CONFIG.GA4_MEASUREMENT_ID})</span>
+            <a href="${esc(url)}" target="_blank" rel="noopener noreferrer" style="color:var(--purple); font-weight:800; text-decoration:underline;">↗ Buka Laporan Layar Penuh</a>
+          </div>
+        `;
+        setupArea.style.display = 'none';
+        toggleBtn.style.display = 'inline-flex';
+        document.getElementById('lookerUrlInput').value = url;
+      } else {
+        displayArea.innerHTML = '';
+        setupArea.style.display = 'block';
+        toggleBtn.style.display = 'none';
+      }
+    }
+
+    function toggleLookerForm() {
+      const setupArea = document.getElementById('lookerSetupArea');
+      setupArea.style.display = setupArea.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function saveLookerUrl() {
+      const val = document.getElementById('lookerUrlInput').value.trim();
+      if (!val || !/^https:\/\/lookerstudio\.google\.com\//i.test(val)) {
+        showToast('Masukkan URL Looker Studio yang valid (https://lookerstudio.google.com/...)');
+        return;
+      }
+      try { localStorage.setItem(LOOKER_KEY, val); } catch (e) {}
+      renderLookerEmbed();
+      showToast('Embed Looker Studio berhasil dipasang! 📊');
+    }
+
+    function clearLookerUrl() {
+      try { localStorage.removeItem(LOOKER_KEY); } catch (e) {}
+      document.getElementById('lookerUrlInput').value = '';
+      renderLookerEmbed();
+      showToast('URL Embed direset.');
+    }
+
+    /* ========================================================
+       GENERATOR LINK UTM
+       ======================================================== */
+    function updateUtmLink() {
+      const src = document.getElementById('utmSource').value;
+      const med = document.getElementById('utmMedium').value;
+      const cmp = encodeURIComponent(document.getElementById('utmCampaign').value.trim() || 'periode1');
+      const fullUrl = `${DASHBOARD_CONFIG.STORE_URL}/?utm_source=${encodeURIComponent(src)}&utm_medium=${encodeURIComponent(med)}&utm_campaign=${cmp}`;
+      document.getElementById('utmPreviewUrl').textContent = fullUrl;
+      document.getElementById('utmTestLink').href = fullUrl;
+    }
+
+    function copyUtmLink() {
+      const url = document.getElementById('utmPreviewUrl').textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+          showToast('📋 Link UTM berhasil disalin!');
+        }).catch(() => showToast('Salin manual dari kotak preview ya.'));
+      } else {
+        showToast('Salin manual dari kotak preview ya.');
+      }
+    }
+
+    /* ========================================================
+       SINKRON DATA STOK GOOGLE SHEETS (CSV)
+       ======================================================== */
+    function parseCSV(text) {
+      return text.split('\n').map(line => {
+        const result = [];
+        let cur = '';
+        let inQuotes = false;
+        for (let i = 0; i < line.length; i++) {
+          const c = line[i];
+          if (c === '"') { inQuotes = !inQuotes; }
+          else if (c === ',' && !inQuotes) { result.push(cur.trim()); cur = ''; }
+          else { cur += c; }
+        }
+        result.push(cur.trim());
+        return result;
+      });
+    }
+
+    async function loadInventoryFromSheets(isManual = false) {
+      const statusEl = document.getElementById('sheetSyncStatus');
+      const tbody = document.getElementById('inventoryTableBody');
+      statusEl.textContent = '⏳ Menyinkronkan data Google Sheets...';
+
+      try {
+        const res = await fetch(`${DASHBOARD_CONFIG.SHEET_CSV_URL}&t=${Date.now()}`);
+        const text = await res.text();
+        const rows = parseCSV(text);
+        const items = [];
+
+        for (let i = 1; i < rows.length; i++) {
+          const r = rows[i];
+          if (!r[0] && !r[1]) continue;
+          const id = r[0] || `SQ${i}`;
+          const name = r[1] || 'Squishy';
+          let cat = r[2] || '';
+          if (!cat) {
+            if (name.toLowerCase().includes('marshmallow')) cat = 'Marshmallow';
+            else if (name.toLowerCase().includes('coconut')) cat = 'Coconut Oil';
+            else if (name.toLowerCase().includes('butter')) cat = 'Butter';
+            else cat = 'Umum';
+          }
+          const price = Number(String(r[3] || '').replace(/\D/g, '')) || 0;
+          const stock = Number(String(r[4] || '').replace(/\D/g, '')) || 0;
+          items.push({ id, name, cat, price, stock });
+        }
+
+        if (items.length === 0) throw new Error('Data kosong');
+
+        const totalStock = items.reduce((s, x) => s + x.stock, 0);
+        const lowStock = items.filter(x => x.stock <= 15).length;
+        const avgPrice = items.reduce((s, x) => s + x.price, 0) / items.length;
+
+        document.getElementById('kpiSku').textContent = items.length;
+        document.getElementById('kpiTotalStock').textContent = totalStock;
+        document.getElementById('kpiLowStock').textContent = lowStock;
+        document.getElementById('kpiAvgPrice').textContent = formatRupiah(Math.round(avgPrice));
+
+        tbody.innerHTML = items.map(it => {
+          const pillCls = it.stock <= 0 ? 'stock-out' : (it.stock <= 15 ? 'stock-low' : 'stock-ok');
+          const pillTxt = it.stock <= 0 ? 'Habis (0)' : `${it.stock} pcs`;
+          return `
+            <tr>
+              <td><b>${esc(it.id)}</b></td>
+              <td>${esc(it.name)}</td>
+              <td>${esc(it.cat)}</td>
+              <td>${formatRupiah(it.price)}</td>
+              <td><span class="stock-pill ${pillCls}">${pillTxt}</span></td>
+            </tr>
+          `;
+        }).join('');
+
+        statusEl.textContent = `🟢 Terakhir sinkron: ${new Date().toLocaleTimeString('id-ID')}`;
+        if (isManual) showToast('Data Google Sheets diperbarui! 🔄');
+      } catch (err) {
+        statusEl.textContent = '⚠️ Gagal memuat Google Sheets (cek koneksi / akses sheet).';
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#b91c1c;">Gagal mengambil data Google Sheets.</td></tr>';
+      }
+    }
+
+    // Init
+    if (isAuthenticated()) {
+      enterDashboard();
+    }
+  </script>
+</body>
+</html>
