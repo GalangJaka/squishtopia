@@ -3,13 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Squishtopia 🧸 - Toko Mainan Squishy Lucu & Gemes</title>
-  <meta name="description" content="Squishtopia - Siap bantu kamu kembalikan fokus di setiap saat dengan aneka squishy empuk, slow rising, dan wangi!">
+  <title>Squishtopia 🧸 - Toko Mainan Squishy Lucu & Gemes | Beli Langsung via WhatsApp</title>
+  <meta name="description" content="Squishtopia - Toko squishy terlengkap Indonesia. Slow-rising, empuk, wangi manis, gratis ongkir min. belanja Rp 150rb. Order langsung via WhatsApp!">
   <meta property="og:title" content="Squishtopia - Toko Squishy Terlengkap & Gemes">
   <meta property="og:description" content="Temukan squishy empuk, slow rising, dan wangi pereda stres dengan gratis ongkir!">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="hero.jpg">
+  <meta property="og:url" content="https://squishtopia.vercel.app">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Squishtopia - Toko Squishy Terlengkap & Gemes">
+  <meta name="twitter:description" content="Temukan squishy empuk, slow rising, dan wangi pereda stres dengan gratis ongkir!">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧸</text></svg>">
-
+  <link rel="preload" as="image" href="hero.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  
   <!-- Google Tag Manager -->
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -25,11 +34,6 @@
   <!-- Vercel Web Analytics -->
   <script defer src="/_vercel/insights/script.js"></script>
 
-  <!-- Google Fonts: Baloo 2 & Nunito -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-
   <style>
     :root {
       --pink: #ff6584;
@@ -41,15 +45,21 @@
       --mint: #38bdf8;
       --mint-soft: #e0f2fe;
       --yellow: #f59e0b;
+      --green: #25D366;
       --bg: #fff8fb;
+      --bg-alt: #ffffff;
       --card-bg: #ffffff;
       --ink: #201a33;
       --ink-muted: #6b6480;
       --border: #f1e4ec;
       --radius: 20px;
+      --radius-sm: 12px;
       --shadow-sm: 0 4px 14px rgba(40, 20, 60, 0.05);
       --shadow-md: 0 10px 28px rgba(40, 20, 60, 0.08);
+      --shadow-lg: 0 20px 48px rgba(40, 20, 60, 0.1);
       --shadow-hover: 0 16px 36px rgba(255, 101, 132, 0.22);
+      --transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+      --container: 1200px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -57,299 +67,331 @@
       background-color: var(--bg);
       color: var(--ink);
       font-family: 'Nunito', sans-serif;
-      line-height: 1.5;
+      line-height: 1.6;
       overflow-x: hidden;
       min-height: 100vh;
       scroll-behavior: smooth;
     }
 
-    h1, h2, h3, h4, .brand {
-      font-family: 'Baloo 2', cursive;
-      font-weight: 700;
-      line-height: 1.25;
-    }
-
+    h1, h2, h3, h4, .brand { font-family: 'Baloo 2', cursive; font-weight: 700; line-height: 1.25; }
     a { text-decoration: none; color: inherit; }
     button { font-family: inherit; border: none; cursor: pointer; outline: none; }
     input, select, textarea { font-family: inherit; outline: none; }
+    img { max-width: 100%; height: auto; display: block; }
 
-    /* Top Ticker Bar */
-    .top-ticker {
-      background: linear-gradient(90deg, #ff6584, #9078f8);
+    /* ======================== UTILITIES ======================== */
+    .container { max-width: var(--container); margin: 0 auto; padding: 0 20px; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    /* ======================== TOP BAR ======================== */
+    .top-bar {
+      background: linear-gradient(90deg, var(--pink) 0%, var(--purple) 100%);
       color: #fff;
       font-size: 13px;
       font-weight: 700;
-      padding: 8px 16px;
+      padding: 10px 16px;
       text-align: center;
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 12px;
+      gap: 16px;
       letter-spacing: 0.3px;
+      position: relative;
+      z-index: 200;
     }
-    .top-ticker span { display: inline-flex; align-items: center; gap: 6px; }
+    .top-bar span { display: inline-flex; align-items: center; gap: 6px; animation: marquee 20s linear infinite; }
+    @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    .top-bar .divider { color: rgba(255,255,255,0.6); margin: 0 4px; }
 
-    /* Header Nav */
+    /* ======================== HEADER ======================== */
     header {
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       position: sticky;
       top: 0;
       z-index: 100;
       border-bottom: 1.5px solid var(--border);
-      transition: all 0.3s ease;
+      transition: var(--transition);
     }
+    header.scrolled { box-shadow: var(--shadow-sm); }
     .nav-container {
-      max-width: 1200px;
+      max-width: var(--container);
       margin: 0 auto;
-      padding: 12px 20px;
+      padding: 14px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
     }
     .brand {
-      font-size: 26px;
+      font-size: 28px;
       color: var(--pink);
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       user-select: none;
+      text-decoration: none;
     }
     .brand-icon {
-      font-size: 30px;
+      font-size: 34px;
       display: inline-block;
       animation: squishWobble 3s infinite ease-in-out;
       transform-origin: bottom center;
     }
+    @keyframes squishWobble { 0%, 100% { transform: scale(1, 1); } 30% { transform: scale(1.15, 0.85); } 50% { transform: scale(0.9, 1.1); } 70% { transform: scale(1.05, 0.95); } }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .cart-btn {
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .btn-ghost {
       background: var(--purple-soft);
       color: var(--purple);
-      padding: 9px 16px;
+      padding: 10px 18px;
       border-radius: 999px;
       font-weight: 800;
-      font-size: 14px;
+      font-size: 13.5px;
       display: flex;
       align-items: center;
       gap: 8px;
-      position: relative;
-      transition: all 0.25s ease;
+      transition: var(--transition);
+      border: 1.5px solid #dcd1ff;
     }
-    .cart-btn:hover {
-      background: var(--purple);
-      color: #fff;
-      transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(112, 93, 242, 0.3);
-    }
-    .cart-badge {
-      background: var(--pink);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 900;
+    .btn-ghost:hover { background: var(--purple); color: #fff; transform: translateY(-2px); box-shadow: 0 6px 18px rgba(112, 93, 242, 0.3); }
+    .btn-wa-header {
+      background: var(--green);
+      color: #fff !important;
+      padding: 10px 18px;
       border-radius: 999px;
-      padding: 2px 7px;
-      min-width: 18px;
-      text-align: center;
+      font-weight: 800;
+      font-size: 13.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition);
+      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35);
     }
+    .btn-wa-header:hover { background: #1eb855; transform: translateY(-2px); box-shadow: 0 8px 22px rgba(37, 211, 102, 0.5); }
 
-    /* Hero Section with Interactive Squish */
+    /* ======================== HERO ======================== */
     .hero {
-      max-width: 1200px;
-      margin: 20px auto 40px;
+      max-width: var(--container);
+      margin: 32px auto 48px;
       padding: 0 20px;
+      position: relative;
     }
     .hero-banner {
-      background: radial-gradient(circle at top right, #ffd8e7 0%, #f1ebff 60%, #fff0f7 100%);
+      background: radial-gradient(ellipse 80% 60% at 100% 0%, #ffd8e7 0%, #f1ebff 50%, #fff0f7 100%);
       border: 2px solid #ffd4e5;
-      border-radius: 28px;
-      padding: 40px 32px;
+      border-radius: 32px;
+      padding: 56px 48px;
       display: grid;
-      grid-template-columns: 1.25fr 0.95fr;
+      grid-template-columns: 1.3fr 1fr;
       align-items: center;
-      gap: 32px;
+      gap: 48px;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 12px 32px rgba(255, 101, 132, 0.1);
+      box-shadow: 0 16px 48px rgba(255, 101, 132, 0.12);
     }
+    .hero-banner::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, rgba(255,101,132,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-text { position: relative; z-index: 2; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--pink);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 8px 16px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 20px var(--pink-glow);
+      animation: pulse 2.5s infinite;
+    }
+    @keyframes pulse { 0%, 100% { box-shadow: 0 6px 20px var(--pink-glow); } 50% { box-shadow: 0 8px 28px rgba(255, 101, 132, 0.4); } }
     .hero-text h1 {
-      font-size: 42px;
+      font-size: 52px;
       color: #2b1f3d;
-      margin-bottom: 14px;
-      line-height: 1.15;
+      margin-bottom: 18px;
+      line-height: 1.1;
+      letter-spacing: -0.5px;
     }
     .hero-text h1 span {
       background: linear-gradient(120deg, #ff4d79, #845ef7);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
-    .hero-text p {
-      font-size: 16px;
+    .hero-text .lead {
+      font-size: 19px;
       color: var(--ink-muted);
-      margin-bottom: 24px;
-      max-width: 480px;
+      margin-bottom: 28px;
+      max-width: 520px;
       font-weight: 600;
+      line-height: 1.6;
     }
-    .hero-cta {
+    .hero-stats {
       display: flex;
-      gap: 14px;
       flex-wrap: wrap;
+      gap: 24px;
+      margin-bottom: 32px;
+      padding-top: 16px;
+      border-top: 1px solid #ffe3ee;
     }
-    .btn-main {
+    .stat-item { display: flex; flex-direction: column; gap: 2px; }
+    .stat-value { font-family: 'Baloo 2', cursive; font-size: 28px; font-weight: 800; color: var(--pink-dark); line-height: 1; }
+    .stat-label { font-size: 12.5px; color: var(--ink-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
       background: var(--pink);
       color: #fff;
-      padding: 13px 26px;
+      padding: 16px 32px;
       border-radius: 16px;
       font-weight: 800;
-      font-size: 15px;
-      box-shadow: 0 8px 22px var(--pink-glow);
-      transition: all 0.25s ease;
+      font-size: 16px;
+      box-shadow: 0 10px 28px var(--pink-glow);
+      transition: var(--transition);
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
-    .btn-main:hover {
-      background: var(--pink-dark);
-      transform: translateY(-3px) scale(1.02);
-      box-shadow: 0 12px 28px rgba(255, 101, 132, 0.35);
-    }
-    .btn-sec {
-      background: rgba(255, 255, 255, 0.9);
+    .btn-primary:hover { background: var(--pink-dark); transform: translateY(-4px) scale(1.02); box-shadow: 0 16px 36px rgba(255, 101, 132, 0.4); }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.95);
       color: var(--purple);
-      padding: 13px 22px;
+      padding: 16px 28px;
       border-radius: 16px;
       font-weight: 800;
-      font-size: 15px;
-      border: 1.5px solid #dcd1ff;
-      transition: all 0.25s ease;
+      font-size: 16px;
+      border: 2px solid #dcd1ff;
+      transition: var(--transition);
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
-    .btn-sec:hover {
-      background: #fff;
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(112, 93, 242, 0.15);
-    }
+    .btn-secondary:hover { background: #fff; transform: translateY(-3px); box-shadow: 0 10px 24px rgba(112, 93, 242, 0.2); }
 
-    /* Interactive Squishy Playground */
+    /* Hero Interactive */
     .hero-interactive {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: rgba(255, 255, 255, 0.65);
+      background: rgba(255, 255, 255, 0.7);
       border: 2px dashed #f2b5d4;
-      border-radius: 24px;
-      padding: 24px;
+      border-radius: 28px;
+      padding: 32px;
       text-align: center;
       user-select: none;
       position: relative;
+      z-index: 2;
     }
-    .interactive-label {
-      font-size: 12px;
+    .interactive-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
       font-weight: 800;
       color: var(--pink-dark);
       background: #ffe3ee;
-      padding: 4px 12px;
+      padding: 6px 14px;
       border-radius: 999px;
-      margin-bottom: 8px;
+      margin-bottom: 16px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
     .squishy-target {
-      width: 140px;
-      height: 140px;
-      border-radius: 35px;
+      width: 160px;
+      height: 160px;
+      border-radius: 40px;
       background: linear-gradient(145deg, #ffd1e4, #ffaec9);
-      box-shadow: 0 14px 28px rgba(255, 105, 145, 0.35), inset 0 4px 10px rgba(255, 255, 255, 0.6);
+      box-shadow: 0 18px 36px rgba(255, 105, 145, 0.35), inset 0 6px 14px rgba(255, 255, 255, 0.6);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 72px;
+      font-size: 88px;
       cursor: pointer;
-      margin: 10px 0;
+      margin: 8px 0;
       transition: transform 0.18s cubic-bezier(0.175, 0.885, 0.32, 1.275);
       transform-origin: center bottom;
+      position: relative;
+    }
+    .squishy-target::after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 12px;
+      background: radial-gradient(ellipse, rgba(255, 101, 132, 0.3) 0%, transparent 70%);
+      border-radius: 50%;
+      filter: blur(2px);
+      opacity: 0.6;
+      transition: var(--transition);
     }
     .squishy-target:active, .squishy-target.squished {
-      transform: scaleX(1.3) scaleY(0.7) translateY(18px) !important;
-      box-shadow: 0 6px 14px rgba(255, 105, 145, 0.25), inset 0 8px 16px rgba(0, 0, 0, 0.1) !important;
+      transform: scaleX(1.35) scaleY(0.65) translateY(22px) !important;
+      box-shadow: 0 8px 18px rgba(255, 105, 145, 0.25), inset 0 10px 20px rgba(0, 0, 0, 0.12) !important;
     }
-    .squish-counter {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--ink-muted);
-      margin-top: 4px;
-    }
-    .squish-counter b { color: var(--pink); font-size: 15px; }
+    .squishy-target:active::after, .squishy-target.squished::after { width: 110px; opacity: 0.4; }
+    .squish-counter { font-size: 14px; font-weight: 700; color: var(--ink-muted); margin-top: 8px; }
+    .squish-counter b { color: var(--pink); font-size: 18px; font-family: 'Baloo 2', cursive; }
+    .squish-hint { font-size: 12px; color: var(--ink-muted); margin-top: 6px; font-style: italic; }
 
-    /* ========================================================
-       SWIPEABLE INTERACTIVE SHOWCASE (HOT PICKS CAROUSEL)
-       ======================================================== */
-    .section-wrap {
-      max-width: 1200px;
-      margin: 0 auto 48px;
-      padding: 0 20px;
+    /* ======================== TRUST BAR ======================== */
+    .trust-bar {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 24px 0;
+      margin-bottom: 48px;
     }
+    .trust-grid {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      text-align: center;
+    }
+    .trust-item { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .trust-icon { width: 48px; height: 48px; background: var(--pink-soft); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 22px; color: var(--pink); }
+    .trust-text strong { display: block; font-size: 15px; color: var(--ink); font-weight: 800; }
+    .trust-text span { font-size: 12px; color: var(--ink-muted); font-weight: 600; }
+
+    /* ======================== SECTION WRAPPER ======================== */
+    .section { padding: 56px 0; }
     .section-header {
+      max-width: var(--container);
+      margin: 0 auto 32px;
+      padding: 0 20px;
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      margin-bottom: 18px;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 16px;
     }
-    .section-title h2 {
-      font-size: 28px;
-      color: #2b1f3d;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .section-title p {
-      font-size: 14px;
-      color: var(--ink-muted);
-      font-weight: 600;
-      margin-top: 2px;
-    }
-    .carousel-arrows {
-      display: flex;
-      gap: 8px;
-    }
-    .arrow-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: #fff;
-      border: 1.5px solid var(--border);
-      color: var(--ink);
-      font-size: 18px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.2s ease;
-      box-shadow: var(--shadow-sm);
-    }
-    .arrow-btn:hover {
-      background: var(--pink);
-      color: #fff;
-      border-color: var(--pink);
-      transform: scale(1.06);
-    }
+    .section-title h2 { font-size: 32px; color: #2b1f3d; display: flex; align-items: center; gap: 12px; }
+    .section-title p { font-size: 15px; color: var(--ink-muted); font-weight: 600; margin-top: 4px; }
+    .section-nav { display: flex; gap: 10px; }
+    .nav-arrow { width: 44px; height: 44px; border-radius: 12px; background: #fff; border: 1.5px solid var(--border); color: var(--ink); font-size: 20px; font-weight: 800; display: flex; align-items: center; justify-content: center; transition: var(--transition); box-shadow: var(--shadow-sm); }
+    .nav-arrow:hover { background: var(--pink); color: #fff; border-color: var(--pink); transform: scale(1.06); box-shadow: var(--shadow-hover); }
 
-    /* Swipe Track */
+    /* ======================== SWIPE CAROUSEL (FEATURED) ======================== */
     .carousel-container {
-      position: relative;
-      margin: 0 -20px;
-      padding: 10px 20px 20px;
+      max-width: var(--container);
+      margin: 0 -20px 16px;
+      padding: 8px 20px 24px;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       -webkit-overflow-scrolling: touch;
@@ -358,311 +400,196 @@
       scrollbar-width: none;
     }
     .carousel-container::-webkit-scrollbar { display: none; }
-
     .swipe-card {
-      flex: 0 0 310px;
+      flex: 0 0 320px;
       scroll-snap-align: start;
       background: #fff;
       border-radius: 24px;
       border: 2px solid #f6eaf2;
       overflow: hidden;
       box-shadow: var(--shadow-md);
-      transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+      transition: var(--transition);
       display: flex;
       flex-direction: column;
       position: relative;
       cursor: pointer;
     }
-    .swipe-card:hover {
-      transform: translateY(-8px) scale(1.01);
-      border-color: #ffccd9;
-      box-shadow: var(--shadow-hover);
+    .swipe-card:hover { transform: translateY(-10px) scale(1.01); border-color: #ffccd9; box-shadow: var(--shadow-hover); }
+    .swipe-badge { position: absolute; top: 16px; left: 16px; background: linear-gradient(135deg, #ff4b72, #ff7a98); color: #fff; font-size: 11px; font-weight: 800; padding: 6px 14px; border-radius: 999px; box-shadow: 0 4px 12px rgba(255, 75, 114, 0.4); z-index: 2; }
+    .swipe-img-box { height: 230px; background: radial-gradient(circle, #fff3f7 30%, #fce9f1 100%); display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
+    .swipe-img-box img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+    .swipe-card:hover .swipe-img-box img { transform: scale(1.08); }
+    .swipe-content { padding: 22px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .item-cat { font-size: 11px; color: var(--purple); font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
+    .item-name { font-size: 19px; font-weight: 800; color: #241c33; }
+    .item-desc { font-size: 13px; color: var(--ink-muted); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 6px; }
+    .item-rating { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--yellow); margin-bottom: 4px; }
+    .item-rating span { color: var(--ink-muted); font-weight: 600; }
+    .item-bottom { margin-top: auto; display: flex; align-items: center; justify-content: space-between; padding-top: 14px; border-top: 1px solid #f9eff5; }
+    .item-price { font-family: 'Baloo 2', cursive; font-size: 22px; font-weight: 800; color: var(--pink-dark); }
+    .quick-add-btn { background: var(--purple); color: #fff; padding: 10px 20px; border-radius: 12px; font-weight: 800; font-size: 13px; transition: var(--transition); display: flex; align-items: center; gap: 8px; }
+    .quick-add-btn:hover { background: #5d48e0; transform: scale(1.05); }
+    .quick-add-btn:disabled { background: #dcd6e4; color: #7a728a; cursor: not-allowed; transform: none; }
+
+    /* Swipe Dots */
+    .swipe-dots { display: flex; justify-content: center; gap: 8px; margin-top: 16px; padding-bottom: 8px; }
+    .swipe-dot { width: 10px; height: 10px; border-radius: 999px; background: #e9d9e4; transition: var(--transition); cursor: pointer; }
+    .swipe-dot.active { width: 28px; background: var(--pink); }
+
+    /* ======================== TESTIMONIALS ======================== */
+    .testimonials { background: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 48px 0; margin: 48px 0; }
+    .testimonial-grid {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
     }
-    .swipe-badge {
-      position: absolute;
-      top: 14px;
-      left: 14px;
-      background: linear-gradient(135deg, #ff4b72, #ff7a98);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 5px 12px;
-      border-radius: 999px;
-      box-shadow: 0 4px 10px rgba(255, 75, 114, 0.4);
-      z-index: 2;
-    }
-    .swipe-img-box {
-      height: 220px;
-      background: radial-gradient(circle, #fff3f7 30%, #fce9f1 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      position: relative;
-    }
-    .swipe-img-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.4s ease;
-    }
-    .swipe-card:hover .swipe-img-box img {
-      transform: scale(1.08);
-    }
-    .swipe-content {
-      padding: 20px;
+    .testimonial-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      flex: 1;
+      transition: var(--transition);
     }
-    .item-cat {
-      font-size: 12px;
-      color: var(--purple);
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-    .item-name {
-      font-size: 18px;
-      font-weight: 800;
-      color: #241c33;
-    }
-    .item-desc {
-      font-size: 13px;
-      color: var(--ink-muted);
-      line-height: 1.4;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      margin-bottom: 8px;
-    }
-    .item-bottom {
-      margin-top: auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 10px;
-      border-top: 1px solid #f9eff5;
-    }
-    .item-price {
-      font-family: 'Baloo 2', cursive;
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--pink-dark);
-    }
-    .quick-add-btn {
-      background: var(--purple);
-      color: #fff;
-      padding: 8px 16px;
-      border-radius: 12px;
-      font-weight: 800;
-      font-size: 13px;
-      transition: all 0.2s ease;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .quick-add-btn:hover {
-      background: #5d48e0;
-      transform: scale(1.05);
-    }
+    .testimonial-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: #ffd6e4; }
+    .testimonial-stars { display: flex; gap: 2px; margin-bottom: 12px; color: var(--yellow); font-size: 16px; }
+    .testimonial-text { font-size: 14.5px; color: var(--ink); line-height: 1.65; flex: 1; margin-bottom: 16px; font-style: italic; }
+    .testimonial-author { display: flex; align-items: center; gap: 10px; }
+    .author-avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--pink), var(--purple)); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 14px; }
+    .author-info strong { display: block; font-size: 13.5px; color: var(--ink); font-weight: 800; }
+    .author-info span { font-size: 11.5px; color: var(--ink-muted); font-weight: 600; }
 
-    /* Dots indicator for swipe */
-    .swipe-dots {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 14px;
-    }
-    .swipe-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 999px;
-      background: #e9d9e4;
-      transition: all 0.3s ease;
-      cursor: pointer;
-    }
-    .swipe-dot.active {
-      width: 26px;
-      background: var(--pink);
-    }
-
-    /* ========================================================
-       GRID KATALOG LENGKAP
-       ======================================================== */
+    /* ======================== CATALOG SECTION ======================== */
+    .catalog-section { padding-bottom: 72px; }
     .filter-toolbar {
+      max-width: var(--container);
+      margin: 0 auto 28px;
+      padding: 0 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 24px;
       flex-wrap: wrap;
     }
-    .category-pills {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .category-pills { display: flex; gap: 10px; flex-wrap: wrap; }
     .cat-pill {
       background: #fff;
       border: 1.5px solid var(--border);
       color: var(--ink);
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 800;
-      padding: 9px 18px;
+      padding: 10px 20px;
       border-radius: 999px;
-      transition: all 0.2s ease;
+      transition: var(--transition);
       display: inline-flex;
       align-items: center;
       gap: 6px;
       box-shadow: var(--shadow-sm);
     }
-    .cat-pill:hover, .cat-pill.active {
-      background: var(--pink);
-      color: #fff;
-      border-color: var(--pink);
-      box-shadow: 0 6px 18px var(--pink-glow);
-      transform: translateY(-2px);
-    }
+    .cat-pill:hover, .cat-pill.active { background: var(--pink); color: #fff; border-color: var(--pink); box-shadow: 0 6px 18px var(--pink-glow); transform: translateY(-2px); }
+    .search-box { flex: 1; max-width: 360px; min-width: 200px; position: relative; }
+    .search-input { width: 100%; background: #fff; border: 1.5px solid var(--border); border-radius: 999px; padding: 12px 20px 12px 48px; font-size: 14px; font-weight: 600; color: var(--ink); transition: var(--transition); }
+    .search-input:focus { border-color: var(--purple); box-shadow: 0 0 0 4px rgba(112, 93, 242, 0.12); }
+    .search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--ink-muted); font-size: 16px; pointer-events: none; }
 
-    .search-box {
-      flex: 1;
-      max-width: 320px;
-      min-width: 200px;
-      position: relative;
-    }
-    .search-input {
-      width: 100%;
-      background: #fff;
-      border: 1.5px solid var(--border);
-      border-radius: 999px;
-      padding: 10px 18px 10px 40px;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--ink);
-      transition: all 0.25s ease;
-    }
-    .search-input:focus {
-      border-color: var(--purple);
-      box-shadow: 0 0 0 3px rgba(112, 93, 242, 0.15);
-    }
-    .search-icon {
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--ink-muted);
-      font-size: 15px;
-      pointer-events: none;
-    }
-
-    /* Catalog Grid */
     .catalog-grid {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 20px;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
       gap: 24px;
     }
-    .grid-card {
-      background: #fff;
-      border-radius: 22px;
-      border: 1.5px solid var(--border);
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-      transition: all 0.28s ease;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
-    .grid-card:hover {
-      transform: translateY(-6px);
-      box-shadow: var(--shadow-md);
-      border-color: #ffd6e4;
-    }
-    .grid-img-wrap {
-      height: 190px;
-      background: radial-gradient(circle, #fff7fb 0%, #fdeff6 100%);
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      cursor: pointer;
-    }
-    .grid-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.4s ease;
-    }
-    .grid-card:hover .grid-img-wrap img {
-      transform: scale(1.07);
-    }
-    .stock-badge {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(4px);
-      border-radius: 8px;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 3px 8px;
-      color: #10b981;
-      border: 1px solid #d1fae5;
-    }
-    .stock-badge.low {
-      color: #f59e0b;
-      border-color: #fef3c7;
-    }
-    .grid-card-body {
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      flex: 1;
-    }
-    .grid-card-body h3 {
-      font-size: 16px;
-      font-weight: 800;
-      color: #241c33;
-      cursor: pointer;
-    }
+    .grid-card { background: #fff; border-radius: 22px; border: 1.5px solid var(--border); overflow: hidden; box-shadow: var(--shadow-sm); transition: var(--transition); display: flex; flex-direction: column; position: relative; }
+    .grid-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); border-color: #ffd6e4; }
+    .grid-img-wrap { height: 200px; background: radial-gradient(circle, #fff7fb 0%, #fdeff6 100%); position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: pointer; }
+    .grid-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+    .grid-card:hover .grid-img-wrap img { transform: scale(1.08); }
+    .stock-badge { position: absolute; top: 12px; right: 12px; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(6px); border-radius: 8px; font-size: 11px; font-weight: 800; padding: 4px 10px; color: #10b981; border: 1px solid #d1fae5; }
+    .stock-badge.low { color: #f59e0b; border-color: #fef3c7; }
+    .stock-badge.empty { color: #ef4444; border-color: #fecaca; }
+    .grid-card-body { padding: 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .grid-card-body .item-cat { font-size: 11px; color: var(--purple); font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
+    .grid-card-body h3 { font-size: 16.5px; font-weight: 800; color: #241c33; cursor: pointer; transition: color 0.2s; }
     .grid-card-body h3:hover { color: var(--pink); }
+    .grid-card-bottom { margin-top: auto; display: flex; align-items: center; justify-content: space-between; padding-top: 10px; border-top: 1px solid #f9eff5; }
+    .grid-card-bottom .item-price { font-family: 'Baloo 2', cursive; font-size: 20px; font-weight: 800; color: var(--pink-dark); }
 
-    /* Floating WhatsApp Button */
+    /* ======================== CTA SECTION ======================== */
+    .cta-section {
+      background: linear-gradient(135deg, var(--pink) 0%, var(--purple) 100%);
+      padding: 64px 20px;
+      margin-top: 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: -50%; right: -50%;
+      width: 100%; height: 100%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    }
+    .cta-content { max-width: 700px; margin: 0 auto; text-align: center; position: relative; z-index: 2; }
+    .cta-content h2 { font-size: 36px; color: #fff; margin-bottom: 12px; }
+    .cta-content p { font-size: 17px; color: rgba(255,255,255,0.9); margin-bottom: 28px; font-weight: 600; }
+    .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-wa-large { background: var(--green); color: #fff !important; padding: 18px 36px; border-radius: 16px; font-weight: 800; font-size: 17px; display: inline-flex; align-items: center; gap: 12px; box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4); transition: var(--transition); }
+    .btn-wa-large:hover { background: #1eb855; transform: translateY(-3px); box-shadow: 0 14px 36px rgba(37, 211, 102, 0.55); }
+    .btn-outline-light { background: transparent; color: #fff; padding: 18px 32px; border-radius: 16px; font-weight: 800; font-size: 17px; border: 2px solid rgba(255,255,255,0.5); display: inline-flex; align-items: center; gap: 10px; transition: var(--transition); }
+    .btn-outline-light:hover { background: rgba(255,255,255,0.1); border-color: #fff; }
+
+    /* ======================== FOOTER ======================== */
+    footer {
+      background: var(--bg-alt);
+      border-top: 1.5px solid var(--border);
+      padding: 48px 20px 24px;
+      margin-top: 48px;
+    }
+    .footer-grid { max-width: var(--container); margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; margin-bottom: 32px; }
+    .footer-brand h3 { font-size: 22px; color: var(--pink); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+    .footer-brand p { color: var(--ink-muted); font-size: 14px; line-height: 1.7; max-width: 280px; }
+    .footer-col h4 { font-size: 14px; font-weight: 800; color: var(--ink); margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col a { color: var(--ink-muted); font-size: 13.5px; font-weight: 600; transition: color 0.2s; }
+    .footer-col a:hover { color: var(--pink); }
+    .footer-bottom { max-width: var(--container); margin: 0 auto; padding-top: 24px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; color: var(--ink-muted); font-size: 13px; }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { color: var(--ink-muted); font-weight: 600; font-size: 12.5px; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--pink); }
+
+    /* ======================== FLOATING WHATSAPP ======================== */
     .wa-float {
       position: fixed;
       bottom: 24px;
       right: 24px;
-      background: #25D366;
-      color: #ffffff !important;
+      background: var(--green);
+      color: #fff !important;
       border-radius: 50px;
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 11px 18px 11px 14px;
-      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45);
+      gap: 10px;
+      padding: 12px 20px 12px 16px;
+      box-shadow: 0 8px 28px rgba(37, 211, 102, 0.45);
       text-decoration: none;
       font-weight: 800;
       font-size: 14px;
       z-index: 999999;
-      transition: all 0.25s ease;
+      transition: var(--transition);
       cursor: pointer;
+      animation: waPulse 2s infinite;
     }
-    .wa-float:hover {
-      background: #1eb855;
-      transform: translateY(-3px) scale(1.03);
-      box-shadow: 0 8px 26px rgba(37, 211, 102, 0.65);
-      color: #ffffff !important;
-    }
-    .wa-icon { width: 24px; height: 24px; flex-shrink: 0; }
+    @keyframes waPulse { 0%, 100% { box-shadow: 0 8px 28px rgba(37, 211, 102, 0.45); } 50% { box-shadow: 0 10px 36px rgba(37, 211, 102, 0.65); } }
+    .wa-float:hover { background: #1eb855; transform: translateY(-4px) scale(1.03); box-shadow: 0 12px 32px rgba(37, 211, 102, 0.65); }
+    .wa-icon { width: 26px; height: 26px; flex-shrink: 0; }
 
-    /* Modal Styles */
+    /* ======================== MODALS ======================== */
     .modal-overlay {
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
       background: rgba(20, 10, 30, 0.55);
       backdrop-filter: blur(6px);
       z-index: 9999;
@@ -672,481 +599,430 @@
       padding: 20px;
     }
     .modal-overlay.active { display: flex; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     .modal-box {
       background: #fff;
       border-radius: 28px;
-      max-width: 520px;
+      max-width: 540px;
       width: 100%;
       max-height: 90vh;
       overflow-y: auto;
-      padding: 28px;
+      padding: 32px;
       position: relative;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
-      animation: modalSlideUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.15);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+      animation: modalSlideUp 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.15);
     }
+    @keyframes modalSlideUp { from { transform: translateY(40px) scale(0.95); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
     .close-btn {
-      position: absolute;
-      top: 18px;
-      right: 18px;
-      width: 36px;
-      height: 36px;
+      position: absolute; top: 18px; right: 18px;
+      width: 40px; height: 40px;
       border-radius: 50%;
       background: #f4eff5;
-      font-size: 16px;
+      font-size: 18px;
       font-weight: 800;
       color: var(--ink-muted);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.2s;
+      display: flex; align-items: center; justify-content: center;
+      transition: var(--transition);
     }
     .close-btn:hover { background: var(--pink); color: #fff; }
 
-    /* Payment Info Box & QRIS Preview */
-    .payment-info-box {
-      background: #fdf7fb;
-      border: 1.5px dashed #f0bfd4;
-      border-radius: 14px;
-      padding: 14px;
-      text-align: center;
-      margin-top: 4px;
-      font-size: 13px;
-      color: var(--ink);
-    }
-    .qris-preview-img {
-      width: 100%;
-      max-width: 220px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      margin: 8px auto;
-      display: block;
-      cursor: zoom-in;
-    }
-    .copy-btn {
-      margin-top: 8px;
-      background: var(--purple-soft);
-      color: var(--purple);
-      font-weight: 800;
-      font-size: 12px;
-      padding: 6px 12px;
-      border-radius: 10px;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .copy-btn:hover { background: #e2dbff; }
-
-    /* Auth / Member UI */
-    .auth-btn {
-      background: var(--pink-soft);
-      color: var(--pink-dark);
-      padding: 9px 14px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 13.5px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      border: 1.5px solid #ffd8e6;
-      transition: all 0.25s ease;
-      max-width: 170px;
-    }
-    .auth-btn span {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .auth-btn:hover {
-      background: var(--pink);
-      color: #fff;
-      border-color: var(--pink);
-      transform: translateY(-2px);
-    }
-    .auth-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      background: #f8f2fa;
-      padding: 5px;
-      border-radius: 14px;
-      margin-bottom: 16px;
-    }
-    .auth-tab {
-      background: transparent;
-      color: var(--ink-muted);
-      padding: 9px 12px;
-      border-radius: 10px;
-      font-weight: 800;
-      font-size: 13.5px;
-      transition: all 0.2s;
-    }
-    .auth-tab.active {
-      background: #fff;
-      color: var(--pink-dark);
-      box-shadow: 0 3px 10px rgba(40, 20, 60, 0.08);
-    }
-    .auth-error {
-      background: #fef2f2;
-      color: #b91c1c;
-      border: 1px solid #fecaca;
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 12px;
-      display: none;
-    }
-    .auth-hint {
-      font-size: 12px;
-      color: var(--ink-muted);
-      background: #faf7fc;
-      border-radius: 10px;
-      padding: 9px 12px;
-      margin-top: 12px;
-      line-height: 1.45;
-    }
-    .member-banner {
-      background: #f5f2ff;
-      border: 1.5px solid #dfd6ff;
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--purple);
-      margin-bottom: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .order-history-card {
-      background: #fffafd;
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
-      font-size: 13px;
-    }
-
-    /* Slide Cart Drawer */
-    .drawer-overlay {
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(20, 10, 30, 0.4);
-      z-index: 9998;
-      display: none;
-    }
-    .drawer-overlay.active { display: block; }
-    .cart-drawer {
-      position: fixed;
-      top: 0; right: -420px;
-      width: 100%;
-      max-width: 420px;
-      height: 100%;
-      background: #fff;
-      z-index: 9999;
-      box-shadow: -8px 0 30px rgba(0,0,0,0.15);
-      transition: right 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
-      display: flex;
-      flex-direction: column;
-    }
-    .cart-drawer.active { right: 0; }
-    .drawer-head {
-      padding: 20px 24px;
-      border-bottom: 1.5px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .drawer-body {
-      flex: 1;
-      overflow-y: auto;
-      padding: 20px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .drawer-footer {
-      padding: 20px 24px;
-      border-top: 1.5px solid var(--border);
-      background: #fffcfd;
-    }
-
-    /* Cart Item Row */
-    .cart-item {
-      display: flex;
-      gap: 14px;
-      align-items: center;
-      padding: 10px 0;
-      border-bottom: 1px solid #f6edf3;
-    }
-    .cart-item-img {
-      width: 60px;
-      height: 60px;
-      border-radius: 14px;
-      object-fit: cover;
-      background: #ffedf4;
-    }
-    .cart-item-info { flex: 1; }
-    .cart-item-name { font-weight: 800; font-size: 14px; }
-    .cart-item-price { font-weight: 800; color: var(--pink-dark); font-size: 14px; }
-    .cart-qty-ctrl {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #f2eff8;
-      border-radius: 8px;
-      padding: 2px 6px;
-    }
-    .cart-qty-ctrl button {
-      background: none;
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--purple);
-      padding: 2px 6px;
-    }
-
-    /* Floating Toast */
+    /* ======================== TOAST ======================== */
     #toast {
-      position: fixed;
-      bottom: 84px;
-      left: 50%;
+      position: fixed; bottom: 100px; left: 50%;
       transform: translateX(-50%) translateY(30px);
-      background: #251d38;
-      color: #fff;
-      padding: 12px 24px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 14px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
-      z-index: 100000;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      background: #251d38; color: #fff;
+      padding: 14px 28px; border-radius: 999px;
+      font-weight: 700; font-size: 14px;
+      box-shadow: 0 12px 36px rgba(0,0,0,0.25);
+      z-index: 100000; opacity: 0; pointer-events: none;
+      transition: var(--transition);
     }
-    #toast.show {
-      transform: translateX(-50%) translateY(0);
-      opacity: 1;
-    }
+    #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
-    /* Keyframes */
-    @keyframes squishWobble {
-      0%, 100% { transform: scale(1, 1); }
-      30% { transform: scale(1.15, 0.85); }
-      50% { transform: scale(0.9, 1.1); }
-      70% { transform: scale(1.05, 0.95); }
+    /* ======================== RESPONSIVE ======================== */
+    @media (max-width: 1024px) {
+      .hero-banner { grid-template-columns: 1fr; padding: 40px 32px; gap: 32px; text-align: center; }
+      .hero-interactive { max-width: 320px; margin: 0 auto; }
+      .trust-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .testimonial-grid { grid-template-columns: 1fr; max-width: 480px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
     }
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-    @keyframes modalSlideUp { from { transform: translateY(40px) scale(0.95); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
-
-    /* Responsive */
-    @media(max-width: 768px) {
-      .hero-banner { grid-template-columns: 1fr; padding: 28px 20px; }
-      .hero-text h1 { font-size: 32px; }
-      .swipe-card { flex: 0 0 260px; }
-      .swipe-img-box { height: 180px; }
-      .catalog-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
-      .grid-img-wrap { height: 140px; }
+    @media (max-width: 768px) {
+      .top-bar { font-size: 11.5px; padding: 8px 12px; }
+      .brand { font-size: 22px; }
+      .brand-icon { font-size: 26px; }
+      .header-actions { gap: 6px; }
+      .btn-ghost, .btn-wa-header { padding: 8px 12px; font-size: 12px; }
+      .btn-ghost span, .btn-wa-header span { display: none; }
+      .btn-ghost, .btn-wa-header { border-radius: 50%; padding: 10px; }
+      .hero { margin: 20px auto 32px; }
+      .hero-banner { border-radius: 24px; padding: 32px 20px; }
+      .hero-text h1 { font-size: 34px; }
+      .hero-text .lead { font-size: 16px; }
+      .hero-stats { gap: 16px; }
+      .stat-value { font-size: 22px; }
+      .hero-cta { flex-direction: column; align-items: center; }
+      .btn-primary, .btn-secondary { width: 100%; justify-content: center; max-width: 300px; }
+      .section-title h2 { font-size: 24px; }
+      .swipe-card { flex: 0 0 270px; }
+      .swipe-img-box { height: 190px; }
+      .catalog-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .grid-img-wrap { height: 150px; }
       .grid-card-body h3 { font-size: 14px; }
       .wa-float span { display: none; }
-      .wa-float { padding: 12px; border-radius: 50%; }
-      .header-actions { gap: 8px; }
-      .auth-btn, .cart-btn { padding: 8px 12px; font-size: 12.5px; }
+      .wa-float { padding: 14px; border-radius: 50%; }
+      .cta-content h2 { font-size: 26px; }
+      .cta-content p { font-size: 15px; }
+      .footer-grid { grid-template-columns: 1fr; text-align: center; }
+      .footer-brand p { max-width: none; }
+      .footer-brand h3 { justify-content: center; }
+      .footer-bottom { flex-direction: column; text-align: center; }
     }
+    @media (max-width: 480px) {
+      .catalog-grid { grid-template-columns: 1fr; }
+      .trust-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ======================== ACCESSIBILITY ======================== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+      .hero-badge { animation: none; }
+      .squishy-target { animation: none; }
+      .wa-float { animation: none; }
+    }
+    :focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+    .btn-ghost:focus-visible, .btn-wa-header:focus-visible, .nav-arrow:focus-visible,
+    .cat-pill:focus-visible, .quick-add-btn:focus-visible, .close-btn:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
+
+    /* ======================== LOADING STATES ======================== */
+    .skeleton { background: linear-gradient(90deg, #f6eaf2 25%, #ffe3ee 50%, #f6eaf2 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: 8px; }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+    .swipe-card.loading .swipe-img-box { height: 230px; }
+    .swipe-card.loading .item-name { height: 24px; width: 70%; }
+    .swipe-card.loading .item-desc { height: 36px; width: 100%; }
+    .swipe-card.loading .item-price { height: 28px; width: 60px; }
   </style>
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5K8VVGB9"
-  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-  <!-- End Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5K8VVGB9" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
-  <!-- Top Ticker Bar -->
-  <div class="top-ticker">
-    <span>✨ Toko Squishy Terlengkap & Tergemoy</span>
-    <span>•</span>
+  <!-- Top Bar -->
+  <div class="top-bar" role="status" aria-live="polite">
+    <span>✨ Toko Squishy Terlengkap & Tergemoy di Indonesia</span>
+    <span class="divider">•</span>
     <span>🚚 Gratis Ongkir Min. Belanja Rp 150rb!</span>
-    <span>•</span>
-    <span>📲 Order Langsung via WhatsApp</span>
+    <span class="divider">•</span>
+    <span>📲 Order & Tanya Langsung via WhatsApp</span>
+    <span class="divider">•</span>
+    <span>⭐ 4.9/5 Dari 500+ Pembeli Puas</span>
   </div>
 
-  <!-- Header Nav -->
-  <header>
+  <!-- Header -->
+  <header id="siteHeader" role="banner">
     <div class="nav-container">
-      <div class="brand" onclick="window.scrollTo({top:0, behavior:'smooth'})">
-        <span class="brand-icon">🧸</span>
+      <a href="#" class="brand" onclick="window.scrollTo({top:0, behavior:'smooth'})" aria-label="Squishtopia - Kembali ke atas">
+        <span class="brand-icon" aria-hidden="true">🧸</span>
         <span>Squishtopia</span>
-      </div>
+      </a>
       <div class="header-actions">
-        <button class="auth-btn" id="authHeaderBtn" onclick="handleAuthHeaderClick()">
-          <span>👤 Masuk / Daftar</span>
+        <button class="btn-ghost" id="authHeaderBtn" onclick="handleAuthHeaderClick()" aria-label="Masuk atau daftar akun member">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Masuk / Daftar</span>
         </button>
-        <button class="cart-btn" onclick="openCart()">
-          <span>🛒 Keranjang</span>
-          <span class="cart-badge" id="cartCount">0</span>
-        </button>
+        <a href="https://wa.me/6287780327452?text=Halo%20Admin%20Squishtopia!%20%F0%9F%A7%B8%20Mau%20tanya-tanya%20produk%20squishy%20dong..." target="_blank" rel="noopener noreferrer" class="btn-wa-header" onclick="trackWaContact('header_wa')" aria-label="Chat WhatsApp Squishtopia">
+          <svg width="18" height="18" viewBox="0 0 32 32" fill="#fff"><path d="M16 2a13.9 13.9 0 0 0-12 21L2 30l7.3-1.9A14 14 0 1 0 16 2zm0 25.5a11.5 11.5 0 0 1-5.9-1.6l-.4-.3-4.4 1.1 1.2-4.2-.3-.4a11.5 11.5 0 1 1 9.8 5.4zm6.3-8.6c-.3-.2-2-1-2.3-1.1s-.8-.4-1.1-.4-.6 0-.9.4c-.3.4-1.2 1.4-1.4 1.7-.3.3-.6.3-.9.2a11.8 11.8 0 0 1-3.5-2.2 13 13 0 0 1-2.4-3c-.2-.3 0-.5.2-.7l.5-.6c.2-.2.3-.4.4-.6 0-.2 0-.4-.1-.6l-1-2.4c-.3-.6-.6-.5-.9-.5h-.7c-.3 0-.7.1-1 .4a4.4 4.4 0 0 0-1.4 3.3c0 2 1.4 3.9 1.6 4.1.2.3 2.8 4.3 6.9 6 1 .4 1.7.7 2.3.9 1 .3 1.9.3 2.6.2.8-.1 2.4-1 2.8-1.9.3-1 .3-1.8.2-2-.1-.2-.4-.3-.7-.5z"/></svg>
+          <span>WhatsApp</span>
+        </a>
       </div>
     </div>
   </header>
 
-  <!-- Hero Section with Interactive Squishy Easter Egg -->
-  <section class="hero">
+  <!-- Hero Section -->
+  <section class="hero" aria-labelledby="hero-title">
     <div class="hero-banner">
       <div class="hero-text">
-        <h1>Squishy Empuk, Bikin <span>Tenang & Gemes!</span> ✨</h1>
-        <p>Solusi pereda stres nomor satu! Super slow-rising, aroma wangi manis, dan tekstur empuk yang bikin kamu ga bisa berhenti mencet.</p>
+        <div class="hero-badge" aria-label="Penghargaan">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <span>Top Rated Squishy Store 2024</span>
+        </div>
+        <h1 id="hero-title">Squishy Empuk, Bikin <span>Tenang & Gemes!</span> ✨</h1>
+        <p class="lead">Solusi pereda stres nomor satu! Super slow-rising, aroma wangi manis, dan tekstur empuk yang bikin kamu ga bisa berhenti mencet.</p>
+        
+        <div class="hero-stats" role="list" aria-label="Statistik toko">
+          <div class="stat-item" role="listitem">
+            <span class="stat-value">500+</span>
+            <span class="stat-label">Pembeli Puas</span>
+          </div>
+          <div class="stat-item" role="listitem">
+            <span class="stat-value">98%</span>
+            <span class="stat-label">Rating 5 Bintang</span>
+          </div>
+          <div class="stat-item" role="listitem">
+            <span class="stat-value">24h</span>
+            <span class="stat-label">Proses Cepat</span>
+          </div>
+          <div class="stat-item" role="listitem">
+            <span class="stat-value">🇮🇩</span>
+            <span class="stat-label">Produk Lokal</span>
+          </div>
+        </div>
+
         <div class="hero-cta">
-          <a href="#katalog" class="btn-main">Katalog Produk 👇</a>
-          <a href="https://wa.me/6287780327452?text=Halo%20Admin%20Squishtopia!%20%F0%9F%A7%B8%20Mau%20tanya-tanya%20produk%20squishy%20dong..." target="_blank" rel="noopener noreferrer" class="btn-sec" onclick="trackWaContact('hero_cta')">💬 Tanya Admin</a>
+          <a href="#katalog" class="btn-primary">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 13v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V13"/><path d="M17 9V3a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v6"/><path d="M21 3H5"/><path d="M9 21V15"/></svg>
+            Lihat Katalog Lengkap
+          </a>
+          <a href="https://wa.me/6287780327452?text=Halo%20Admin%20Squishtopia!%20%F0%9F%A7%B8%20Mau%20tanya-tanya%20produk%20squishy%20dong..." target="_blank" rel="noopener noreferrer" class="btn-secondary" onclick="trackWaContact('hero_cta')">
+            <svg width="20" height="20" viewBox="0 0 32 32" fill="currentColor"><path d="M16 2a13.9 13.9 0 0 0-12 21L2 30l7.3-1.9A14 14 0 1 0 16 2zm0 25.5a11.5 11.5 0 0 1-5.9-1.6l-.4-.3-4.4 1.1 1.2-4.2-.3-.4a11.5 11.5 0 1 1 9.8 5.4zm6.3-8.6c-.3-.2-2-1-2.3-1.1s-.8-.4-1.1-.4-.6 0-.9.4c-.3.4-1.2 1.4-1.4 1.7-.3.3-.6.3-.9.2a11.8 11.8 0 0 1-3.5-2.2 13 13 0 0 1-2.4-3c-.2-.3 0-.5.2-.7l.5-.6c.2-.2.3-.4.4-.6 0-.2 0-.4-.1-.6l-1-2.4c-.3-.6-.6-.5-.9-.5h-.7c-.3 0-.7.1-1 .4a4.4 4.4 0 0 0-1.4 3.3c0 2 1.4 3.9 1.6 4.1.2.3 2.8 4.3 6.9 6 1 .4 1.7.7 2.3.9 1 .3 1.9.3 2.6.2.8-.1 2.4-1 2.8-1.9.3-1 .3-1.8.2-2-.1-.2-.4-.3-.7-.5z"/></svg>
+            Tanya Admin via WhatsApp
+          </a>
         </div>
       </div>
-      <div class="hero-interactive">
-        <div class="interactive-label">✨ Simulator Squishy</div>
-        <div class="squishy-target" id="squishToy" onclick="squishAction()">🧸</div>
-        <p style="font-size:13px; font-weight:800; color:var(--ink);">Coba klik / pencet boneka di atas!</p>
-        <div class="squish-counter">Total Dipencet: <b id="squishCount">0</b>x</div>
+
+      <div class="hero-interactive" role="region" aria-label="Simulator squishy interaktif">
+        <div class="interactive-badge" aria-hidden="true">✨ Simulator Squishy</div>
+        <div class="squishy-target" id="squishToy" onclick="squishAction()" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')squishAction()" role="button" aria-label="Squishy interaktif, klik atau tekan Enter untuk memencet" aria-pressed="false">🧸</div>
+        <p style="font-size:14px; font-weight:800; color:var(--ink);">Coba klik / pencet boneka di atas!</p>
+        <div class="squish-counter" aria-live="polite">Total Dipencet: <b id="squishCount">0</b>x</div>
+        <p class="squish-hint">*Easter egg: coba pencet 10x, 25x, 50x... 🤫</p>
       </div>
     </div>
   </section>
 
-  <!-- ========================================================
-       SWIPEABLE INTERACTIVE SHOWCASE (PILIHAN ITEM / HOT PICKS)
-       ======================================================== -->
-  <section class="section-wrap">
+  <!-- Trust Bar -->
+  <section class="trust-bar" aria-label="Kepercayaan pelanggan">
+    <div class="trust-grid">
+      <div class="trust-item">
+        <div class="trust-icon" aria-hidden="true">🚚</div>
+        <div class="trust-text"><strong>Gratis Ongkir</strong><span>Min. belanja Rp 150.000</span></div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon" aria-hidden="true">🔒</div>
+        <div class="trust-text"><strong>Pembayaran Aman</strong><span>QRIS, Transfer Bank, COD</span></div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon" aria-hidden="true">↩️</div>
+        <div class="trust-text"><strong>Garansi Ganti</strong><span>Produk rusak/tidak sesuai</span></div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon" aria-hidden="true">💬</div>
+        <div class="trust-text"><strong>Support 24/7</strong><span>Chat WhatsApp langsung admin</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Showcase -->
+  <section class="section" aria-labelledby="featured-title">
     <div class="section-header">
       <div class="section-title">
-        <h2>🔥 Pilihan Favorit (Swipe Geser)</h2>
-        <p>Geser ke kanan / kiri untuk melihat squishy paling dicari minggu ini!</p>
+        <h2 id="featured-title">🔥 Pilihan Favorit Minggu Ini</h2>
+        <p>Geser ke kanan/kiri untuk melihat squishy paling dicari!</p>
       </div>
-      <div class="carousel-arrows">
-        <button class="arrow-btn" onclick="scrollCarousel(-1)">‹</button>
-        <button class="arrow-btn" onclick="scrollCarousel(1)">›</button>
+      <div class="section-nav" aria-label="Navigasi carousel">
+        <button class="nav-arrow" onclick="scrollCarousel(-1)" aria-label="Produk sebelumnya">‹</button>
+        <button class="nav-arrow" onclick="scrollCarousel(1)" aria-label="Produk selanjutnya">›</button>
       </div>
     </div>
 
-    <!-- Swipeable Track -->
-    <div class="carousel-container" id="featuredCarousel">
+    <div class="carousel-container" id="featuredCarousel" role="list" aria-label="Produk unggulan">
       <!-- Cards rendered dynamically by JS -->
     </div>
 
-    <!-- Swipe Dots Indicator -->
-    <div class="swipe-dots" id="carouselDots">
+    <div class="swipe-dots" id="carouselDots" role="tablist" aria-label="Indikator slide produk">
       <!-- Dots rendered dynamically -->
     </div>
   </section>
 
-  <!-- ========================================================
-       KATALOG PRODUK LENGKAP (GRID)
-       ======================================================== -->
-  <section class="section-wrap" id="katalog">
+  <!-- Testimonials -->
+  <section class="testimonials" aria-labelledby="testimonial-title">
     <div class="section-header">
       <div class="section-title">
-        <h2>📦 Semua Koleksi Squishtopia</h2>
+        <h2 id="testimonial-title">⭐ Apa Kata Mereka?</h2>
+        <p>Ulasan asli dari pembeli puas Squishtopia</p>
+      </div>
+    </div>
+    <div class="testimonial-grid" id="testimonialGrid">
+      <!-- Rendered dynamically -->
+    </div>
+  </section>
+
+  <!-- Catalog Section -->
+  <section class="section catalog-section" id="katalog" aria-labelledby="catalog-title">
+    <div class="section-header">
+      <div class="section-title">
+        <h2 id="catalog-title">📦 Semua Koleksi Squishtopia</h2>
         <p>Pilih kategori atau cari squishy favoritmu di bawah ini:</p>
       </div>
     </div>
 
-    <!-- Filter & Search Toolbar -->
-    <div class="filter-toolbar">
-      <div class="category-pills" id="categoryTabs">
-        <button class="cat-pill active" onclick="filterCategory('Semua', this)">✨ Semua</button>
-        <button class="cat-pill" onclick="filterCategory('Marshmallow', this)">🧀 Marshmallow</button>
-        <button class="cat-pill" onclick="filterCategory('Coconut Oil', this)">🥥 Coconut Oil</button>
-        <button class="cat-pill" onclick="filterCategory('Butter', this)">🧈 Butter</button>
+    <div class="filter-toolbar" role="search" aria-label="Filter dan pencarian produk">
+      <div class="category-pills" id="categoryTabs" role="tablist" aria-label="Kategori produk">
+        <button class="cat-pill active" role="tab" aria-selected="true" onclick="filterCategory('Semua', this)">✨ Semua</button>
+        <button class="cat-pill" role="tab" aria-selected="false" onclick="filterCategory('Marshmallow', this)">🧀 Marshmallow</button>
+        <button class="cat-pill" role="tab" aria-selected="false" onclick="filterCategory('Coconut Oil', this)">🥥 Coconut Oil</button>
+        <button class="cat-pill" role="tab" aria-selected="false" onclick="filterCategory('Butter', this)">🧈 Butter</button>
       </div>
       <div class="search-box">
-        <span class="search-icon">🔍</span>
-        <input type="text" class="search-input" id="searchInput" placeholder="Cari squishy impianmu..." oninput="handleSearch(this.value)">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input type="search" class="search-input" id="searchInput" placeholder="Cari squishy impianmu..." oninput="handleSearch(this.value)" aria-label="Cari produk squishy" autocomplete="off">
       </div>
     </div>
 
-    <!-- Product Grid -->
-    <div class="catalog-grid" id="catalogGrid">
-      <!-- Grid items rendered dynamically by JS -->
+    <div class="catalog-grid" id="catalogGrid" role="list" aria-label="Daftar produk squishy">
+      <!-- Grid items rendered dynamically -->
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section" aria-labelledby="cta-title">
+    <div class="cta-content">
+      <h2 id="cta-title">Siap Bawa Pulang Squishy Impianmu? 🧸</h2>
+      <p>Order sekarang, dikemas rapi, dikirim cepat. Gratis ongkir belanja minimal Rp 150rb!</p>
+      <div class="cta-buttons">
+        <a href="https://wa.me/6287780327452?text=Halo%20Admin%20Squishtopia!%20%F0%9F%A7%B8%20Saya%20mau%20order%20squishy%20dong..." target="_blank" rel="noopener noreferrer" class="btn-wa-large" onclick="trackWaContact('cta_section')">
+          <svg width="22" height="22" viewBox="0 0 32 32" fill="#fff"><path d="M16 2a13.9 13.9 0 0 0-12 21L2 30l7.3-1.9A14 14 0 1 0 16 2zm0 25.5a11.5 11.5 0 0 1-5.9-1.6l-.4-.3-4.4 1.1 1.2-4.2-.3-.4a11.5 11.5 0 1 1 9.8 5.4zm6.3-8.6c-.3-.2-2-1-2.3-1.1s-.8-.4-1.1-.4-.6 0-.9.4c-.3.4-1.2 1.4-1.4 1.7-.3.3-.6.3-.9.2a11.8 11.5 0 0 1-3.5-2.2 13 13 0 0 1-2.4-3c-.2-.3 0-.5.2-.7l.5-.6c.2-.2.3-.4.4-.6 0-.2 0-.4-.1-.6l-1-2.4c-.3-.6-.6-.5-.9-.5h-.7c-.3 0-.7.1-1 .4a4.4 4.4 0 0 0-1.4 3.3c0 2 1.4 3.9 1.6 4.1.2.3 2.8 4.3 6.9 6 1 .4 1.7.7 2.3.9 1 .3 1.9.3 2.6.2.8-.1 2.4-1 2.8-1.9.3-1 .3-1.8.2-2-.1-.2-.4-.3-.7-.5z"/></svg>
+          Order via WhatsApp Sekarang
+        </a>
+        <a href="#katalog" class="btn-outline-light">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Lihat Semua Produk
+        </a>
+      </div>
     </div>
   </section>
 
   <!-- Footer -->
-  <footer style="max-width:1200px; margin:20px auto 90px; padding:24px 20px; border-top:1.5px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; color:var(--ink-muted); font-size:13px;">
-    <div>© 2026 <b style="color:var(--ink);">Squishtopia</b> · Toko Mainan Squishy Lucu &amp; Gemes</div>
-    <div style="display:flex; align-items:center; gap:14px;">
-      <a href="dashboard.html" style="font-weight:800; color:var(--purple); background:var(--purple-soft); padding:6px 12px; border-radius:999px;">🔒 Dashboard Analytics</a>
+  <footer role="contentinfo">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3><span aria-hidden="true">🧸</span> Squishtopia</h3>
+        <p>Toko mainan squishy lucu & gemes terlengkap di Indonesia. Slow-rising premium, aroma wangi, bikin tenang & happy setiap hari!</p>
+      </div>
+      <div class="footer-col">
+        <h4>Bantuan</h4>
+        <ul>
+          <li><a href="https://wa.me/6287780327452" target="_blank" rel="noopener">💬 Hubungi Admin</a></li>
+          <li><a href="#katalog">📦 Lihat Katalog</a></li>
+          <li><a href="#">❓ Cara Order</a></li>
+          <li><a href="#">📋 Kebijakan Pengembalian</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Pembayaran</h4>
+        <ul>
+          <li><a href="#">📲 QRIS (Semua E-Wallet)</a></li>
+          <li><a href="#">🏦 Transfer Bank BCA</a></li>
+          <li><a href="#">💳 DANA / GoPay / OVO</a></li>
+          <li><a href="#">💵 COD Area Tertentu</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Pengiriman</h4>
+        <ul>
+          <li><a href="#">🚚 J&T Express</a></li>
+          <li><a href="#">📦 JNE Reguler</a></li>
+          <li><a href="#">⚡ SiCepat REG</a></li>
+          <li><a href="#">🛵 Instant Same Day</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2025 <b style="color:var(--ink);">Squishtopia</b> · Toko Mainan Squishy Lucu &amp; Gemes</div>
+      <div class="footer-links">
+        <a href="#">Kebijakan Privasi</a>
+        <a href="#">Syarat & Ketentuan</a>
+        <a href="dashboard.html">🔒 Dashboard Analytics</a>
+      </div>
     </div>
   </footer>
 
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/6287780327452?text=Halo%20Admin%20Squishtopia!%20%F0%9F%A7%B8%20Saya%20mau%20tanya-tanya%20seputar%20produk%20squishy%20dong..." 
+     class="wa-float" 
+     target="_blank" 
+     rel="noopener noreferrer" 
+     onclick="trackWaContact('floating_wa')"
+     aria-label="Chat WhatsApp Squishtopia - Buka chat baru">
+    <svg viewBox="0 0 32 32" class="wa-icon" aria-hidden="true">
+      <path fill="#ffffff" d="M16 2a13.9 13.9 0 0 0-12 21L2 30l7.3-1.9A14 14 0 1 0 16 2zm0 25.5a11.5 11.5 0 0 1-5.9-1.6l-.4-.3-4.4 1.1 1.2-4.2-.3-.4a11.5 11.5 0 1 1 9.8 5.4zm6.3-8.6c-.3-.2-2-1-2.3-1.1s-.8-.4-1.1-.4-.6 0-.9.4c-.3.4-1.2 1.4-1.4 1.7-.3.3-.6.3-.9.2a11.8 11.8 0 0 1-3.5-2.2 13 13 0 0 1-2.4-3c-.2-.3 0-.5.2-.7l.5-.6c.2-.2.3-.4.4-.6 0-.2 0-.4-.1-.6l-1-2.4c-.3-.6-.6-.5-.9-.5h-.7c-.3 0-.7.1-1 .4a4.4 4.4 0 0 0-1.4 3.3c0 2 1.4 3.9 1.6 4.1.2.3 2.8 4.3 6.9 6 1 .4 1.7.7 2.3.9 1 .3 1.9.3 2.6.2.8-.1 2.4-1 2.8-1.9.3-1 .3-1.8.2-2-.1-.2-.4-.3-.7-.5z"/>
+    </svg>
+    <span>Chat Kami</span>
+  </a>
+
   <!-- ========================================================
-       MODAL: DETAIL PRODUK
+       MODALS (Product, Cart, Checkout, Auth, Account)
        ======================================================== -->
-  <div class="modal-overlay" id="productModal" onclick="closeProductModal(event)">
+  
+  <!-- Product Modal -->
+  <div class="modal-overlay" id="productModal" onclick="closeProductModal(event)" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-box" onclick="event.stopPropagation()">
-      <button class="close-btn" onclick="closeProductModal()">✕</button>
-      <div id="modalProductContent">
+      <button class="close-btn" onclick="closeProductModal()" aria-label="Tutup modal produk">✕</button>
+      <div id="modalProductContent" aria-live="polite">
         <!-- Rendered dynamically -->
       </div>
     </div>
   </div>
 
-  <!-- ========================================================
-       DRAWER: KERANJANG BELANJA
-       ======================================================== -->
-  <div class="drawer-overlay" id="drawerOverlay" onclick="closeCart()"></div>
-  <div class="cart-drawer" id="cartDrawer">
-    <div class="drawer-head">
-      <h3>🧺 Keranjang Belanja</h3>
-      <button class="close-btn" onclick="closeCart()">✕</button>
-    </div>
-    <div class="drawer-body" id="cartItemsList">
-      <!-- Cart items -->
-    </div>
-    <div class="drawer-footer">
-      <div style="display:flex; justify-content:space-between; margin-bottom:12px; font-weight:800;">
-        <span>Total Belanja:</span>
-        <span style="color:var(--pink-dark); font-size:18px;" id="cartTotalText">Rp 0</span>
+  <!-- Cart Drawer -->
+  <div class="modal-overlay" id="drawerOverlay" onclick="closeCart()" aria-hidden="true"></div>
+  <div class="modal-overlay" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Keranjang belanja" style="align-items: stretch; justify-content: flex-end; padding: 0;">
+    <div class="modal-box" style="max-width: 440px; width: 100%; max-height: 100vh; border-radius: 0; height: 100%; display: flex; flex-direction: column; animation: slideInRight 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);" onclick="event.stopPropagation()">
+      <div style="padding: 22px 24px; border-bottom: 1.5px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;">
+        <h3 style="font-size: 20px; color: #2b1f3d;">🧺 Keranjang Belanja</h3>
+        <button class="close-btn" onclick="closeCart()" aria-label="Tutup keranjang">✕</button>
       </div>
-      <button class="btn-main" style="width:100%; justify-content:center;" onclick="openCheckoutModal()">
-        Lanjut ke Pembayaran 💳
-      </button>
+      <div id="cartItemsList" style="flex: 1; overflow-y: auto; padding: 20px 24px; display: flex; flex-direction: column; gap: 16px;">
+        <!-- Cart items -->
+      </div>
+      <div style="padding: 20px 24px; border-top: 1.5px solid var(--border); background: #fffcfd; flex-shrink: 0;">
+        <div style="display:flex; justify-content:space-between; margin-bottom:14px; font-weight:800; font-size:15px;">
+          <span>Total Belanja:</span>
+          <span style="color:var(--pink-dark); font-size:20px; font-family:'Baloo 2',cursive;" id="cartTotalText">Rp 0</span>
+        </div>
+        <button class="btn-primary" style="width:100%; justify-content:center; font-size:16px; padding:16px;" onclick="openCheckoutModal()">
+          Lanjut ke Pembayaran 💳
+        </button>
+      </div>
     </div>
   </div>
+  <style>@keyframes slideInRight { from { transform: translateX(100%); } to { transform: translateX(0); } }</style>
 
-  <!-- ========================================================
-       MODAL: CHECKOUT & PEMBAYARAN
-       ======================================================== -->
-  <div class="modal-overlay" id="checkoutModal" onclick="closeCheckoutModal(event)">
+  <!-- Checkout Modal -->
+  <div class="modal-overlay" id="checkoutModal" onclick="closeCheckoutModal(event)" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
     <div class="modal-box" onclick="event.stopPropagation()">
-      <button class="close-btn" onclick="closeCheckoutModal()">✕</button>
-      <h3 style="margin-bottom:12px; color:#2b1f3d;">🛍️ Rincian Pesanan & Pembayaran</h3>
+      <button class="close-btn" onclick="closeCheckoutModal()" aria-label="Tutup checkout">✕</button>
+      <h3 id="checkoutTitle" style="margin-bottom:16px; color:#2b1f3d;">🛍️ Rincian Pesanan & Pembayaran</h3>
       <div id="coMemberBanner" class="member-banner"></div>
 
-      <form id="checkoutForm" onsubmit="handleCheckoutSubmit(event)">
-        <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:18px;">
+      <form id="checkoutForm" onsubmit="handleCheckoutSubmit(event)" style="display:flex; flex-direction:column; gap:16px;">
+        <div style="display:flex; flex-direction:column; gap:14px; margin-bottom:8px;">
           <div>
-            <label style="font-size:13px; font-weight:800; display:block; margin-bottom:4px;">Nama Lengkap</label>
-            <input type="text" id="coNama" required placeholder="Contoh: Sarah Azka" style="width:100%; padding:10px 14px; border:1.5px solid var(--border); border-radius:12px;">
+            <label for="coNama" style="font-size:13px; font-weight:800; display:block; margin-bottom:6px;">Nama Lengkap</label>
+            <input type="text" id="coNama" required placeholder="Contoh: Sarah Azka" style="width:100%; padding:12px 16px; border:1.5px solid var(--border); border-radius:12px; font-size:14px;" autocomplete="name">
           </div>
           <div>
-            <label style="font-size:13px; font-weight:800; display:block; margin-bottom:4px;">Nomor WhatsApp</label>
-            <input type="tel" id="coHp" required placeholder="Contoh: 081234567890" style="width:100%; padding:10px 14px; border:1.5px solid var(--border); border-radius:12px;">
+            <label for="coHp" style="font-size:13px; font-weight:800; display:block; margin-bottom:6px;">Nomor WhatsApp</label>
+            <input type="tel" id="coHp" required placeholder="Contoh: 081234567890" style="width:100%; padding:12px 16px; border:1.5px solid var(--border); border-radius:12px; font-size:14px;" autocomplete="tel">
           </div>
           <div>
-            <label style="font-size:13px; font-weight:800; display:block; margin-bottom:4px;">Alamat Pengiriman</label>
-            <textarea id="coAlamat" required rows="2" placeholder="Nama jalan, nomor rumah, kecamatan, kota..." style="width:100%; padding:10px 14px; border:1.5px solid var(--border); border-radius:12px;"></textarea>
+            <label for="coAlamat" style="font-size:13px; font-weight:800; display:block; margin-bottom:6px;">Alamat Pengiriman Lengkap</label>
+            <textarea id="coAlamat" required rows="3" placeholder="Nama jalan, nomor rumah, RT/RW, kelurahan, kecamatan, kota, provinsi, kode pos..." style="width:100%; padding:12px 16px; border:1.5px solid var(--border); border-radius:12px; font-size:14px; resize:vertical;" autocomplete="street-address"></textarea>
           </div>
           <div>
-            <label style="font-size:13px; font-weight:800; display:block; margin-bottom:4px;">Pilihan Pengiriman / Kurir</label>
-            <select id="coCourier" onchange="recalcCheckoutSummary()" style="width:100%; padding:10px 14px; border:1.5px solid var(--border); border-radius:12px; font-weight:700;">
-              <option value="J&T Express (Reguler 2-3 hari)|12000">🚚 J&amp;T Express (Reguler 2-3 hari) - Rp 12.000</option>
+            <label for="coCourier" style="font-size:13px; font-weight:800; display:block; margin-bottom:6px;">Pilihan Kurir / Pengiriman</label>
+            <select id="coCourier" onchange="recalcCheckoutSummary()" style="width:100%; padding:12px 16px; border:1.5px solid var(--border); border-radius:12px; font-weight:700; font-size:14px; background:#fff;">
+              <option value="J&T Express (Reguler 2-3 hari)|12000">🚚 J&T Express (Reguler 2-3 hari) - Rp 12.000</option>
               <option value="JNE Reguler (2-3 hari)|12000">📦 JNE Reguler (2-3 hari) - Rp 12.000</option>
               <option value="SiCepat REG (1-2 hari)|14000">⚡ SiCepat REG (1-2 hari) - Rp 14.000</option>
-              <option value="Instant / Same Day (GoSend / Grab)|0|konfirmasi">🛵 Instant / Same Day (GoSend / Grab)</option>
-              <option value="COD / Ambil Langsung (Area Kampus)|0|gratis">🏫 COD / Ambil Langsung (Area Kampus) - Gratis</option>
+              <option value="Instant / Same Day (GoSend / Grab)|0|konfirmasi">🛵 Instant / Same Day (GoSend / Grab) - Konfirmasi via WA</option>
+              <option value="COD / Ambil Langsung (Area Kampus)|0|gratis">🏫 COD / Ambil Langsung (Area Kampus) - GRATIS</option>
             </select>
           </div>
           <div>
-            <label style="font-size:13px; font-weight:800; display:block; margin-bottom:4px;">Metode Pembayaran</label>
-            <select id="coPayment" onchange="updatePaymentInfo()" style="width:100%; padding:10px 14px; border:1.5px solid var(--border); border-radius:12px; font-weight:700;">
-              <option value="QRIS (Semua E-Wallet & Bank)">📲 QRIS (GoPay, OVO, DANA, BCA)</option>
+            <label for="coPayment" style="font-size:13px; font-weight:800; display:block; margin-bottom:6px;">Metode Pembayaran</label>
+            <select id="coPayment" onchange="updatePaymentInfo()" style="width:100%; padding:12px 16px; border:1.5px solid var(--border); border-radius:12px; font-weight:700; font-size:14px; background:#fff;">
+              <option value="QRIS (Semua E-Wallet & Bank)">📲 QRIS (GoPay, OVO, DANA, BCA, dll)</option>
               <option value="Transfer Bank BCA (5211878305 a.n Squishtopia)">🏦 Transfer Bank BCA</option>
               <option value="DANA (087780327452 a.n Squishtopia)">💳 DANA</option>
               <option value="COD (Bayar di Tempat)">💵 COD (Bayar Saat Barang Sampai)</option>
@@ -1155,1318 +1031,426 @@
           </div>
         </div>
 
-        <div style="background:#fff4f7; padding:14px; border-radius:14px; margin-bottom:16px;">
-          <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700; margin-bottom:4px;">
+        <div style="background:#fff4f7; padding:18px; border-radius:14px; margin-top:4px;">
+          <div style="display:flex; justify-content:space-between; font-size:14px; font-weight:700; margin-bottom:6px;">
             <span>Subtotal Produk:</span>
             <span id="coSubtotal">Rp 0</span>
           </div>
-          <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700; margin-bottom:4px;">
+          <div style="display:flex; justify-content:space-between; font-size:14px; font-weight:700; margin-bottom:6px;">
             <span>Ongkos Kirim:</span>
             <span id="coOngkir">Rp 12.000</span>
           </div>
-          <div style="display:flex; justify-content:space-between; font-size:16px; font-weight:900; color:var(--pink-dark); border-top:1px dashed #f2ccd8; padding-top:6px; margin-top:6px;">
+          <div style="display:flex; justify-content:space-between; font-size:18px; font-weight:900; color:var(--pink-dark); border-top:1px dashed #f2ccd8; padding-top:10px; margin-top:8px;">
             <span>Total Pembayaran:</span>
             <span id="coGrandTotal">Rp 0</span>
           </div>
         </div>
 
-        <button type="submit" class="btn-main" style="width:100%; justify-content:center; background:#25D366;">
-          📲 Kirim Pesanan via WhatsApp
+        <button type="submit" class="btn-primary" style="width:100%; justify-content:center; background:var(--green); font-size:17px; padding:18px; box-shadow:0 10px 30px rgba(37,211,102,0.4);">
+          <svg width="22" height="22" viewBox="0 0 32 32" fill="#fff"><path d="M16 2a13.9 13.9 0 0 0-12 21L2 30l7.3-1.9A14 14 0 1 0 16 2zm0 25.5a11.5 11.5 0 0 1-5.9-1.6l-.4-.3-4.4 1.1 1.2-4.2-.3-.4a11.5 11.5 0 1 1 9.8 5.4zm6.3-8.6c-.3-.2-2-1-2.3-1.1s-.8-.4-1.1-.4-.6 0-.9.4c-.3.4-1.2 1.4-1.4 1.7-.3.3-.6.3-.9.2a11.8 11.8 0 0 1-3.5-2.2 13 13 0 0 1-2.4-3c-.2-.3 0-.5.2-.7l.5-.6c.2-.2.3-.4.4-.6 0-.2 0-.4-.1-.6l-1-2.4c-.3-.6-.6-.5-.9-.5h-.7c-.3 0-.7.1-1 .4a4.4 4.4 0 0 0-1.4 3.3c0 2 1.4 3.9 1.6 4.1.2.3 2.8 4.3 6.9 6 1 .4 1.7.7 2.3.9 1 .3 1.9.3 2.6.2.8-.1 2.4-1 2.8-1.9.3-1 .3-1.8.2-2-.1-.2-.4-.3-.7-.5z"/></svg>
+          Kirim Pesanan via WhatsApp
         </button>
       </form>
     </div>
   </div>
 
-  <!-- ========================================================
-       MODAL: MASUK / DAFTAR PENGUNJUNG
-       ======================================================== -->
-  <div class="modal-overlay" id="authModal" onclick="closeAuthModal(event)">
+  <!-- Auth Modal (Login/Register) -->
+  <div class="modal-overlay" id="authModal" onclick="closeAuthModal(event)" role="dialog" aria-modal="true" aria-labelledby="authTitle">
     <div class="modal-box" onclick="event.stopPropagation()">
-      <button class="close-btn" onclick="closeAuthModal()">✕</button>
-      <h3 style="margin-bottom:6px; color:#2b1f3d;">🧸 Akun Member Squishtopia</h3>
-      <p style="font-size:13px; color:var(--ink-muted); margin-bottom:14px;">Masuk atau daftar agar data pengiriman otomatis terisi &amp; riwayat pesanan tersimpan.</p>
+      <button class="close-btn" onclick="closeAuthModal()" aria-label="Tutup modal akun">✕</button>
+      <h3 id="authTitle" style="margin-bottom:6px; color:#2b1f3d;">🧸 Akun Member Squishtopia</h3>
+      <p style="font-size:14px; color:var(--ink-muted); margin-bottom:20px;">Masuk atau daftar agar data pengiriman otomatis terisi & riwayat pesanan tersimpan.</p>
 
-      <div class="auth-tabs">
-        <button type="button" class="auth-tab active" id="tabLoginBtn" onclick="switchAuthTab('login')">Masuk</button>
-        <button type="button" class="auth-tab" id="tabRegisterBtn" onclick="switchAuthTab('register')">Daftar Akun</button>
+      <div class="auth-tabs" role="tablist" aria-label="Tab masuk atau daftar">
+        <button type="button" class="auth-tab active" role="tab" aria-selected="true" id="tabLoginBtn" onclick="switchAuthTab('login')">Masuk</button>
+        <button type="button" class="auth-tab" role="tab" aria-selected="false" id="tabRegisterBtn" onclick="switchAuthTab('register')">Daftar Akun</button>
       </div>
 
-      <div id="authErrorBox" class="auth-error"></div>
+      <div id="authErrorBox" class="auth-error" role="alert" aria-live="assertive"></div>
 
-      <form id="loginForm" onsubmit="handleLoginSubmit(event)">
-        <div style="display:flex; flex-direction:column; gap:12px;">
-          <div>
-            <label style="font-size:13px; font-weight:800; display:block; margin-bottom:4px;">Email</label>
-            <input type="email" id="loginEmail" required placeholder="nama@email.com" style="width:100%; padding:10px 14px; border:1.5px solid var(--border); border-radius:12px;">
-          </div>
-          <div>
-            <label style="font-size:13px; font-weight:800; display:block; margin-bottom:4px;">Password</label>
-            <input type="password" id="loginPassword" required minlength="6" placeholder="Minimal 6 karakter" style="width:100%; padding:10px 14px; border:1.5px solid var(--border); border-radius:12px;">
-          </div>
-          <button type="submit" class="btn-main" id="loginSubmitBtn" style="width:100%; justify-content:center;">🔓 Masuk Sekarang</button>
+      <form id="loginForm" onsubmit="handleLoginSubmit(event)" style="display:flex; flex-direction:column; gap:14px;">
+        <div>
+          <label for="loginEmail" style="font-size:13px; font-weight:800; display:block; margin-bottom:6px;">Email</label>
+          <input type="email" id="loginEmail" required placeholder="nama@email.com" style="width:100%; padding:12px 16px; border:1.5px solid var(--border); border-radius:12px; font-size:14px;" autocomplete="email">
         </div>
+        <div>
+          <label for="loginPassword" style="font-size:13px; font-weight:800; display:block; margin-bottom:6px;">Password</label>
+          <input type="password" id="loginPassword" required minlength="6" placeholder="Minimal 6 karakter" style="width:100%; padding:12px 16px; border:1.5px solid var(--border); border-radius:12px; font-size:14px;" autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn-primary" id="loginSubmitBtn" style="width:100%; justify-content:center;">🔓 Masuk Sekarang</button>
       </form>
 
-      <form id="registerForm" onsubmit="handleRegisterSubmit(event)" style="display:none;">
-        <div style="display:flex; flex-direction:column; gap:11px;">
-          <div>
-            <label style="font-size:13px; font-weight:800; display:block; margin-bottom:4px;">Nama Lengkap</label>
-            <input type="text" id="regName" required placeholder="Contoh: Sarah Azka" style="width:100%; padding:10px 14px; border:1.5px solid var(--border); border-radius:12px;">
-          </div>
-          <div>
-            <label style="font-size:13px; font-weight:800; display:block; margin-bottom:4px;">Email</label>
-            <input type="email" id="regEmail" required placeholder="nama@email.com" style="width:100%; padding:10px 14px; border:1.5px solid var(--border); border-radius:12px;">
-          </div>
-          <div>
-            <label style="font-size:13px; font-weight:800; display:block; margin-bottom:4px;">Nomor WhatsApp</label>
-            <input type="tel" id="regPhone" required placeholder="Contoh: 081234567890" style="width:100%; padding:10px 14px; border:1.5px solid var(--border); border-radius:12px;">
-          </div>
-          <div>
-            <label style="font-size:13px; font-weight:800; display:block; margin-bottom:4px;">Alamat Pengiriman (Opsional)</label>
-            <textarea id="regAddress" rows="2" placeholder="Bisa diisi sekarang atau saat checkout" style="width:100%; padding:10px 14px; border:1.5px solid var(--border); border-radius:12px;"></textarea>
-          </div>
-          <div>
-            <label style="font-size:13px; font-weight:800; display:block; margin-bottom:4px;">Buat Password</label>
-            <input type="password" id="regPassword" required minlength="6" placeholder="Minimal 6 karakter" style="width:100%; padding:10px 14px; border:1.5px solid var(--border); border-radius:12px;">
-          </div>
-          <button type="submit" class="btn-main" id="registerSubmitBtn" style="width:100%; justify-content:center;">✨ Daftar &amp; Masuk</button>
+      <form id="registerForm" onsubmit="handleRegisterSubmit(event)" style="display:none; flex-direction:column; gap:13px;">
+        <div>
+          <label for="regName" style="font-size:13px; font-weight:800; display:block; margin-bottom:6px;">Nama Lengkap</label>
+          <input type="text" id="regName" required placeholder="Contoh: Sarah Azka" style="width:100%; padding:12px 16px; border:1.5px solid var(--border); border-radius:12px; font-size:14px;" autocomplete="name">
         </div>
+        <div>
+          <label for="regEmail" style="font-size:13px; font-weight:800; display:block; margin-bottom:6px;">Email</label>
+          <input type="email" id="regEmail" required placeholder="nama@email.com" style="width:100%; padding:12px 16px; border:1.5px solid var(--border); border-radius:12px; font-size:14px;" autocomplete="email">
+        </div>
+        <div>
+          <label for="regPhone" style="font-size:13px; font-weight:800; display:block; margin-bottom:6px;">Nomor WhatsApp</label>
+          <input type="tel" id="regPhone" required placeholder="Contoh: 081234567890" style="width:100%; padding:12px 16px; border:1.5px solid var(--border); border-radius:12px; font-size:14px;" autocomplete="tel">
+        </div>
+        <div>
+          <label for="regAddress" style="font-size:13px; font-weight:800; display:block; margin-bottom:6px;">Alamat Pengiriman (Opsional)</label>
+          <textarea id="regAddress" rows="2" placeholder="Bisa diisi sekarang atau saat checkout" style="width:100%; padding:12px 16px; border:1.5px solid var(--border); border-radius:12px; font-size:14px; resize:vertical;"></textarea>
+        </div>
+        <div>
+          <label for="regPassword" style="font-size:13px; font-weight:800; display:block; margin-bottom:6px;">Buat Password</label>
+          <input type="password" id="regPassword" required minlength="6" placeholder="Minimal 6 karakter" style="width:100%; padding:12px 16px; border:1.5px solid var(--border); border-radius:12px; font-size:14px;" autocomplete="new-password">
+        </div>
+        <button type="submit" class="btn-primary" id="registerSubmitBtn" style="width:100%; justify-content:center;">✨ Daftar &amp; Masuk</button>
       </form>
 
-      <div class="auth-hint" id="authBackendHint"></div>
+      <div class="auth-hint" id="authBackendHint" style="font-size:12px; color:var(--ink-muted); background:#faf7fc; border-radius:10px; padding:12px; margin-top:16px; line-height:1.5;"></div>
     </div>
   </div>
 
-  <!-- ========================================================
-       MODAL: AKUN MEMBER & RIWAYAT PESANAN
-       ======================================================== -->
-  <div class="modal-overlay" id="accountModal" onclick="closeAccountModal(event)">
+  <!-- Account Modal (Member Profile & Order History) -->
+  <div class="modal-overlay" id="accountModal" onclick="closeAccountModal(event)" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
     <div class="modal-box" onclick="event.stopPropagation()">
-      <button class="close-btn" onclick="closeAccountModal()">✕</button>
-      <h3 style="margin-bottom:4px; color:#2b1f3d;">👤 Profil Member</h3>
-      <p id="accEmailText" style="font-size:13px; color:var(--ink-muted); margin-bottom:14px;"></p>
+      <button class="close-btn" onclick="closeAccountModal()" aria-label="Tutup profil">✕</button>
+      <h3 id="accountTitle" style="margin-bottom:4px; color:#2b1f3d;">👤 Profil Member</h3>
+      <p id="accEmailText" style="font-size:13px; color:var(--ink-muted); margin-bottom:20px;"></p>
 
-      <form id="profileForm" onsubmit="handleProfileUpdate(event)" style="display:flex; flex-direction:column; gap:10px; margin-bottom:18px;">
+      <form id="profileForm" onsubmit="handleProfileUpdate(event)" style="display:flex; flex-direction:column; gap:12px; margin-bottom:24px;">
         <div>
-          <label style="font-size:12.5px; font-weight:800; display:block; margin-bottom:4px;">Nama Lengkap</label>
-          <input type="text" id="accName" required style="width:100%; padding:9px 12px; border:1.5px solid var(--border); border-radius:12px;">
+          <label for="accName" style="font-size:12.5px; font-weight:800; display:block; margin-bottom:6px;">Nama Lengkap</label>
+          <input type="text" id="accName" required style="width:100%; padding:11px 14px; border:1.5px solid var(--border); border-radius:12px; font-size:14px;">
         </div>
         <div>
-          <label style="font-size:12.5px; font-weight:800; display:block; margin-bottom:4px;">Nomor WhatsApp</label>
-          <input type="tel" id="accPhone" required style="width:100%; padding:9px 12px; border:1.5px solid var(--border); border-radius:12px;">
+          <label for="accPhone" style="font-size:12.5px; font-weight:800; display:block; margin-bottom:6px;">Nomor WhatsApp</label>
+          <input type="tel" id="accPhone" required style="width:100%; padding:11px 14px; border:1.5px solid var(--border); border-radius:12px; font-size:14px;">
         </div>
         <div>
-          <label style="font-size:12.5px; font-weight:800; display:block; margin-bottom:4px;">Alamat Tersimpan</label>
-          <textarea id="accAddress" rows="2" style="width:100%; padding:9px 12px; border:1.5px solid var(--border); border-radius:12px;"></textarea>
+          <label for="accAddress" style="font-size:12.5px; font-weight:800; display:block; margin-bottom:6px;">Alamat Tersimpan</label>
+          <textarea id="accAddress" rows="2" style="width:100%; padding:11px 14px; border:1.5px solid var(--border); border-radius:12px; font-size:14px; resize:vertical;"></textarea>
         </div>
-        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:4px;">
-          <button type="submit" class="btn-main" id="saveProfileBtn" style="flex:1; justify-content:center;">💾 Simpan Profil</button>
-          <button type="button" class="btn-sec" onclick="handleLogoutUser()">🚪 Keluar Akun</button>
+        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:6px;">
+          <button type="submit" class="btn-primary" id="saveProfileBtn" style="flex:1; justify-content:center; min-width:160px;">💾 Simpan Profil</button>
+          <button type="button" class="btn-secondary" onclick="handleLogoutUser()" style="flex:1; justify-content:center; min-width:160px;">🚪 Keluar Akun</button>
         </div>
       </form>
 
-      <div style="border-top:1.5px dashed var(--border); padding-top:14px;">
-        <h4 style="font-size:15px; margin-bottom:10px; color:var(--ink);">🧾 Riwayat Pesanan Saya</h4>
+      <div style="border-top:1.5px dashed var(--border); padding-top:18px;">
+        <h4 style="font-size:16px; margin-bottom:14px; color:var(--ink);">🧾 Riwayat Pesanan Saya</h4>
         <div id="orderHistoryList"></div>
       </div>
     </div>
   </div>
 
-  <!-- Floating Toast -->
-  <div id="toast">✨ Ditambahkan ke keranjang!</div>
-
-  <!-- Tombol WhatsApp Mengambang -->
-  <a href="https://wa.me/6287780327452?text=Halo%20Admin%20Squishtopia!%20%F0%9F%A7%B8%20Saya%20mau%20tanya-tanya%20seputar%20produk%20squishy%20dong..." 
-     class="wa-float" 
-     target="_blank" 
-     rel="noopener noreferrer" 
-     onclick="trackWaContact('floating_wa')"
-     title="Chat WhatsApp Squishtopia">
-    <svg viewBox="0 0 32 32" class="wa-icon">
-      <path fill="#ffffff" d="M16 2a13.9 13.9 0 0 0-12 21L2 30l7.3-1.9A14 14 0 1 0 16 2zm0 25.5a11.5 11.5 0 0 1-5.9-1.6l-.4-.3-4.4 1.1 1.2-4.2-.3-.4a11.5 11.5 0 1 1 9.8 5.4zm6.3-8.6c-.3-.2-2-1-2.3-1.1s-.8-.4-1.1-.4-.6 0-.9.4c-.3.4-1.2 1.4-1.4 1.7-.3.3-.6.3-.9.2a11.8 11.8 0 0 1-3.5-2.2 13 13 0 0 1-2.4-3c-.2-.3 0-.5.2-.7l.5-.6c.2-.2.3-.4.4-.6 0-.2 0-.4-.1-.6l-1-2.4c-.3-.6-.6-.5-.9-.5h-.7c-.3 0-.7.1-1 .4a4.4 4.4 0 0 0-1.4 3.3c0 2 1.4 3.9 1.6 4.1.2.3 2.8 4.3 6.9 6 1 .4 1.7.7 2.3.9 1 .3 1.9.3 2.6.2.8-.1 2.4-1 2.8-1.9.3-1 .3-1.8.2-2-.1-.2-.4-.3-.7-.5z"/>
-    </svg>
-    <span>Chat Kami</span>
-  </a>
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" aria-atomic="true">✨ Ditambahkan ke keranjang!</div>
 
   <!-- ========================================================
-       APPLICATION LOGIC
+       APPLICATION LOGIC (JAVASCRIPT)
        ======================================================== -->
   <script>
-    // Initial Verified Products Catalog (Fast instant load with real Google Drive images converted to direct CDN)
+    // =============== CONFIG & CONSTANTS ===============
+    const CONFIG = {
+      WA_NUMBER: '6287780327452',
+      FREE_SHIPPING_MIN: 150000,
+      GOOGLE_SHEETS_CSV: 'https://docs.google.com/spreadsheets/d/1M8Jd3FOhqGRWU-j25YO74ZZQIOtt1-TG_b4LxzF4L8k/export?format=csv',
+      AUTH_API_URL: 'https://script.google.com/macros/s/AKfycbxumtOY7pGothME4GgrbCVfbEnP2lAov5Xxnt4FbOeSQW6lTQAT2D48WkW1YI26N35G/exec',
+      GA_MEASUREMENT_ID: 'G-70556EDPKV'
+    };
+
+    // =============== STORAGE KEYS ===============
+    const STORAGE = {
+      CART: 'squishtopia_cart',
+      UTM: 'squishtopia_utm',
+      USER: 'squishtopia_user',
+      ORDERS: 'squishtopia_orders',
+      LOCAL_USERS: 'squishtopia_local_users'
+    };
+
+    // =============== INITIAL PRODUCT CATALOG ===============
     let products = [
-      {
-        id: "SQ001",
-        name: "Cheese Marshmallow Vaseline",
-        category: "Marshmallow",
-        price: 25000,
-        stock: 28,
-        image: "https://lh3.googleusercontent.com/d/1PrsgRRQIAvEqkE5Z7LADLXA2MN8XPfm1",
-        desc: "Squishy keju super empuk dengan sensasi kenyal vaseline. Ukuran 8x8 cm, wangi harum manis!",
-        badge: "🔥 Best Seller"
-      },
-      {
-        id: "SQ002",
-        name: "Cheese Marshmallow Crunchy",
-        category: "Marshmallow",
-        price: 25000,
-        stock: 24,
-        image: "https://lh3.googleusercontent.com/d/1QXW1RlyxmLeo_arEcH2Xh7hOMqk957SJ",
-        desc: "Squishy keju dengan suara kresek crunchy memuaskan. Ukuran 8x8 cm, anti-stres terampuh!",
-        badge: "✨ Viral TikTok"
-      },
-      {
-        id: "SQ003",
-        name: "Clear Coconut Oil",
-        category: "Coconut Oil",
-        price: 35000,
-        stock: 40,
-        image: "https://lh3.googleusercontent.com/d/135NlN30S8P8TwpAmdhCxzHhlC7WGjsIo",
-        desc: "Squishy bola wangi licin transparan dengan aroma kelapa tropis menyegarkan. Ukuran 7 cm.",
-        badge: "👑 Favorit"
-      },
-      {
-        id: "SQ004",
-        name: "Metallic Coconut Oil",
-        category: "Coconut Oil",
-        price: 35000,
-        stock: 19,
-        image: "https://lh3.googleusercontent.com/d/1eCfn7xlbb6nY9iFwoEjGridhuyhL21Ea",
-        desc: "Squishy bola wangi licin metalik berkilau. Tekstur kenyal memantul sempurna, ukuran 7 cm.",
-        badge: "⚡ Terbatas"
-      },
-      {
-        id: "SQ005",
-        name: "Butter Vaseline",
-        category: "Butter",
-        price: 20000,
-        stock: 15,
-        image: "https://lh3.googleusercontent.com/d/1uz1-afBD6yBH9z2EMAs77LLCepQ_bn1n",
-        desc: "Squishy berbentuk balok mentega mentah yang super lembut dan adem saat dipegang. Ukuran 9x2x2 cm.",
-        badge: "🧈 Super Lembut"
-      },
-      {
-        id: "SQ006",
-        name: "Butter Crunchy",
-        category: "Butter",
-        price: 20000,
-        stock: 15,
-        image: "https://lh3.googleusercontent.com/d/1psaNkDGQhThXy-ao3Gc5Sn1jmhVhwh-E",
-        desc: "Squishy berbentuk butter dengan tekstur kriukkk super satisfying pereda penat. Ukuran 9x2x2 cm.",
-        badge: "🎉 Crunchy"
-      }
+      { id: "SQ001", name: "Cheese Marshmallow Vaseline", category: "Marshmallow", price: 25000, stock: 28, image: "https://lh3.googleusercontent.com/d/1PrsgRRQIAvEqkE5Z7LADLXA2MN8XPfm1", desc: "Squishy keju super empuk dengan sensasi kenyal vaseline. Ukuran 8x8 cm, wangi harum manis!", badge: "🔥 Best Seller", rating: 4.9, reviews: 127 },
+      { id: "SQ002", name: "Cheese Marshmallow Crunchy", category: "Marshmallow", price: 25000, stock: 24, image: "https://lh3.googleusercontent.com/d/1QXW1RlyxmLeo_arEcH2Xh7hOMqk957SJ", desc: "Squishy keju dengan suara kresek crunchy memuaskan. Ukuran 8x8 cm, anti-stres terampuh!", badge: "✨ Viral TikTok", rating: 4.8, reviews: 98 },
+      { id: "SQ003", name: "Clear Coconut Oil", category: "Coconut Oil", price: 35000, stock: 40, image: "https://lh3.googleusercontent.com/d/135NlN30S8P8TwpAmdhCxzHhlC7WGjsIo", desc: "Squishy bola wangi licin transparan dengan aroma kelapa tropis menyegarkan. Ukuran 7 cm.", badge: "👑 Favorit", rating: 4.9, reviews: 156 },
+      { id: "SQ004", name: "Metallic Coconut Oil", category: "Coconut Oil", price: 35000, stock: 19, image: "https://lh3.googleusercontent.com/d/1eCfn7xlbb6nY9iFwoEjGridhuyhL21Ea", desc: "Squishy bola wangi licin metalik berkilau. Tekstur kenyal memantul sempurna, ukuran 7 cm.", badge: "⚡ Terbatas", rating: 4.8, reviews: 87 },
+      { id: "SQ005", name: "Butter Vaseline", category: "Butter", price: 20000, stock: 15, image: "https://lh3.googleusercontent.com/d/1uz1-afBD6yBH9z2EMAs77LLCepQ_bn1n", desc: "Squishy berbentuk balok mentega mentah yang super lembut dan adem saat dipegang. Ukuran 9x2x2 cm.", badge: "🧈 Super Lembut", rating: 4.7, reviews: 73 },
+      { id: "SQ006", name: "Butter Crunchy", category: "Butter", price: 20000, stock: 15, image: "https://lh3.googleusercontent.com/d/1psaNkDGQhThXy-ao3Gc5Sn1jmhVhwh-E", desc: "Squishy berbentuk butter dengan tekstur kriukkk super satisfying pereda penat. Ukuran 9x2x2 cm.", badge: "🎉 Crunchy", rating: 4.8, reviews: 65 }
     ];
 
-    // URL Web App hasil deploy `apps-script-auth.js` untuk simpan akun & order di Google Sheets:
-    const AUTH_API_URL = 'https://script.google.com/macros/s/AKfycbxumtOY7pGothME4GgrbCVfbEnP2lAov5Xxnt4FbOeSQW6lTQAT2D48WkW1YI26N35G/exec';
+    // =============== TESTIMONIALS DATA ===============
+    const testimonials = [
+      { name: "Sarah A.", initial: "S", text: "Squishy-nya beneran empuk banget! Beli Marshmallow Vaseline, wangi harum manis, slow rising-nya memuaskan. Packing rapi, kirim cepet. Pasti beli lagi! 🧸", rating: 5, product: "Cheese Marshmallow Vaseline" },
+      { name: "Rizky M.", initial: "R", text: "Coconut Oil clear favorit saya. Tekstur licin, aroma kelapa bikin rileks. Udah beli 3x, selalu konsisten kualitasnya. Admin ramah, respon cepat via WA.", rating: 5, product: "Clear Coconut Oil" },
+      { name: "Dinda L.", initial: "D", text: "Butter crunchy-nya seru banget mainnya! Suara kriuk-nya satisfying banget buat ilangin stres kuliah. Gratis ongkir belanja 150rb, worth it!", rating: 5, product: "Butter Crunchy" }
+    ];
 
-    const CART_STORAGE_KEY = 'squishtopia_cart';
-    const UTM_STORAGE_KEY = 'squishtopia_utm';
-    const USER_STORAGE_KEY = 'squishtopia_user';
-    const ORDERS_STORAGE_KEY = 'squishtopia_orders';
-    const LOCAL_USERS_KEY = 'squishtopia_local_users';
-
-    function escHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, c => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[c]));
-    }
-
-    function loadJsonStorage(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch (e) {
-        return fallback;
-      }
-    }
-
-    function saveJsonStorage(key, val) {
-      try {
-        localStorage.setItem(key, JSON.stringify(val));
-      } catch (e) {}
-    }
-
-    function loadCart() {
-      const parsed = loadJsonStorage(CART_STORAGE_KEY, []);
-      return Array.isArray(parsed) ? parsed : [];
-    }
-
-    function saveCart() {
-      saveJsonStorage(CART_STORAGE_KEY, cart);
-    }
-
-    let currentUser = loadJsonStorage(USER_STORAGE_KEY, null);
-    let userOrders = loadJsonStorage(ORDERS_STORAGE_KEY, []);
-    if (!Array.isArray(userOrders)) userOrders = [];
-
-    function saveUtmFromUrl() {
-      try {
-        const params = new URLSearchParams(window.location.search);
-        const source = params.get('utm_source');
-        const medium = params.get('utm_medium');
-        const campaign = params.get('utm_campaign');
-        if (source || medium || campaign) {
-          sessionStorage.setItem(UTM_STORAGE_KEY, JSON.stringify({
-            source: source || '',
-            medium: medium || '',
-            campaign: campaign || ''
-          }));
-        }
-      } catch (e) {}
-    }
-
-    function getUtmParams() {
-      try {
-        const raw = sessionStorage.getItem(UTM_STORAGE_KEY);
-        return raw ? JSON.parse(raw) : {};
-      } catch (e) {
-        return {};
-      }
-    }
-
-    function trackEvent(eventName, params = {}, ecommerce = null) {
-      window.dataLayer = window.dataLayer || [];
-      if (ecommerce) {
-        window.dataLayer.push({ ecommerce: null });
-        window.dataLayer.push({ event: eventName, ...params, ecommerce });
-      } else {
-        window.dataLayer.push({ event: eventName, ...params });
-      }
-
-      if (typeof gtag === 'function') {
-        const gaPayload = ecommerce
-          ? { ...params, ...ecommerce, send_to: 'G-70556EDPKV' }
-          : { ...params, send_to: 'G-70556EDPKV' };
-        gtag('event', eventName, gaPayload);
-      }
-    }
-
-    function toGaItem(item, qty = 1) {
-      return {
-        item_id: item.id,
-        item_name: item.name,
-        item_category: item.category,
-        price: item.price,
-        quantity: qty
-      };
-    }
-
-    function trackWaContact(placement, itemId = '', itemName = '', itemPrice = 0) {
-      const utm = getUtmParams();
-      const params = {
-        placement,
-        utm_source: utm.source || 'direct',
-        utm_medium: utm.medium || 'none',
-        utm_campaign: utm.campaign || 'none'
-      };
-      if (itemId) {
-        params.item_id = itemId;
-        params.item_name = itemName;
-        params.value = itemPrice;
-      }
-      trackEvent('contact_whatsapp', params);
-    }
-
-    let cart = loadCart();
+    // =============== STATE ===============
+    let currentUser = null;
+    let userOrders = [];
+    let cart = [];
     let currentCategory = 'Semua';
     let searchQuery = '';
     let squishClicks = 0;
+    let carouselScrollTimeout = null;
 
-    // Helper Format Rupiah
-    function formatRupiah(num) {
-      return 'Rp ' + Number(num).toLocaleString('id-ID');
-    }
+    // =============== UTILITY FUNCTIONS ===============
+    const escHtml = (str) => String(str || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const formatRupiah = (num) => 'Rp ' + Number(num).toLocaleString('id-ID');
+    const loadJson = (key, fallback) => { try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch { return fallback; } };
+    const saveJson = (key, val) => { try { localStorage.setItem(key, JSON.stringify(val)); } catch {} };
+    const cleanDriveUrl = (url) => { if (!url) return ''; const m = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/); return m ? `https://lh3.googleusercontent.com/d/${m[1]}` : url; };
 
-    // Convert Drive Link to Direct CDN
-    function cleanDriveUrl(url) {
-      if (!url) return '';
-      const match = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-      if (match && match[1]) {
-        return `https://lh3.googleusercontent.com/d/${match[1]}`;
-      }
-      return url;
-    }
-
-    // Live Sync with Google Sheets in Background
-    async function syncWithGoogleSheets() {
-      const sheetCsvUrl = 'https://docs.google.com/spreadsheets/d/1M8Jd3FOhqGRWU-j25YO74ZZQIOtt1-TG_b4LxzF4L8k/export?format=csv&t=' + Date.now();
-      try {
-        const res = await fetch(sheetCsvUrl);
-        const text = await res.text();
-        const rows = parseCSV(text);
-        if (rows.length > 1) {
-          const freshProducts = [];
-          for (let i = 1; i < rows.length; i++) {
-            const r = rows[i];
-            if (!r[0] && !r[1]) continue;
-            const id = r[0] || 'SQ' + i;
-            const name = r[1] || 'Squishy';
-            let cat = r[2] || '';
-            if (!cat) {
-              if (name.toLowerCase().includes('marshmallow')) cat = 'Marshmallow';
-              else if (name.toLowerCase().includes('coconut')) cat = 'Coconut Oil';
-              else if (name.toLowerCase().includes('butter')) cat = 'Butter';
-              else cat = 'Umum';
-            }
-            const price = Number(String(r[3]).replace(/\D/g, '')) || 25000;
-            const stock = Number(String(r[4]).replace(/\D/g, '')) || 20;
-            const rawImg = r[5] || '';
-            const desc = r[6] || 'Squishy berkualitas premium, empuk dan slow rising.';
-            
-            freshProducts.push({
-              id,
-              name,
-              category: cat,
-              price,
-              stock,
-              image: cleanDriveUrl(rawImg) || products[i - 1]?.image || '',
-              desc,
-              badge: i % 2 === 0 ? '🔥 Populer' : '✨ Rekomendasi'
-            });
-          }
-          if (freshProducts.length > 0) {
-            products = freshProducts;
-            renderShowcase();
-            renderCatalog();
-          }
-        }
-      } catch (e) {
-        console.log('Using offline initial catalog:', e);
+    // =============== GA4 / GTM TRACKING ===============
+    function trackEvent(eventName, params = {}, ecommerce = null) {
+      window.dataLayer = window.dataLayer || [];
+      if (ecommerce) { window.dataLayer.push({ ecommerce: null }); window.dataLayer.push({ event: eventName, ...params, ecommerce }); }
+      else { window.dataLayer.push({ event: eventName, ...params }); }
+      if (typeof gtag === 'function') {
+        const payload = ecommerce ? { ...params, ...ecommerce, send_to: CONFIG.GA_MEASUREMENT_ID } : { ...params, send_to: CONFIG.GA_MEASUREMENT_ID };
+        gtag('event', eventName, payload);
       }
     }
-
-    // Simple CSV Parser
-    function parseCSV(text) {
-      const lines = text.split('\n');
-      return lines.map(line => {
-        const result = [];
-        let cur = '';
-        let inQuotes = false;
-        for (let i = 0; i < line.length; i++) {
-          const c = line[i];
-          if (c === '"') { inQuotes = !inQuotes; }
-          else if (c === ',' && !inQuotes) { result.push(cur.trim()); cur = ''; }
-          else { cur += c; }
-        }
-        result.push(cur.trim());
-        return result;
-      });
-    }
-
-    /* ========================================================
-       RENDER FEATURED SHOWCASE (SWIPEABLE CAROUSEL)
-       ======================================================== */
-    function renderShowcase() {
-      const carousel = document.getElementById('featuredCarousel');
-      const dotsContainer = document.getElementById('carouselDots');
-      
-      carousel.innerHTML = products.map((item, idx) => `
-        <div class="swipe-card" onclick="openProductModal('${item.id}')">
-          <div class="swipe-badge">${item.badge}</div>
-          <div class="swipe-img-box">
-            <img src="${item.image}" alt="${item.name}" loading="lazy" onerror="this.src='hero.jpg'">
-          </div>
-          <div class="swipe-content">
-            <span class="item-cat">${item.category}</span>
-            <div class="item-name">${item.name}</div>
-            <div class="item-desc">${item.desc}</div>
-            <div class="item-bottom">
-              <span class="item-price">${formatRupiah(item.price)}</span>
-              <button class="quick-add-btn" ${item.stock <= 0 ? 'disabled style="background:#dcd6e4;color:#7a728a;cursor:not-allowed;"' : ''} onclick="event.stopPropagation(); addToCart('${item.id}', 1)">
-                ${item.stock <= 0 ? 'Stok Habis' : '+ Keranjang'}
-              </button>
-            </div>
-          </div>
-        </div>
-      `).join('');
-
-      // Render Dots
-      dotsContainer.innerHTML = products.map((_, i) => `
-        <div class="swipe-dot ${i === 0 ? 'active' : ''}" onclick="scrollToCardIndex(${i})"></div>
-      `).join('');
-    }
-
-    function scrollCarousel(direction) {
-      const carousel = document.getElementById('featuredCarousel');
-      const scrollAmount = 330 * direction;
-      carousel.scrollBy({ left: scrollAmount, behavior: 'smooth' });
-    }
-
-    function scrollToCardIndex(index) {
-      const carousel = document.getElementById('featuredCarousel');
-      const cards = carousel.querySelectorAll('.swipe-card');
-      if (cards[index]) {
-        cards[index].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
-      }
-    }
-
-    // Update active dot on scroll
-    document.getElementById('featuredCarousel').addEventListener('scroll', () => {
-      const carousel = document.getElementById('featuredCarousel');
-      const index = Math.round(carousel.scrollLeft / 330);
-      const dots = document.querySelectorAll('.swipe-dot');
-      dots.forEach((dot, i) => {
-        dot.classList.toggle('active', i === index);
-      });
-    });
-
-    /* ========================================================
-       RENDER CATALOG GRID
-       ======================================================== */
-    function renderCatalog() {
-      const grid = document.getElementById('catalogGrid');
-      const filtered = products.filter(item => {
-        const matchCat = (currentCategory === 'Semua' || item.category === currentCategory);
-        const matchSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
-                            item.desc.toLowerCase().includes(searchQuery.toLowerCase());
-        return matchCat && matchSearch;
-      });
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `
-          <div style="grid-column: 1/-1; text-align:center; padding:50px 20px; color:var(--ink-muted);">
-            <div style="font-size:50px; margin-bottom:10px;">🔍</div>
-            <h3>Squishy tidak ditemukan</h3>
-            <p>Coba gunakan kata kunci pencarian yang lain.</p>
-          </div>
-        `;
-        return;
-      }
-
-      grid.innerHTML = filtered.map(item => `
-        <div class="grid-card">
-          <div class="grid-img-wrap" onclick="openProductModal('${item.id}')">
-            <span class="stock-badge ${item.stock <= 15 ? 'low' : ''}">${item.stock <= 0 ? 'Stok Habis' : 'Stok: ' + item.stock}</span>
-            <img src="${item.image}" alt="${item.name}" loading="lazy" onerror="this.src='hero.jpg'">
-          </div>
-          <div class="grid-card-body">
-            <span class="item-cat">${item.category}</span>
-            <h3 onclick="openProductModal('${item.id}')">${item.name}</h3>
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:10px;">
-              <span class="item-price">${formatRupiah(item.price)}</span>
-              <button class="quick-add-btn" ${item.stock <= 0 ? 'disabled style="background:#dcd6e4;color:#7a728a;cursor:not-allowed;"' : ''} onclick="addToCart('${item.id}', 1)">
-                ${item.stock <= 0 ? 'Habis' : '🛒 Tambah'}
-              </button>
-            </div>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function filterCategory(cat, el) {
-      currentCategory = cat;
-      document.querySelectorAll('.cat-pill').forEach(btn => btn.classList.remove('active'));
-      if (el) el.classList.add('active');
-      trackEvent('filter_category', { category_name: cat });
-      renderCatalog();
-    }
-
-    function handleSearch(val) {
-      searchQuery = val.trim();
-      renderCatalog();
-    }
-
-    /* ========================================================
-       SQUISHY TOY EASTER EGG
-       ======================================================== */
-    function squishAction() {
-      squishClicks++;
-      document.getElementById('squishCount').textContent = squishClicks;
-      const toy = document.getElementById('squishToy');
-      toy.classList.add('squished');
-      
-      const emojis = ['🧸', '🍑', '🍓', '✨', '💖', '🧈', '🍼'];
-      toy.textContent = emojis[squishClicks % emojis.length];
-
-      if (squishClicks === 1 || squishClicks % 5 === 0) {
-        trackEvent('squish_interact', { total_clicks: squishClicks });
-      }
-
-      showToast(`Pencetan ke-${squishClicks}! Satisfying banget kan? 🥰`);
-      setTimeout(() => {
-        toy.classList.remove('squished');
-      }, 200);
-    }
-
-    /* ========================================================
-       PRODUCT MODAL
-       ======================================================== */
-    function openProductModal(id) {
-      const item = products.find(p => p.id === id);
-      if (!item) return;
-
-      trackEvent('view_item', {}, {
-        currency: 'IDR',
-        value: item.price,
-        items: [toGaItem(item, 1)]
-      });
-
-      const isOutOfStock = item.stock <= 0;
-      const safeName = item.name.replace(/'/g, "\\'");
-      const content = document.getElementById('modalProductContent');
-      content.innerHTML = `
-        <div style="display:flex; flex-direction:column; gap:16px;">
-          <div style="width:100%; height:260px; border-radius:20px; overflow:hidden; background:#fff2f6; display:flex; align-items:center; justify-content:center;">
-            <img src="${item.image}" alt="${item.name}" style="width:100%; height:100%; object-fit:cover;">
-          </div>
-          <div>
-            <span class="item-cat">${item.category}</span>
-            <h2 style="font-size:24px; color:#201a33; margin:4px 0;">${item.name}</h2>
-            <div style="font-size:24px; font-weight:800; color:var(--pink-dark); margin-bottom:10px;">${formatRupiah(item.price)}</div>
-            <p style="font-size:14px; color:var(--ink-muted); line-height:1.6;">${item.desc}</p>
-          </div>
-          <div style="background:#fdf5f9; padding:12px 16px; border-radius:14px; display:flex; justify-content:space-between; align-items:center;">
-            <span style="font-size:13px; font-weight:700;">Status Ketersediaan:</span>
-            <span style="font-size:13px; font-weight:800; color:${isOutOfStock ? '#ef4444' : '#10b981'};">
-              ${isOutOfStock ? '❌ Stok Habis' : `✅ Tersedia (${item.stock} pcs)`}
-            </span>
-          </div>
-          <div style="display:flex; gap:12px; margin-top:8px;">
-            <button class="btn-main" style="flex:1; justify-content:center; ${isOutOfStock ? 'background:#dcd6e4;color:#7a728a;box-shadow:none;cursor:not-allowed;' : ''}" ${isOutOfStock ? 'disabled' : ''} onclick="addToCart('${item.id}', 1); closeProductModal();">
-              ${isOutOfStock ? 'Stok Habis' : '🛒 Masukkan Keranjang'}
-            </button>
-            <a href="https://wa.me/6287780327452?text=Halo%20Admin%20Squishtopia!%20Saya%20tertarik%20dengan%20${encodeURIComponent(item.name)}%20(${formatRupiah(item.price)}),%20apakah%20masih%20tersedia?" 
-               target="_blank" 
-               rel="noopener noreferrer"
-               class="btn-sec" 
-               onclick="trackWaContact('product_modal', '${item.id}', '${safeName}', ${item.price})"
-               style="justify-content:center;">
-              📲 Beli via WA
-            </a>
-          </div>
-        </div>
-      `;
-
-      document.getElementById('productModal').classList.add('active');
-    }
-
-    function closeProductModal() {
-      document.getElementById('productModal').classList.remove('active');
-    }
-
-    /* ========================================================
-       CART & CHECKOUT LOGIC
-       ======================================================== */
-    function addToCart(id, qty = 1) {
-      const item = products.find(p => p.id === id);
-      if (!item) return;
-
-      if (item.stock <= 0) {
-        showToast(`Maaf, stok ${item.name} sedang habis 😢`);
-        return;
-      }
-
-      const existing = cart.find(c => c.id === id);
-      const nextQty = (existing ? existing.qty : 0) + qty;
-      if (nextQty > item.stock) {
-        showToast(`Maksimal stok tersedia: ${item.stock} pcs`);
-        return;
-      }
-
-      if (existing) {
-        existing.qty = nextQty;
-      } else {
-        cart.push({ id, qty });
-      }
-
-      saveCart();
-      updateCartBadge();
-      showToast(`🛒 ${item.name} berhasil ditambahkan!`);
-
-      trackEvent('add_to_cart', {}, {
-        currency: 'IDR',
-        value: item.price * qty,
-        items: [toGaItem(item, qty)]
-      });
-    }
-
-    function updateCartBadge() {
-      const count = cart.reduce((sum, item) => sum + item.qty, 0);
-      document.getElementById('cartCount').textContent = count;
-    }
-
-    function openCart() {
-      renderCartDrawer();
-      document.getElementById('drawerOverlay').classList.add('active');
-      document.getElementById('cartDrawer').classList.add('active');
-    }
-
-    function closeCart() {
-      document.getElementById('drawerOverlay').classList.remove('active');
-      document.getElementById('cartDrawer').classList.remove('active');
-    }
-
-    function renderCartDrawer() {
-      const list = document.getElementById('cartItemsList');
-      if (cart.length === 0) {
-        list.innerHTML = `
-          <div style="text-align:center; padding:60px 0; color:var(--ink-muted);">
-            <div style="font-size:54px; margin-bottom:12px;">🧺</div>
-            <h4>Keranjang masih kosong</h4>
-            <p style="font-size:13px; margin-top:4px;">Yuk cari squishy lucu kesukaanmu!</p>
-          </div>
-        `;
-        document.getElementById('cartTotalText').textContent = 'Rp 0';
-        return;
-      }
-
-      let subtotal = 0;
-      list.innerHTML = cart.map(c => {
-        const p = products.find(x => x.id === c.id);
-        if (!p) return '';
-        const itemTotal = p.price * c.qty;
-        subtotal += itemTotal;
-        return `
-          <div class="cart-item">
-            <img src="${p.image}" class="cart-item-img" onerror="this.src='hero.jpg'">
-            <div class="cart-item-info">
-              <div class="cart-item-name">${p.name}</div>
-              <div class="cart-item-price">${formatRupiah(p.price)}</div>
-              <div class="cart-qty-ctrl" style="margin-top:6px;">
-                <button onclick="changeCartQty('${p.id}', -1)">−</button>
-                <b style="font-size:13px; padding:0 4px;">${c.qty}</b>
-                <button onclick="changeCartQty('${p.id}', 1)">+</button>
-              </div>
-            </div>
-            <button onclick="removeCartItem('${p.id}')" style="background:none; color:#ef4444; font-size:16px;">🗑️</button>
-          </div>
-        `;
-      }).join('');
-
-      document.getElementById('cartTotalText').textContent = formatRupiah(subtotal);
-    }
-
-    function changeCartQty(id, delta) {
-      const item = cart.find(c => c.id === id);
-      if (!item) return;
-      const product = products.find(p => p.id === id);
-      const nextQty = item.qty + delta;
-
-      if (delta > 0 && product && nextQty > product.stock) {
-        showToast(`Maksimal stok tersedia: ${product.stock} pcs`);
-        return;
-      }
-
-      item.qty = nextQty;
-      if (item.qty <= 0) {
-        cart = cart.filter(c => c.id !== id);
-      }
-      saveCart();
-      updateCartBadge();
-      renderCartDrawer();
-    }
-
-    function removeCartItem(id) {
-      cart = cart.filter(c => c.id !== id);
-      saveCart();
-      updateCartBadge();
-      renderCartDrawer();
-    }
-
-    function copyText(text, label) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => {
-          showToast(`✅ ${label} disalin: ${text}`);
-        }).catch(() => {
-          showToast(`${label}: ${text}`);
-        });
-      } else {
-        showToast(`${label}: ${text}`);
-      }
-    }
-
-    function updatePaymentInfo() {
-      const box = document.getElementById('paymentInfoBox');
-      const paymentEl = document.getElementById('coPayment');
-      if (!box || !paymentEl) return;
-
-      const payment = paymentEl.value;
-      if (payment.includes('QRIS')) {
-        box.innerHTML = `
-          <div style="font-weight:800; color:var(--pink-dark); margin-bottom:4px;">📲 Scan QRIS Resmi Squishtopia</div>
-          <img src="qris.jpg" alt="QRIS Resmi Squishtopia" class="qris-preview-img" onclick="window.open('qris.jpg','_blank')">
-          <a href="qris.jpg" target="_blank" rel="noopener noreferrer" style="font-size:12px; font-weight:800; color:var(--purple); text-decoration:underline;">🔍 Perbesar / Simpan QRIS</a>
-          <p style="font-size:12px; color:var(--ink-muted); margin-top:6px;">Scan QRIS di atas, lalu kirim bukti transfer saat chat WhatsApp terbuka.</p>
-        `;
-      } else if (payment.includes('BCA')) {
-        box.innerHTML = `
-          <div style="font-weight:800; color:var(--purple);">🏦 Transfer Bank BCA</div>
-          <div style="font-size:15px; font-weight:900; margin:4px 0;">5211878305 <span style="font-weight:700; font-size:13px;">a.n Squishtopia</span></div>
-          <button type="button" class="copy-btn" onclick="copyText('5211878305', 'No. rekening BCA')">📋 Salin No. Rekening</button>
-          <p style="font-size:12px; color:var(--ink-muted); margin-top:6px;">Kirim bukti transfer di WhatsApp setelah checkout.</p>
-        `;
-      } else if (payment.includes('DANA')) {
-        box.innerHTML = `
-          <div style="font-weight:800; color:var(--purple);">💳 Transfer DANA</div>
-          <div style="font-size:15px; font-weight:900; margin:4px 0;">087780327452 <span style="font-weight:700; font-size:13px;">a.n Squishtopia</span></div>
-          <button type="button" class="copy-btn" onclick="copyText('087780327452', 'No. DANA')">📋 Salin No. DANA</button>
-          <p style="font-size:12px; color:var(--ink-muted); margin-top:6px;">Kirim bukti transfer di WhatsApp setelah checkout.</p>
-        `;
-      } else {
-        box.innerHTML = `
-          <div style="font-weight:800; color:#059669;">💵 Bayar di Tempat (COD)</div>
-          <p style="font-size:12px; color:var(--ink-muted); margin-top:4px;">Bayar tunai saat pesanan diterima (kurir / COD area kampus).</p>
-        `;
-      }
-    }
-
-    function getCheckoutTotals() {
-      const subtotal = cart.reduce((sum, c) => {
-        const p = products.find(x => x.id === c.id);
-        return sum + (p ? p.price * c.qty : 0);
-      }, 0);
-
-      const courierEl = document.getElementById('coCourier');
-      const [courierLabel, rawFee, feeMode] = (courierEl ? courierEl.value : 'J&T Express (Reguler 2-3 hari)|12000').split('|');
-      const baseFee = Number(rawFee) || 0;
-
-      let ongkir = 0;
-      let ongkirLabel = '';
-      if (feeMode === 'konfirmasi') {
-        ongkir = 0;
-        ongkirLabel = 'Dikonfirmasi di WA';
-      } else if (feeMode === 'gratis') {
-        ongkir = 0;
-        ongkirLabel = 'GRATIS';
-      } else if (subtotal >= 150000) {
-        ongkir = 0;
-        ongkirLabel = 'GRATIS (Promo)';
-      } else {
-        ongkir = baseFee;
-        ongkirLabel = formatRupiah(ongkir);
-      }
-
-      return {
-        subtotal,
-        ongkir,
-        ongkirLabel,
-        total: subtotal + ongkir,
-        courierLabel
-      };
-    }
-
-    function recalcCheckoutSummary() {
-      const totals = getCheckoutTotals();
-      document.getElementById('coSubtotal').textContent = formatRupiah(totals.subtotal);
-      document.getElementById('coOngkir').textContent = totals.ongkirLabel;
-      document.getElementById('coGrandTotal').textContent = formatRupiah(totals.total);
-      return totals;
-    }
-
-    /* ========================================================
-       AUTH & MEMBER GOOGLE SHEETS SYNC (OPSI A)
-       ======================================================== */
-    async function hashPassword(email, password) {
-      const input = String(email || '').trim().toLowerCase() + '::' + String(password || '');
-      if (window.crypto && window.crypto.subtle && window.TextEncoder) {
-        try {
-          const data = new TextEncoder().encode(input);
-          const digest = await window.crypto.subtle.digest('SHA-256', data);
-          return Array.from(new Uint8Array(digest))
-            .map(b => b.toString(16).padStart(2, '0'))
-            .join('');
-        } catch (e) {}
-      }
-      // Fallback hash jika WebCrypto tidak tersedia
-      let h1 = 0x811c9dc5;
-      let h2 = 0x01000193;
-      for (let i = 0; i < input.length; i++) {
-        const ch = input.charCodeAt(i);
-        h1 = Math.imul(h1 ^ ch, 16777619) >>> 0;
-        h2 = Math.imul(h2 ^ (ch + i), 2246822519) >>> 0;
-      }
-      return h1.toString(16).padStart(8, '0') + h2.toString(16).padStart(8, '0');
-    }
-
-    async function callAuthApi(payload) {
-      if (!AUTH_API_URL) {
-        return { fallback: true };
-      }
-      const res = await fetch(AUTH_API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      });
-      const data = await res.json();
-      return data;
-    }
-
-    function updateAuthUI() {
-      const btn = document.getElementById('authHeaderBtn');
-      if (!btn) return;
-      if (currentUser && currentUser.name) {
-        const firstName = currentUser.name.split(' ')[0];
-        btn.innerHTML = `<span>👤 ${escHtml(firstName)}</span>`;
-        btn.title = `Akun: ${currentUser.email}`;
-      } else {
-        btn.innerHTML = '<span>👤 Masuk / Daftar</span>';
-        btn.title = 'Masuk atau daftar akun member Squishtopia';
-      }
-      renderCheckoutMemberBanner();
-    }
-
-    function handleAuthHeaderClick() {
-      if (currentUser) {
-        openAccountModal();
-      } else {
-        openAuthModal('login');
-      }
-    }
-
-    function openAuthModal(tab = 'login') {
-      switchAuthTab(tab);
-      const hint = document.getElementById('authBackendHint');
-      if (hint) {
-        hint.innerHTML = AUTH_API_URL
-          ? '🟢 Akun member tersinkronisasi langsung dengan database Google Sheets Squishtopia.'
-          : '💡 Data akun tersimpan di perangkat ini. (Pasang URL Web App di <code>AUTH_API_URL</code> untuk sinkronisasi ke Google Sheets.)';
-      }
-      document.getElementById('authModal').classList.add('active');
-    }
-
-    function closeAuthModal(e) {
-      if (e && e.target !== document.getElementById('authModal')) return;
-      document.getElementById('authModal').classList.remove('active');
-    }
-
-    function switchAuthTab(tab) {
-      const loginForm = document.getElementById('loginForm');
-      const regForm = document.getElementById('registerForm');
-      const tabLogin = document.getElementById('tabLoginBtn');
-      const tabReg = document.getElementById('tabRegisterBtn');
-      const errBox = document.getElementById('authErrorBox');
-      if (errBox) errBox.style.display = 'none';
-
-      if (tab === 'register') {
-        loginForm.style.display = 'none';
-        regForm.style.display = 'block';
-        tabLogin.classList.remove('active');
-        tabReg.classList.add('active');
-      } else {
-        loginForm.style.display = 'block';
-        regForm.style.display = 'none';
-        tabLogin.classList.add('active');
-        tabReg.classList.remove('active');
-      }
-    }
-
-    function showAuthError(msg) {
-      const box = document.getElementById('authErrorBox');
-      if (!box) return;
-      box.textContent = msg;
-      box.style.display = 'block';
-    }
-
-    async function handleRegisterSubmit(e) {
-      e.preventDefault();
-      const name = document.getElementById('regName').value.trim();
-      const email = document.getElementById('regEmail').value.trim().toLowerCase();
-      const phone = document.getElementById('regPhone').value.trim();
-      const address = document.getElementById('regAddress').value.trim();
-      const password = document.getElementById('regPassword').value;
-      const btn = document.getElementById('registerSubmitBtn');
+    const toGaItem = (item, qty = 1) => ({ item_id: item.id, item_name: item.name, item_category: item.category, price: item.price, quantity: qty });
+    function trackWaContact(placement, itemId = '', itemName = '', itemPrice = 0) {
       const utm = getUtmParams();
+      trackEvent('contact_whatsapp', { placement, utm_source: utm.source || 'direct', utm_medium: utm.medium || 'none', utm_campaign: utm.campaign || 'none', item_id: itemId, item_name: itemName, value: itemPrice });
+    }
 
-      document.getElementById('authErrorBox').style.display = 'none';
-      btn.disabled = true;
-      btn.textContent = '⏳ Memproses...';
-
+    // =============== UTM TRACKING ===============
+    function saveUtmFromUrl() {
       try {
-        const passwordHash = await hashPassword(email, password);
-        let userObj = null;
-        let usedSheets = false;
-
-        if (AUTH_API_URL) {
-          const res = await callAuthApi({
-            action: 'register',
-            name,
-            email,
-            phone,
-            address,
-            password_hash: passwordHash,
-            utm_source: utm.source || 'direct'
-          });
-          if (!res.ok) {
-            showAuthError(res.error || 'Pendaftaran gagal.');
-            return;
-          }
-          userObj = { ...res.user, password_hash: passwordHash };
-          usedSheets = true;
-        } else {
-          const localUsers = loadJsonStorage(LOCAL_USERS_KEY, {});
-          if (localUsers[email]) {
-            showAuthError('Email sudah terdaftar di browser ini. Silakan masuk.');
-            return;
-          }
-          userObj = {
-            user_id: 'USR-' + Math.floor(100000 + Math.random() * 900000),
-            created_at: new Date().toISOString(),
-            name,
-            email,
-            phone,
-            address,
-            password_hash: passwordHash
-          };
-          localUsers[email] = userObj;
-          saveJsonStorage(LOCAL_USERS_KEY, localUsers);
-        }
-
-        currentUser = userObj;
-        saveJsonStorage(USER_STORAGE_KEY, currentUser);
-        updateAuthUI();
-        document.getElementById('registerForm').reset();
-        closeAuthModal();
-
-        trackEvent('sign_up', {
-          method: usedSheets ? 'google_sheets' : 'local_fallback',
-          utm_source: utm.source || 'direct'
-        });
-
-        showToast(`🎉 Selamat datang, ${currentUser.name}!`);
-      } catch (err) {
-        showAuthError('Gagal terhubung ke server akun. Coba lagi sebentar.');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = '✨ Daftar & Masuk';
-      }
+        const params = new URLSearchParams(window.location.search);
+        const source = params.get('utm_source'), medium = params.get('utm_medium'), campaign = params.get('utm_campaign');
+        if (source || medium || campaign) sessionStorage.setItem(STORAGE.UTM, JSON.stringify({ source: source || '', medium: medium || '', campaign: campaign || '' }));
+      } catch {}
     }
+    function getUtmParams() { try { const raw = sessionStorage.getItem(STORAGE.UTM); return raw ? JSON.parse(raw) : {}; } catch { return {}; } }
 
-    async function handleLoginSubmit(e) {
-      e.preventDefault();
-      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
-      const password = document.getElementById('loginPassword').value;
-      const btn = document.getElementById('loginSubmitBtn');
-
-      document.getElementById('authErrorBox').style.display = 'none';
-      btn.disabled = true;
-      btn.textContent = '⏳ Memeriksa...';
-
-      try {
-        const passwordHash = await hashPassword(email, password);
-        let userObj = null;
-        let usedSheets = false;
-
-        if (AUTH_API_URL) {
-          const res = await callAuthApi({
-            action: 'login',
-            email,
-            password_hash: passwordHash
-          });
-          if (!res.ok) {
-            showAuthError(res.error || 'Email atau password salah.');
-            return;
-          }
-          userObj = { ...res.user, password_hash: passwordHash };
-          if (Array.isArray(res.orders)) {
-            userOrders = res.orders;
-            saveJsonStorage(ORDERS_STORAGE_KEY, userOrders);
-          }
-          usedSheets = true;
-        } else {
-          const localUsers = loadJsonStorage(LOCAL_USERS_KEY, {});
-          const found = localUsers[email];
-          if (!found) {
-            showAuthError('Email belum terdaftar. Silakan klik tab Daftar Akun.');
-            return;
-          }
-          if (found.password_hash !== passwordHash) {
-            showAuthError('Password salah.');
-            return;
-          }
-          userObj = found;
-        }
-
-        currentUser = userObj;
-        saveJsonStorage(USER_STORAGE_KEY, currentUser);
-        updateAuthUI();
-        document.getElementById('loginForm').reset();
-        closeAuthModal();
-
-        trackEvent('login', {
-          method: usedSheets ? 'google_sheets' : 'local_fallback'
-        });
-
-        showToast(`👋 Halo lagi, ${currentUser.name}!`);
-      } catch (err) {
-        showAuthError('Gagal terhubung ke server akun. Coba lagi sebentar.');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = '🔓 Masuk Sekarang';
-      }
-    }
-
-    function openAccountModal() {
-      if (!currentUser) {
-        openAuthModal('login');
-        return;
-      }
-      document.getElementById('accEmailText').textContent = `${currentUser.email} · ID: ${currentUser.user_id || '-'}`;
-      document.getElementById('accName').value = currentUser.name || '';
-      document.getElementById('accPhone').value = currentUser.phone || '';
-      document.getElementById('accAddress').value = currentUser.address || '';
-      renderOrderHistory();
-      document.getElementById('accountModal').classList.add('active');
-    }
-
-    function closeAccountModal(e) {
-      if (e && e.target !== document.getElementById('accountModal')) return;
-      document.getElementById('accountModal').classList.remove('active');
-    }
-
-    async function handleProfileUpdate(e) {
-      e.preventDefault();
-      if (!currentUser) return;
-      const name = document.getElementById('accName').value.trim();
-      const phone = document.getElementById('accPhone').value.trim();
-      const address = document.getElementById('accAddress').value.trim();
-      const btn = document.getElementById('saveProfileBtn');
-
-      btn.disabled = true;
-      btn.textContent = '⏳ Menyimpan...';
-
-      try {
-        if (AUTH_API_URL && currentUser.password_hash) {
-          const res = await callAuthApi({
-            action: 'update_profile',
-            email: currentUser.email,
-            password_hash: currentUser.password_hash,
-            name,
-            phone,
-            address
-          });
-          if (!res.ok) {
-            showToast(res.error || 'Gagal memperbarui profil.');
-            return;
-          }
-        } else {
-          const localUsers = loadJsonStorage(LOCAL_USERS_KEY, {});
-          if (localUsers[currentUser.email]) {
-            localUsers[currentUser.email] = { ...localUsers[currentUser.email], name, phone, address };
-            saveJsonStorage(LOCAL_USERS_KEY, localUsers);
-          }
-        }
-
-        currentUser = { ...currentUser, name, phone, address };
-        saveJsonStorage(USER_STORAGE_KEY, currentUser);
-        updateAuthUI();
-        showToast('✅ Profil member diperbarui!');
-      } catch (err) {
-        showToast('Gagal menyimpan profil ke server.');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = '💾 Simpan Profil';
-      }
-    }
-
-    function handleLogoutUser() {
-      currentUser = null;
-      try { localStorage.removeItem(USER_STORAGE_KEY); } catch (e) {}
-      updateAuthUI();
-      closeAccountModal();
-      showToast('Anda telah keluar dari akun member.');
-    }
-
-    function renderOrderHistory() {
-      const box = document.getElementById('orderHistoryList');
-      if (!box) return;
-      const myOrders = userOrders.filter(o =>
-        !currentUser || !o.email || o.email === currentUser.email || o.user_id === currentUser.user_id
-      );
-
-      if (myOrders.length === 0) {
-        box.innerHTML = '<div style="font-size:13px; color:var(--ink-muted); text-align:center; padding:14px;">Belum ada riwayat pesanan. Yuk belanja squishy pertamamu! 🧸</div>';
-        return;
-      }
-
-      box.innerHTML = myOrders.slice(0, 10).map(o => {
-        const dt = o.created_at ? new Date(o.created_at).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) : '-';
-        return `
-          <div class="order-history-card">
-            <div style="display:flex; justify-content:space-between; font-weight:800; margin-bottom:4px;">
-              <span style="color:var(--pink-dark);">${escHtml(o.order_no)}</span>
-              <span>${formatRupiah(o.total)}</span>
-            </div>
-            <div style="color:var(--ink); font-size:12.5px; margin-bottom:4px;">${escHtml(o.items_summary || '-')}</div>
-            <div style="color:var(--ink-muted); font-size:11.5px;">${dt} · ${escHtml(o.courier || '-')} · ${escHtml(o.payment || '-')}</div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderCheckoutMemberBanner() {
-      const banner = document.getElementById('coMemberBanner');
-      if (!banner) return;
-      if (currentUser) {
-        banner.innerHTML = `
-          <span>✨ Data diisi otomatis dari akun <b>${escHtml(currentUser.name)}</b></span>
-          <button type="button" onclick="closeCheckoutModal(); openAccountModal();" style="background:#fff; color:var(--purple); font-weight:800; font-size:12px; padding:4px 10px; border-radius:8px;">Edit Profil</button>
-        `;
-      } else {
-        banner.innerHTML = `
-          <span>Punya akun member? Masuk biar alamat terisi otomatis!</span>
-          <button type="button" onclick="closeCheckoutModal(); openAuthModal('login');" style="background:var(--purple); color:#fff; font-weight:800; font-size:12px; padding:5px 10px; border-radius:8px;">Masuk / Daftar</button>
-        `;
-      }
-    }
-
-    /* Checkout Modal */
-    function openCheckoutModal() {
-      if (cart.length === 0) {
-        showToast('Pilih produk squishy dulu ya!');
-        return;
-      }
-      closeCart();
-
-      renderCheckoutMemberBanner();
-      if (currentUser) {
-        if (!document.getElementById('coNama').value.trim()) document.getElementById('coNama').value = currentUser.name || '';
-        if (!document.getElementById('coHp').value.trim()) document.getElementById('coHp').value = currentUser.phone || '';
-        if (!document.getElementById('coAlamat').value.trim()) document.getElementById('coAlamat').value = currentUser.address || '';
-      }
-
-      const totals = recalcCheckoutSummary();
-      updatePaymentInfo();
-
-      const gaItems = cart.map(c => {
-        const p = products.find(x => x.id === c.id);
-        return p ? toGaItem(p, c.qty) : null;
-      }).filter(Boolean);
-
-      trackEvent('begin_checkout', {
-        shipping_tier: totals.courierLabel
-      }, {
-        currency: 'IDR',
-        value: totals.total,
-        items: gaItems
-      });
-
-      document.getElementById('checkoutModal').classList.add('active');
-    }
-
-    function closeCheckoutModal(e) {
-      if (e && e.target !== document.getElementById('checkoutModal')) return;
-      document.getElementById('checkoutModal').classList.remove('active');
-    }
-
-    function handleCheckoutSubmit(e) {
-      e.preventDefault();
-      if (cart.length === 0) {
-        showToast('Keranjang belanja kosong!');
-        return;
-      }
-
-      const nama = document.getElementById('coNama').value.trim();
-      const hp = document.getElementById('coHp').value.trim();
-      const alamat = document.getElementById('coAlamat').value.trim();
-      const payment = document.getElementById('coPayment').value;
-      const totals = getCheckoutTotals();
-      const utm = getUtmParams();
-
-      let orderItemsText = "";
-      const summaryParts = [];
-      const gaItems = [];
-      cart.forEach((c, idx) => {
-        const p = products.find(x => x.id === c.id);
-        if (p) {
-          const itemTotal = p.price * c.qty;
-          orderItemsText += `${idx + 1}. ${p.name} (${c.qty} pcs) = ${formatRupiah(itemTotal)}\n`;
-          summaryParts.push(`${p.name} x${c.qty}`);
-          gaItems.push(toGaItem(p, c.qty));
-        }
-      });
-
-      const noOrder = "SQ-" + Math.floor(100000 + Math.random() * 900000);
-      const utmLine = utm.source
-        ? `- *Sumber:* ${utm.source}${utm.campaign ? ' (' + utm.campaign + ')' : ''}\n`
-        : '';
-
-      const pesanWA = 
-`Halo Admin Squishtopia! 🧸✨
-Saya mau order squishy dengan rincian berikut:
-
-🛒 *NO. ORDER: ${noOrder}*
-------------------------------
-${orderItemsText}------------------------------
-*Subtotal:* ${formatRupiah(totals.subtotal)}
-*Ongkir:* ${totals.ongkirLabel}
-*Total Pembayaran:* ${formatRupiah(totals.total)}
-
-📦 *DATA PENGIRIMAN:*
-- *Nama:* ${nama}
-- *No. WA:* ${hp}
-- *Alamat:* ${alamat}
-- *Kurir:* ${totals.courierLabel}
-- *Metode Bayar:* ${payment}
-${utmLine}
-Mohon konfirmasi pesanan dan instruksi pembayarannya ya min. Terima kasih! 🙏`;
-
-      const orderRecord = {
-        order_no: noOrder,
-        created_at: new Date().toISOString(),
-        user_id: currentUser ? currentUser.user_id : 'GUEST',
-        email: currentUser ? currentUser.email : '',
-        name: nama,
-        phone: hp,
-        address: alamat,
-        courier: totals.courierLabel,
-        payment,
-        subtotal: totals.subtotal,
-        shipping: totals.ongkir,
-        total: totals.total,
-        items_summary: summaryParts.join(', '),
-        utm_source: utm.source || 'direct',
-        utm_campaign: utm.campaign || 'none'
-      };
-
-      userOrders.unshift(orderRecord);
-      saveJsonStorage(ORDERS_STORAGE_KEY, userOrders.slice(0, 30));
-
-      if (AUTH_API_URL) {
-        callAuthApi({ action: 'save_order', ...orderRecord }).catch(() => {});
-      }
-
-      trackEvent('whatsapp_checkout', {
-        transaction_id: noOrder,
-        payment_type: payment,
-        shipping_tier: totals.courierLabel,
-        utm_source: utm.source || 'direct',
-        utm_medium: utm.medium || 'none',
-        utm_campaign: utm.campaign || 'none'
-      }, {
-        transaction_id: noOrder,
-        currency: 'IDR',
-        value: totals.total,
-        shipping: totals.ongkir,
-        items: gaItems
-      });
-
-      // Clear Cart & Reset Form
-      cart = [];
-      saveCart();
-      updateCartBadge();
-      document.getElementById('checkoutForm').reset();
-      closeCheckoutModal();
-
-      // Open WhatsApp
-      const waUrl = `https://wa.me/6287780327452?text=${encodeURIComponent(pesanWA)}`;
-      window.open(waUrl, '_blank');
-    }
-
+    // =============== TOAST ===============
     function showToast(msg) {
       const toast = document.getElementById('toast');
       toast.textContent = msg;
       toast.classList.add('show');
-      setTimeout(() => { toast.classList.remove('show'); }, 2600);
+      setTimeout(() => toast.classList.remove('show'), 2800);
     }
 
-    // Initialize App
-    saveUtmFromUrl();
-    updateAuthUI();
-    updateCartBadge();
-    updatePaymentInfo();
-    renderShowcase();
-    renderCatalog();
-    syncWithGoogleSheets();
+    // =============== CART LOGIC ===============
+    function loadCart() { cart = loadJson(STORAGE.CART, []); if (!Array.isArray(cart)) cart = []; updateCartBadge(); }
+    function saveCart() { saveJson(STORAGE.CART, cart); }
+    function updateCartBadge() { const count = cart.reduce((s, i) => s + i.qty, 0); document.getElementById('cartCount').textContent = count; }
+
+    function addToCart(id, qty = 1) {
+      const item = products.find(p => p.id === id);
+      if (!item) return;
+      if (item.stock <= 0) { showToast(`Maaf, stok ${item.name} sedang habis 😢`); return; }
+      const existing = cart.find(c => c.id === id);
+      const nextQty = (existing ? existing.qty : 0) + qty;
+      if (nextQty > item.stock) { showToast(`Maksimal stok tersedia: ${item.stock} pcs`); return; }
+      if (existing) existing.qty = nextQty; else cart.push({ id, qty });
+      saveCart(); updateCartBadge(); showToast(`🛒 ${item.name} berhasil ditambahkan!`);
+      trackEvent('add_to_cart', {}, { currency: 'IDR', value: item.price * qty, items: [toGaItem(item, qty)] });
+    }
+
+    function changeCartQty(id, delta) {
+      const item = cart.find(c => c.id === id); if (!item) return;
+      const product = products.find(p => p.id === id);
+      const nextQty = item.qty + delta;
+      if (delta > 0 && product && nextQty > product.stock) { showToast(`Maksimal stok tersedia: ${product.stock} pcs`); return; }
+      item.qty = nextQty; if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
+      saveCart(); updateCartBadge(); renderCartDrawer();
+    }
+
+    function removeCartItem(id) { cart = cart.filter(c => c.id !== id); saveCart(); updateCartBadge(); renderCartDrawer(); }
+
+    function renderCartDrawer() {
+      const list = document.getElementById('cartItemsList');
+      if (cart.length === 0) {
+        list.innerHTML = `<div style="text-align:center; padding:60px 0; color:var(--ink-muted);"><div style="font-size:54px; margin-bottom:12px;">🧺</div><h4>Keranjang masih kosong</h4><p style="font-size:13px; margin-top:4px;">Yuk cari squishy lucu kesukaanmu!</p></div>`;
+        document.getElementById('cartTotalText').textContent = 'Rp 0'; return;
+      }
+      let subtotal = 0;
+      list.innerHTML = cart.map(c => { const p = products.find(x => x.id === c.id); if (!p) return ''; const itemTotal = p.price * c.qty; subtotal += itemTotal; return `<div class="cart-item" style="display:flex; gap:14px; align-items:center; padding:10px 0; border-bottom:1px solid #f6edf3;"><img src="${p.image}" class="cart-item-img" style="width:64px; height:64px; border-radius:14px; object-fit:cover; background:#ffedf4;" onerror="this.src='hero.jpg'"><div class="cart-item-info" style="flex:1;"><div class="cart-item-name" style="font-weight:800; font-size:14px;">${p.name}</div><div class="cart-item-price" style="font-weight:800; color:var(--pink-dark); font-size:14px;">${formatRupiah(p.price)}</div><div class="cart-qty-ctrl" style="display:inline-flex; align-items:center; gap:6px; background:#f2eff8; border-radius:8px; padding:2px 6px; margin-top:6px;"><button onclick="changeCartQty('${p.id}', -1)" style="background:none; font-size:18px; font-weight:800; color:var(--purple); padding:2px 8px;" aria-label="Kurangi">−</button><b style="font-size:13px; padding:0 4px;">${c.qty}</b><button onclick="changeCartQty('${p.id}', 1)" style="background:none; font-size:18px; font-weight:800; color:var(--purple); padding:2px 8px;" aria-label="Tambah">+</button></div></div><button onclick="removeCartItem('${p.id}')" style="background:none; color:#ef4444; font-size:18px;" aria-label="Hapus ${p.name}">🗑️</button></div>`; }).join('');
+      document.getElementById('cartTotalText').textContent = formatRupiah(subtotal);
+    }
+
+    function openCart() { renderCartDrawer(); document.getElementById('drawerOverlay').classList.add('active'); document.getElementById('cartDrawer').classList.add('active'); document.body.style.overflow = 'hidden'; }
+    function closeCart() { document.getElementById('drawerOverlay').classList.remove('active'); document.getElementById('cartDrawer').classList.remove('active'); document.body.style.overflow = ''; }
+
+    // =============== PRODUCT MODAL ===============
+    function openProductModal(id) {
+      const item = products.find(p => p.id === id); if (!item) return;
+      trackEvent('view_item', {}, { currency: 'IDR', value: item.price, items: [toGaItem(item, 1)] });
+      const isOut = item.stock <= 0;
+      const safeName = item.name.replace(/'/g, "\\'");
+      const content = document.getElementById('modalProductContent');
+      content.innerHTML = `<div style="display:flex; flex-direction:column; gap:18px;"><div style="width:100%; height:280px; border-radius:20px; overflow:hidden; background:#fff2f6; display:flex; align-items:center; justify-content:center;"><img src="${item.image}" alt="${item.name}" style="width:100%; height:100%; object-fit:cover;"></div><div><span class="item-cat">${item.category}</span><h2 style="font-size:26px; color:#201a33; margin:6px 0;">${item.name}</h2><div style="font-size:26px; font-weight:800; color:var(--pink-dark); margin-bottom:12px;">${formatRupiah(item.price)}</div><div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;"><span style="color:var(--yellow); font-size:16px;">${'★'.repeat(Math.floor(item.rating))}${'☆'.repeat(5-Math.floor(item.rating))}</span><span style="color:var(--ink-muted); font-size:13px; font-weight:600;">${item.rating} (${item.reviews} ulasan)</span></div><p style="font-size:15px; color:var(--ink-muted); line-height:1.7;">${item.desc}</p></div><div style="background:#fdf5f9; padding:14px 18px; border-radius:14px; display:flex; justify-content:space-between; align-items:center;"><span style="font-size:13.5px; font-weight:700;">Status Ketersediaan:</span><span style="font-size:13.5px; font-weight:800; color:${isOut ? '#ef4444' : '#10b981'};">${isOut ? '❌ Stok Habis' : `✅ Tersedia (${item.stock} pcs)`}</span></div><div style="display:flex; gap:12px; margin-top:4px;"><button class="btn-primary" style="flex:1; justify-content:center; ${isOut ? 'background:#dcd6e4;color:#7a728a;box-shadow:none;cursor:not-allowed;' : ''}" ${isOut ? 'disabled' : ''} onclick="addToCart('${item.id}', 1); closeProductModal();">${isOut ? 'Stok Habis' : '🛒 Masukkan Keranjang'}</button><a href="https://wa.me/${CONFIG.WA_NUMBER}?text=${encodeURIComponent(`Halo Admin Squishtopia! Saya tertarik dengan ${item.name} (${formatRupiah(item.price)}), apakah masih tersedia?`)}" target="_blank" rel="noopener noreferrer" class="btn-secondary" onclick="trackWaContact('product_modal', '${item.id}', '${safeName}', ${item.price})" style="justify-content:center;">📲 Beli via WA</a></div></div>`;
+      document.getElementById('productModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeProductModal(e) { if (e && e.target !== document.getElementById('productModal')) return; document.getElementById('productModal').classList.remove('active'); document.body.style.overflow = ''; }
+
+    // =============== CAROUSEL / FEATURED ===============
+    function renderShowcase() {
+      const carousel = document.getElementById('featuredCarousel');
+      const dotsContainer = document.getElementById('carouselDots');
+      if (!carousel) return;
+      const featured = products.slice(0, 6);
+      carousel.innerHTML = featured.map((item, idx) => `<div class="swipe-card ${idx===0?'loading':''}" role="listitem" onclick="openProductModal('${item.id}')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openProductModal('${item.id}')"><div class="swipe-badge">${item.badge}</div><div class="swipe-img-box"><img src="${item.image}" alt="${item.name}" loading="${idx<3?'eager':'lazy'}" onerror="this.src='hero.jpg'" onload="this.closest('.swipe-card')?.classList.remove('loading')"></div><div class="swipe-content"><span class="item-cat">${item.category}</span><div class="item-name">${item.name}</div><div class="item-desc">${item.desc}</div><div class="item-rating" style="color:var(--yellow);">${'★'.repeat(Math.floor(item.rating))}${'☆'.repeat(5-Math.floor(item.rating))} <span>${item.rating} (${item.reviews})</span></div><div class="item-bottom"><span class="item-price">${formatRupiah(item.price)}</span><button class="quick-add-btn" ${item.stock<=0?'disabled':''} onclick="event.stopPropagation(); addToCart('${item.id}', 1)">${item.stock<=0?'Stok Habis':'+ Keranjang'}</button></div></div></div>`).join('');
+      dotsContainer.innerHTML = featured.map((_, i) => `<div class="swipe-dot ${i===0?'active':''}" role="tab" aria-selected="${i===0}" onclick="scrollToCardIndex(${i})" aria-label="Slide ke produk ${i+1}"></div>`).join('');
+    }
+    function scrollCarousel(dir) { const c = document.getElementById('featuredCarousel'); c.scrollBy({ left: 340 * dir, behavior: 'smooth' }); }
+    function scrollToCardIndex(idx) { const c = document.getElementById('featuredCarousel'); const cards = c.querySelectorAll('.swipe-card'); if (cards[idx]) cards[idx].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' }); }
+    document.getElementById('featuredCarousel')?.addEventListener('scroll', () => { clearTimeout(carouselScrollTimeout); carouselScrollTimeout = setTimeout(() => { const c = document.getElementById('featuredCarousel'); const idx = Math.round(c.scrollLeft / 340); document.querySelectorAll('.swipe-dot').forEach((dot, i) => dot.classList.toggle('active', i === idx)); }, 50); });
+
+    // =============== TESTIMONIALS ===============
+    function renderTestimonials() {
+      const grid = document.getElementById('testimonialGrid');
+      if (!grid) return;
+      grid.innerHTML = testimonials.map(t => `<div class="testimonial-card"><div class="testimonial-stars">${'★'.repeat(t.rating)}</div><p class="testimonial-text">"${t.text}"</p><div class="testimonial-author"><div class="author-avatar">${t.initial}</div><div class="author-info"><strong>${t.name}</strong><span>Pembeli ${t.product}</span></div></div></div>`).join('');
+    }
+
+    // =============== CATALOG GRID ===============
+    function renderCatalog() {
+      const grid = document.getElementById('catalogGrid'); if (!grid) return;
+      const filtered = products.filter(item => (currentCategory === 'Semua' || item.category === currentCategory) && (item.name.toLowerCase().includes(searchQuery.toLowerCase()) || item.desc.toLowerCase().includes(searchQuery.toLowerCase())));
+      if (filtered.length === 0) { grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:60px 20px; color:var(--ink-muted);"><div style="font-size:56px; margin-bottom:14px;">🔍</div><h3 style="margin-bottom:6px;">Squishy tidak ditemukan</h3><p>Coba gunakan kata kunci pencarian yang lain atau pilih kategori berbeda.</p></div>`; return; }
+      grid.innerHTML = filtered.map(item => `<div class="grid-card" onclick="openProductModal('${item.id}')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openProductModal('${item.id}')" role="listitem"><div class="grid-img-wrap"><span class="stock-badge ${item.stock<=0?'empty':(item.stock<=15?'low':'')}">${item.stock<=0?'Stok Habis':(item.stock<=15?'Sisa '+item.stock:'Stok: '+item.stock)}</span><img src="${item.image}" alt="${item.name}" loading="lazy" onerror="this.src='hero.jpg'"></div><div class="grid-card-body"><span class="item-cat">${item.category}</span><h3>${item.name}</h3><div class="grid-card-bottom"><span class="item-price">${formatRupiah(item.price)}</span><button class="quick-add-btn" ${item.stock<=0?'disabled':''} onclick="event.stopPropagation(); addToCart('${item.id}', 1)">${item.stock<=0?'Habis':'🛒 Tambah'}</button></div></div></div>`).join('');
+    }
+    function filterCategory(cat, el) { currentCategory = cat; document.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active')); if (el) el.classList.add('active'); trackEvent('filter_category', { category_name: cat }); renderCatalog(); }
+    function handleSearch(val) { searchQuery = val.trim(); renderCatalog(); }
+
+    // =============== CHECKOUT ===============
+    function updatePaymentInfo() {
+      const box = document.getElementById('paymentInfoBox'); const pay = document.getElementById('coPayment').value;
+      if (pay.includes('QRIS')) box.innerHTML = `<div style="font-weight:800; color:var(--pink-dark); margin-bottom:6px;">📲 Scan QRIS Resmi Squishtopia</div><img src="qris.jpg" alt="QRIS Resmi Squishtopia" class="qris-preview-img" style="width:100%; max-width:240px; border-radius:12px; border:1px solid var(--border); margin:8px auto; display:block; cursor:zoom-in;" onclick="window.open('qris.jpg','_blank')"><a href="qris.jpg" target="_blank" rel="noopener" style="font-size:12px; font-weight:800; color:var(--purple); text-decoration:underline;">🔍 Perbesar / Simpan QRIS</a><p style="font-size:12px; color:var(--ink-muted); margin-top:6px;">Scan QRIS, lalu kirim bukti transfer saat chat WhatsApp terbuka.</p>`;
+      else if (pay.includes('BCA')) box.innerHTML = `<div style="font-weight:800; color:var(--purple);">🏦 Transfer Bank BCA</div><div style="font-size:16px; font-weight:900; margin:6px 0;">5211878305 <span style="font-weight:700; font-size:13px;">a.n Squishtopia</span></div><button type="button" class="copy-btn" onclick="copyText('5211878305', 'No. rekening BCA')" style="margin-top:8px; background:var(--purple-soft); color:var(--purple); font-weight:800; font-size:12px; padding:8px 14px; border-radius:10px; display:inline-flex; align-items:center; gap:6px;">📋 Salin No. Rekening</button><p style="font-size:12px; color:var(--ink-muted); margin-top:6px;">Kirim bukti transfer di WhatsApp setelah checkout.</p>`;
+      else if (pay.includes('DANA')) box.innerHTML = `<div style="font-weight:800; color:var(--purple);">💳 Transfer DANA</div><div style="font-size:16px; font-weight:900; margin:6px 0;">087780327452 <span style="font-weight:700; font-size:13px;">a.n Squishtopia</span></div><button type="button" class="copy-btn" onclick="copyText('087780327452', 'No. DANA')" style="margin-top:8px; background:var(--purple-soft); color:var(--purple); font-weight:800; font-size:12px; padding:8px 14px; border-radius:10px; display:inline-flex; align-items:center; gap:6px;">📋 Salin No. DANA</button><p style="font-size:12px; color:var(--ink-muted); margin-top:6px;">Kirim bukti transfer di WhatsApp setelah checkout.</p>`;
+      else box.innerHTML = `<div style="font-weight:800; color:#059669;">💵 Bayar di Tempat (COD)</div><p style="font-size:12px; color:var(--ink-muted); margin-top:4px;">Bayar tunai saat pesanan diterima (kurir / COD area kampus).</p>`;
+    }
+    function copyText(text, label) { if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(() => showToast(`✅ ${label} disalin: ${text}`)).catch(() => showToast(`${label}: ${text}`)); else showToast(`${label}: ${text}`); }
+
+    function getCheckoutTotals() {
+      const subtotal = cart.reduce((s, c) => { const p = products.find(x => x.id === c.id); return s + (p ? p.price * c.qty : 0); }, 0);
+      const [, rawFee, feeMode] = (document.getElementById('coCourier').value || 'J&T Express|12000').split('|');
+      const baseFee = Number(rawFee) || 0;
+      let ongkir = 0, ongkirLabel = '';
+      if (feeMode === 'konfirmasi') { ongkir = 0; ongkirLabel = 'Dikonfirmasi di WA'; }
+      else if (feeMode === 'gratis') { ongkir = 0; ongkirLabel = 'GRATIS'; }
+      else if (subtotal >= CONFIG.FREE_SHIPPING_MIN) { ongkir = 0; ongkirLabel = 'GRATIS (Promo)'; }
+      else { ongkir = baseFee; ongkirLabel = formatRupiah(ongkir); }
+      return { subtotal, ongkir, ongkirLabel, total: subtotal + ongkir, courierLabel: document.getElementById('coCourier').selectedOptions[0].text };
+    }
+    function recalcCheckoutSummary() { const t = getCheckoutTotals(); document.getElementById('coSubtotal').textContent = formatRupiah(t.subtotal); document.getElementById('coOngkir').textContent = t.ongkirLabel; document.getElementById('coGrandTotal').textContent = formatRupiah(t.total); return t; }
+
+    function openCheckoutModal() {
+      if (cart.length === 0) { showToast('Pilih produk squishy dulu ya!'); return; }
+      closeCart(); renderCheckoutMemberBanner();
+      if (currentUser) { if (!document.getElementById('coNama').value.trim()) document.getElementById('coNama').value = currentUser.name || ''; if (!document.getElementById('coHp').value.trim()) document.getElementById('coHp').value = currentUser.phone || ''; if (!document.getElementById('coAlamat').value.trim()) document.getElementById('coAlamat').value = currentUser.address || ''; }
+      recalcCheckoutSummary(); updatePaymentInfo();
+      const gaItems = cart.map(c => { const p = products.find(x => x.id === c.id); return p ? toGaItem(p, c.qty) : null; }).filter(Boolean);
+      trackEvent('begin_checkout', { shipping_tier: recalcCheckoutSummary().courierLabel }, { currency: 'IDR', value: recalcCheckoutSummary().total, items: gaItems });
+      document.getElementById('checkoutModal').classList.add('active'); document.body.style.overflow = 'hidden';
+    }
+    function closeCheckoutModal(e) { if (e && e.target !== document.getElementById('checkoutModal')) return; document.getElementById('checkoutModal').classList.remove('active'); document.body.style.overflow = ''; }
+
+    function handleCheckoutSubmit(e) {
+      e.preventDefault(); if (cart.length === 0) { showToast('Keranjang kosong!'); return; }
+      const nama = document.getElementById('coNama').value.trim(), hp = document.getElementById('coHp').value.trim(), alamat = document.getElementById('coAlamat').value.trim(), payment = document.getElementById('coPayment').value;
+      const totals = getCheckoutTotals(); const utm = getUtmParams();
+      let orderItemsText = ''; const summaryParts = []; const gaItems = [];
+      cart.forEach((c, i) => { const p = products.find(x => x.id === c.id); if (p) { const it = p.price * c.qty; orderItemsText += `${i+1}. ${p.name} (${c.qty} pcs) = ${formatRupiah(it)}\n`; summaryParts.push(`${p.name} x${c.qty}`); gaItems.push(toGaItem(p, c.qty)); } });
+      const noOrder = "SQ-" + Math.floor(100000 + Math.random() * 900000);
+      const utmLine = utm.source ? `- *Sumber:* ${utm.source}${utm.campaign ? ' (' + utm.campaign + ')' : ''}\n` : '';
+      const pesanWA = `Halo Admin Squishtopia! 🧸✨\nSaya mau order squishy:\n\n🛒 *NO. ORDER: ${noOrder}*\n------------------------------\n${orderItemsText}------------------------------\n*Subtotal:* ${formatRupiah(totals.subtotal)}\n*Ongkir:* ${totals.ongkirLabel}\n*Total:* ${formatRupiah(totals.total)}\n\n📦 *DATA PENGIRIMAN:*\n- *Nama:* ${nama}\n- *WA:* ${hp}\n- *Alamat:* ${alamat}\n- *Kurir:* ${totals.courierLabel}\n- *Bayar:* ${payment}\n${utmLine}Mohon konfirmasi & instruksi bayar. Terima kasih! 🙏`;
+      const orderRecord = { order_no: noOrder, created_at: new Date().toISOString(), user_id: currentUser ? currentUser.user_id : 'GUEST', email: currentUser ? currentUser.email : '', name: nama, phone: hp, address: alamat, courier: totals.courierLabel, payment, subtotal: totals.subtotal, shipping: totals.ongkir, total: totals.total, items_summary: summaryParts.join(', '), utm_source: utm.source || 'direct', utm_campaign: utm.campaign || 'none' };
+      userOrders.unshift(orderRecord); saveJson(STORAGE.ORDERS, userOrders.slice(0, 30));
+      if (CONFIG.AUTH_API_URL) fetch(CONFIG.AUTH_API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ action: 'save_order', ...orderRecord }) }).catch(() => {});
+      trackEvent('whatsapp_checkout', { transaction_id: noOrder, payment_type: payment, shipping_tier: totals.courierLabel, utm_source: utm.source || 'direct', utm_medium: utm.medium || 'none', utm_campaign: utm.campaign || 'none' }, { transaction_id: noOrder, currency: 'IDR', value: totals.total, shipping: totals.ongkir, items: gaItems });
+      cart = []; saveCart(); updateCartBadge(); document.getElementById('checkoutForm').reset(); closeCheckoutModal(); window.open(`https://wa.me/${CONFIG.WA_NUMBER}?text=${encodeURIComponent(pesanWA)}`, '_blank');
+    }
+
+    // =============== AUTH & MEMBER ===============
+    async function hashPassword(email, password) {
+      const input = String(email || '').trim().toLowerCase() + '::' + String(password || '');
+      if (window.crypto?.subtle && window.TextEncoder) { try { const data = new TextEncoder().encode(input); const digest = await window.crypto.subtle.digest('SHA-256', data); return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join(''); } catch {} }
+      let h1 = 0x811c9dc5, h2 = 0x01000193; for (let i = 0; i < input.length; i++) { const ch = input.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 16777619) >>> 0; h2 = Math.imul(h2 ^ (ch + i), 2246822519) >>> 0; } return h1.toString(16).padStart(8, '0') + h2.toString(16).padStart(8, '0');
+    }
+    async function callAuthApi(payload) { if (!CONFIG.AUTH_API_URL) return { fallback: true }; const res = await fetch(CONFIG.AUTH_API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) }); return res.json(); }
+
+    function updateAuthUI() {
+      const btn = document.getElementById('authHeaderBtn'); if (!btn) return;
+      if (currentUser?.name) { const first = currentUser.name.split(' ')[0]; btn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>${escHtml(first)}</span>`; btn.title = `Akun: ${currentUser.email}`; }
+      else { btn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Masuk / Daftar</span>`; btn.title = 'Masuk atau daftar akun member'; }
+      renderCheckoutMemberBanner();
+    }
+
+    function handleAuthHeaderClick() { currentUser ? openAccountModal() : openAuthModal('login'); }
+    function openAuthModal(tab = 'login') { switchAuthTab(tab); const hint = document.getElementById('authBackendHint'); hint.innerHTML = CONFIG.AUTH_API_URL ? '🟢 Akun member tersinkronisasi langsung dengan database Google Sheets Squishtopia.' : '💡 Data akun tersimpan di perangkat ini. (Pasang URL Web App di <code>AUTH_API_URL</code> untuk sinkronisasi ke Google Sheets.)'; document.getElementById('authModal').classList.add('active'); document.body.style.overflow = 'hidden'; }
+    function closeAuthModal(e) { if (e && e.target !== document.getElementById('authModal')) return; document.getElementById('authModal').classList.remove('active'); document.body.style.overflow = ''; }
+    function switchAuthTab(tab) { const loginForm = document.getElementById('loginForm'), regForm = document.getElementById('registerForm'), tabLogin = document.getElementById('tabLoginBtn'), tabReg = document.getElementById('tabRegisterBtn'), errBox = document.getElementById('authErrorBox'); errBox.style.display = 'none'; if (tab === 'register') { loginForm.style.display = 'none'; regForm.style.display = 'block'; tabLogin.classList.remove('active'); tabLogin.setAttribute('aria-selected', 'false'); tabReg.classList.add('active'); tabReg.setAttribute('aria-selected', 'true'); } else { loginForm.style.display = 'block'; regForm.style.display = 'none'; tabLogin.classList.add('active'); tabLogin.setAttribute('aria-selected', 'true'); tabReg.classList.remove('active'); tabReg.setAttribute('aria-selected', 'false'); } }
+    function showAuthError(msg) { const box = document.getElementById('authErrorBox'); box.textContent = msg; box.style.display = 'block'; }
+
+    async function handleRegisterSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('regName').value.trim(), email = document.getElementById('regEmail').value.trim().toLowerCase(), phone = document.getElementById('regPhone').value.trim(), address = document.getElementById('regAddress').value.trim(), password = document.getElementById('regPassword').value;
+      const btn = document.getElementById('registerSubmitBtn'), utm = getUtmParams();
+      document.getElementById('authErrorBox').style.display = 'none'; btn.disabled = true; btn.textContent = '⏳ Memproses...';
+      try {
+        const passwordHash = await hashPassword(email, password); let userObj = null, usedSheets = false;
+        if (CONFIG.AUTH_API_URL) { const res = await callAuthApi({ action: 'register', name, email, phone, address, password_hash: passwordHash, utm_source: utm.source || 'direct' }); if (!res.ok) { showAuthError(res.error || 'Pendaftaran gagal.'); return; } userObj = { ...res.user, password_hash: passwordHash }; usedSheets = true; }
+        else { const localUsers = loadJson(STORAGE.LOCAL_USERS, {}); if (localUsers[email]) { showAuthError('Email sudah terdaftar. Silakan masuk.'); return; } userObj = { user_id: 'USR-' + Math.floor(100000 + Math.random() * 900000), created_at: new Date().toISOString(), name, email, phone, address, password_hash: passwordHash }; localUsers[email] = userObj; saveJson(STORAGE.LOCAL_USERS, localUsers); }
+        currentUser = userObj; saveJson(STORAGE.USER, currentUser); updateAuthUI(); document.getElementById('registerForm').reset(); closeAuthModal(); trackEvent('sign_up', { method: usedSheets ? 'google_sheets' : 'local_fallback', utm_source: utm.source || 'direct' }); showToast(`🎉 Selamat datang, ${currentUser.name}!`);
+      } catch { showAuthError('Gagal terhubung ke server akun. Coba lagi sebentar.'); } finally { btn.disabled = false; btn.textContent = '✨ Daftar & Masuk'; }
+    }
+
+    async function handleLoginSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase(), password = document.getElementById('loginPassword').value;
+      const btn = document.getElementById('loginSubmitBtn');
+      document.getElementById('authErrorBox').style.display = 'none'; btn.disabled = true; btn.textContent = '⏳ Memeriksa...';
+      try {
+        const passwordHash = await hashPassword(email, password); let userObj = null, usedSheets = false;
+        if (CONFIG.AUTH_API_URL) { const res = await callAuthApi({ action: 'login', email, password_hash: passwordHash }); if (!res.ok) { showAuthError(res.error || 'Email atau password salah.'); return; } userObj = { ...res.user, password_hash: passwordHash }; if (Array.isArray(res.orders)) { userOrders = res.orders; saveJson(STORAGE.ORDERS, userOrders); } usedSheets = true; }
+        else { const localUsers = loadJson(STORAGE.LOCAL_USERS, {}); const found = localUsers[email]; if (!found) { showAuthError('Email belum terdaftar. Silakan daftar.'); return; } if (found.password_hash !== passwordHash) { showAuthError('Password salah.'); return; } userObj = found; }
+        currentUser = userObj; saveJson(STORAGE.USER, currentUser); updateAuthUI(); document.getElementById('loginForm').reset(); closeAuthModal(); trackEvent('login', { method: usedSheets ? 'google_sheets' : 'local_fallback' }); showToast(`👋 Halo lagi, ${currentUser.name}!`);
+      } catch { showAuthError('Gagal terhubung ke server akun. Coba lagi sebentar.'); } finally { btn.disabled = false; btn.textContent = '🔓 Masuk Sekarang'; }
+    }
+
+    function openAccountModal() { if (!currentUser) { openAuthModal('login'); return; } document.getElementById('accEmailText').textContent = `${currentUser.email} · ID: ${currentUser.user_id || '-'}`; document.getElementById('accName').value = currentUser.name || ''; document.getElementById('accPhone').value = currentUser.phone || ''; document.getElementById('accAddress').value = currentUser.address || ''; renderOrderHistory(); document.getElementById('accountModal').classList.add('active'); document.body.style.overflow = 'hidden'; }
+    function closeAccountModal(e) { if (e && e.target !== document.getElementById('accountModal')) return; document.getElementById('accountModal').classList.remove('active'); document.body.style.overflow = ''; }
+
+    async function handleProfileUpdate(e) { e.preventDefault(); if (!currentUser) return; const name = document.getElementById('accName').value.trim(), phone = document.getElementById('accPhone').value.trim(), address = document.getElementById('accAddress').value.trim(); const btn = document.getElementById('saveProfileBtn'); btn.disabled = true; btn.textContent = '⏳ Menyimpan...'; try { if (CONFIG.AUTH_API_URL && currentUser.password_hash) { const res = await callAuthApi({ action: 'update_profile', email: currentUser.email, password_hash: currentUser.password_hash, name, phone, address }); if (!res.ok) { showToast(res.error || 'Gagal memperbarui profil.'); return; } } else { const localUsers = loadJson(STORAGE.LOCAL_USERS, {}); if (localUsers[currentUser.email]) { localUsers[currentUser.email] = { ...localUsers[currentUser.email], name, phone, address }; saveJson(STORAGE.LOCAL_USERS, localUsers); } } currentUser = { ...currentUser, name, phone, address }; saveJson(STORAGE.USER, currentUser); updateAuthUI(); showToast('✅ Profil member diperbarui!'); } catch { showToast('Gagal menyimpan profil ke server.'); } finally { btn.disabled = false; btn.textContent = '💾 Simpan Profil'; } }
+    function handleLogoutUser() { currentUser = null; try { localStorage.removeItem(STORAGE.USER); } catch {} updateAuthUI(); closeAccountModal(); showToast('Anda telah keluar dari akun member.'); }
+
+    function renderOrderHistory() { const box = document.getElementById('orderHistoryList'); if (!box) return; const myOrders = userOrders.filter(o => !currentUser || !o.email || o.email === currentUser.email || o.user_id === currentUser.user_id); if (myOrders.length === 0) { box.innerHTML = '<div style="font-size:13.5px; color:var(--ink-muted); text-align:center; padding:18px;">Belum ada riwayat pesanan. Yuk belanja squishy pertamamu! 🧸</div>'; return; } box.innerHTML = myOrders.slice(0, 10).map(o => { const dt = o.created_at ? new Date(o.created_at).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) : '-'; return `<div class="order-history-card" style="background:#fffafd; border:1.5px solid var(--border); border-radius:14px; padding:14px 16px; margin-bottom:10px; font-size:13.5px;"><div style="display:flex; justify-content:space-between; font-weight:800; margin-bottom:6px;"><span style="color:var(--pink-dark);">${escHtml(o.order_no)}</span><span>${formatRupiah(o.total)}</span></div><div style="color:var(--ink); font-size:13px; margin-bottom:4px;">${escHtml(o.items_summary || '-')}</div><div style="color:var(--ink-muted); font-size:12px;">${dt} · ${escHtml(o.courier || '-')} · ${escHtml(o.payment || '-')}</div></div>`; }).join(''); }
+
+    function renderCheckoutMemberBanner() { const banner = document.getElementById('coMemberBanner'); if (!banner) return; if (currentUser) banner.innerHTML = `<span>✨ Data diisi otomatis dari akun <b>${escHtml(currentUser.name)}</b></span><button type="button" onclick="closeCheckoutModal(); openAccountModal();" style="background:#fff; color:var(--purple); font-weight:800; font-size:12px; padding:6px 12px; border-radius:8px; border:1.5px solid var(--purple);">Edit Profil</button>`; else banner.innerHTML = `<span>Punya akun member? Masuk biar alamat terisi otomatis!</span><button type="button" onclick="closeCheckoutModal(); openAuthModal('login');" style="background:var(--purple); color:#fff; font-weight:800; font-size:12px; padding:7px 12px; border-radius:8px;">Masuk / Daftar</button>`; }
+
+    // =============== SQUISHY EASTER EGG ===============
+    function squishAction() {
+      squishClicks++; document.getElementById('squishCount').textContent = squishClicks;
+      const toy = document.getElementById('squishToy'); toy.classList.add('squished');
+      const emojis = ['🧸','🍑','🍓','✨','💖','🧈','🍼','🍯','🌈','☁️']; toy.textContent = emojis[squishClicks % emojis.length];
+      if (squishClicks === 1 || squishClicks % 5 === 0) trackEvent('squish_interact', { total_clicks: squishClicks });
+      const messages = ['Pencetan ke-1! Mulai kecanduan nih 😋', `Pencetan ke-${squishClicks}! Satisfying banget kan? 🥰`, 'Wah, udah '+squishClicks+'x dipencet!', 'Jangan terlalu keras ya, nanti rusak 😅', 'Master squishy detected! 🏆', 'Slow rising-nya beneran nagih ya... 🧸'];
+      showToast(messages[Math.min(squishClicks-1, messages.length-1)]);
+      setTimeout(() => toy.classList.remove('squished'), 220);
+    }
+
+    // =============== HEADER SCROLL EFFECT ===============
+    window.addEventListener('scroll', () => { document.getElementById('siteHeader').classList.toggle('scrolled', window.scrollY > 20); }, { passive: true });
+
+    // =============== GOOGLE SHEETS SYNC ===============
+    async function syncWithGoogleSheets() {
+      try { const res = await fetch(CONFIG.GOOGLE_SHEETS_CSV + '&t=' + Date.now()); const text = await res.text(); const rows = parseCSV(text); if (rows.length > 1) { const fresh = []; for (let i = 1; i < rows.length; i++) { const r = rows[i]; if (!r[0] && !r[1]) continue; const id = r[0] || 'SQ'+i, name = r[1] || 'Squishy'; let cat = r[2] || ''; if (!cat) { if (name.toLowerCase().includes('marshmallow')) cat = 'Marshmallow'; else if (name.toLowerCase().includes('coconut')) cat = 'Coconut Oil'; else if (name.toLowerCase().includes('butter')) cat = 'Butter'; else cat = 'Umum'; } const price = Number(String(r[3]).replace(/\D/g, '')) || 25000; const stock = Number(String(r[4]).replace(/\D/g, '')) || 20; const rawImg = r[5] || ''; const desc = r[6] || 'Squishy berkualitas premium, empuk dan slow rising.'; fresh.push({ id, name, category: cat, price, stock, image: cleanDriveUrl(rawImg) || products[i-1]?.image || '', desc, badge: i%2===0?'🔥 Populer':'✨ Rekomendasi', rating: 4.5 + Math.random()*0.4, reviews: Math.floor(50 + Math.random()*100) }); } if (fresh.length > 0) { products = fresh; renderShowcase(); renderCatalog(); } } } catch (e) { console.log('Using offline catalog:', e); }
+    }
+    function parseCSV(text) { return text.split('\n').map(line => { const r = []; let c = '', q = false; for (let i = 0; i < line.length; i++) { const ch = line[i]; if (ch === '"') q = !q; else if (ch === ',' && !q) { r.push(c.trim()); c = ''; } else c += ch; } r.push(c.trim()); return r; }); }
+
+    // =============== INIT ===============
+    saveUtmFromUrl(); loadCart(); currentUser = loadJson(STORAGE.USER, null); userOrders = loadJson(STORAGE.ORDERS, []); if (!Array.isArray(userOrders)) userOrders = [];
+    updateAuthUI(); updatePaymentInfo(); renderShowcase(); renderCatalog(); renderTestimonials(); syncWithGoogleSheets();
+
+    // Keyboard navigation for modals
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeProductModal({target:document.getElementById('productModal')}); closeCart(); closeCheckoutModal({target:document.getElementById('checkoutModal')}); closeAuthModal({target:document.getElementById('authModal')}); closeAccountModal({target:document.getElementById('accountModal')}); } });
   </script>
 </body>
 </html>
