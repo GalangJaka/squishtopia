@@ -391,10 +391,10 @@
           </div>
         </div>
 
-        <div class="utm-output" id="utmPreviewUrl">https://squishtopia-two.vercel.app/?utm_source=instagram&utm_medium=social&utm_campaign=periode1</div>
+        <div class="utm-output" id="utmPreviewUrl">https://squishtopiaa.vercel.app/?utm_source=instagram&utm_medium=social&utm_campaign=periode1</div>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
           <button type="button" class="btn-main" onclick="copyUtmLink()">📋 Salin Link UTM</button>
-          <a id="utmTestLink" href="https://squishtopia-two.vercel.app/?utm_source=instagram&utm_medium=social&utm_campaign=periode1" target="_blank" rel="noopener noreferrer" class="btn-outline">🧪 Uji Buka Link</a>
+          <a id="utmTestLink" href="https://squishtopiaa.vercel.app/?utm_source=instagram&utm_medium=social&utm_campaign=periode1" target="_blank" rel="noopener noreferrer" class="btn-outline">🧪 Uji Buka Link</a>
         </div>
       </div>
 
@@ -473,10 +473,10 @@
     const DASHBOARD_CONFIG = {
       GA4_MEASUREMENT_ID: 'G-70556EDPKV',
       GTM_ID: 'GTM-5K8VVGB9',
-      STORE_URL: 'https://squishtopia-two.vercel.app',
+      STORE_URL: 'https://squishtopiaa.vercel.app',
       SHEET_CSV_URL: 'https://docs.google.com/spreadsheets/d/1M8Jd3FOhqGRWU-j25YO74ZZQIOtt1-TG_b4LxzF4L8k/export?format=csv',
       // Tempel URL Embed Looker Studio di sini agar otomatis tampil untuk semua pengguna/dosen:
-      DEFAULT_LOOKER_URL: '',
+      DEFAULT_LOOKER_URL: 'https://lookerstudio.google.com/embed/reporting/9b874715-6016-4466-a3ce-3cd299c51fd3/page/uaUFG',
       VALID_USERS: ['squishtopia', 'admin'],
       PASSWORD: 'Squishtopia2026'
     };
@@ -572,7 +572,7 @@
       const setupArea = document.getElementById('lookerSetupArea');
       const toggleBtn = document.getElementById('btnToggleLookerEdit');
 
-      if (url && /^https:\/\/lookerstudio\.google\.com\//i.test(url)) {
+      if (url && /^https:\/\/(lookerstudio|datastudio)\.google\.com\//i.test(url)) {
         displayArea.innerHTML = `
           <div class="looker-frame-wrap">
             <iframe src="${esc(url)}" allowfullscreen sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
@@ -599,7 +599,7 @@
 
     function saveLookerUrl() {
       const val = document.getElementById('lookerUrlInput').value.trim();
-      if (!val || !/^https:\/\/lookerstudio\.google\.com\//i.test(val)) {
+      if (!val || !/^https:\/\/(lookerstudio|datastudio)\.google\.com\//i.test(val)) {
         showToast('Masukkan URL Looker Studio yang valid (https://lookerstudio.google.com/...)');
         return;
       }
